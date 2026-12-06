@@ -11,17 +11,17 @@
 <meta property="og:url" content="https://postring.cn/reptile-care/">
 <meta property="og:image" content="https://postring.cn/reptile-care/img/app-icon.png">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="app/app.css?v=2">
+<link rel="stylesheet" href="app/app.css?v=3">
 <style>
   :root {
-    --cream: #F7F1E6;
-    --card: #FFFDFA;
-    --ink: #2E2118;
-    --muted: #8A7561;
-    --faint: #E9DFCE;
-    --accent: #BC5A28;
+    --cream: #0C130F;
+    --card: #16211B;
+    --ink: #F2EBDD;
+    --muted: #9AA78F;
+    --faint: rgba(242,235,221,.10);
+    --accent: #E0A458;
     --gold: #E0A458;
-    --sage: #8A9B7A;
+    --sage: #7FA96F;
   }
   * { box-sizing: border-box; }
   body {
@@ -40,7 +40,7 @@
   /* nav */
   nav {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(247, 241, 230, 0.92);
+    background: rgba(12, 19, 15, 0.92);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--faint);
   }
@@ -51,7 +51,7 @@
   nav img.icon {
     width: 36px; height: 36px; border-radius: 9px;
     border: 1px solid var(--faint);
-    box-shadow: 0 2px 8px rgba(46, 33, 24, 0.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   }
   nav .name { font-size: 17px; font-weight: 600; }
   nav .spacer { flex: 1; }
@@ -64,7 +64,7 @@
     padding: 6px 14px; font-size: 14px; color: var(--muted);
     font-family: inherit;
   }
-  .lang-toggle button.active { background: var(--ink); color: var(--cream); }
+  .lang-toggle button.active { background: #E0A458; color: #0C130F; }
 
   /* hero */
   header.hero { padding: 64px 0 56px; }
@@ -75,7 +75,7 @@
   .hero-text img.icon {
     width: 96px; height: 96px; border-radius: 24px;
     border: 1px solid var(--faint);
-    box-shadow: 0 8px 28px rgba(46, 33, 24, 0.18);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
     margin-bottom: 20px;
   }
   h1 { font-size: 44px; line-height: 1.25; margin: 0 0 12px; }
@@ -83,7 +83,7 @@
   .hero-lead { font-size: 16px; color: var(--ink); margin: 0 0 24px; max-width: 560px; }
   .coming {
     display: inline-block;
-    background: var(--ink); color: var(--cream);
+    background: #E0A458; color: #0C130F;
     border-radius: 999px; padding: 10px 20px;
     font-size: 15px; font-weight: 600;
   }
@@ -91,7 +91,7 @@
   .hero-shot { flex: 0 0 300px; }
   .hero-shot img {
     width: 100%; border-radius: 28px; display: block;
-    box-shadow: 0 18px 48px rgba(46, 33, 24, 0.25);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
   }
 
   /* sections */
@@ -107,18 +107,19 @@
   }
   .features img {
     width: 100%; border-radius: 24px; display: block;
-    box-shadow: 0 10px 30px rgba(46, 33, 24, 0.16);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   }
 
   /* pro */
-  section.pro { background: var(--ink); color: var(--cream); }
-  section.pro h2 { color: var(--cream); }
-  section.pro .sec-sub { color: #C9BBA6; }
+  section.pro { background: #101A14; color: #F2EBDD;
+    border-top: 1px solid rgba(224,164,88,.18); border-bottom: 1px solid rgba(224,164,88,.18); }
+  section.pro h2 { color: #F2EBDD; }
+  section.pro .sec-sub { color: #9AA78F; }
   .pro-price {
     text-align: center; font-size: 52px; line-height: 1.2; margin: 8px 0 4px;
     color: var(--gold);
   }
-  .pro-price small { font-size: 20px; color: #C9BBA6; }
+  .pro-price small { font-size: 20px; color: #9AA78F; }
   .pro-benefits {
     list-style: none; padding: 0; margin: 28px auto 0; max-width: 560px;
     font-size: 17px;
@@ -128,7 +129,7 @@
     content: "\2713"; position: absolute; left: 0; top: 8px;
     color: var(--gold); font-weight: 700;
   }
-  .pro-note { text-align: center; color: #C9BBA6; font-size: 14px; margin: 20px 0 0; }
+  .pro-note { text-align: center; color: #9AA78F; font-size: 14px; margin: 20px 0 0; }
 
   /* privacy */
   .privacy-grid {
@@ -281,6 +282,6 @@
 
 <script src="app/data.js?v=2"></script>
 <script src="app/seed.js?v=2"></script>
-<script src="app/app.js?v=3"></script>
+<script src="app/app.js?v=4"></script>
 </body>
 </html>

@@ -537,8 +537,8 @@ var RC = (function () {
     var X = function (x) { return padL + (x - minX) / (maxX - minX) * (s.w - padL - padR); };
     var Y = function (y) { return s.h - padB - (y - minY) / (maxY - minY) * (s.h - padT - padB); };
     ctx.font = '11px -apple-system, sans-serif';
-    ctx.fillStyle = '#8A7561';
-    ctx.strokeStyle = '#E9DFCE';
+    ctx.fillStyle = '#9AA78F';
+    ctx.strokeStyle = '#243528';
     ctx.lineWidth = 1;
     for (var g = 0; g <= 3; g++) {
       var gy = minY + (maxY - minY) * g / 3, yy = Y(gy);
@@ -546,22 +546,22 @@ var RC = (function () {
       ctx.fillText(fmtNum(gy, 0), 4, yy + 4);
     }
     if (opts.band && opts.band.length) {
-      ctx.fillStyle = 'rgba(188,90,40,0.10)';
+      ctx.fillStyle = 'rgba(224,164,88,0.12)';
       ctx.beginPath();
       opts.band.forEach(function (b, i) { var x = X(b[0]), y = Y(b[2]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
       for (var i = opts.band.length - 1; i >= 0; i--) ctx.lineTo(X(opts.band[i][0]), Y(opts.band[i][1]));
       ctx.closePath(); ctx.fill();
     }
     series.forEach(function (sr) {
-      ctx.strokeStyle = sr.color || '#BC5A28';
+      ctx.strokeStyle = sr.color || '#E0A458';
       ctx.lineWidth = 2;
       ctx.beginPath();
       sr.points.forEach(function (p, i) { i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])); });
       ctx.stroke();
-      ctx.fillStyle = sr.color || '#BC5A28';
+      ctx.fillStyle = sr.color || '#E0A458';
       sr.points.forEach(function (p) { ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 3, 0, 7); ctx.fill(); });
     });
-    ctx.fillStyle = '#8A7561';
+    ctx.fillStyle = '#9AA78F';
     ctx.fillText(fmtNum(minX, 0), padL, s.h - 6);
     ctx.fillText(fmtNum(maxX, 0), s.w - padR - 20, s.h - 6);
   }
@@ -572,14 +572,14 @@ var RC = (function () {
     series.values.forEach(function (v) { if (v > maxV) maxV = v; });
     var bw = (s.w - padL - padR) / series.values.length;
     ctx.font = '11px -apple-system, sans-serif';
-    ctx.fillStyle = '#8A7561';
+    ctx.fillStyle = '#9AA78F';
     series.values.forEach(function (v, i) {
       var bh = (s.h - padT - padB) * v / maxV;
-      ctx.fillStyle = '#BC5A28';
+      ctx.fillStyle = '#E0A458';
       ctx.fillRect(padL + i * bw + 4, s.h - padB - bh, bw - 8, bh);
-      if (v > 0) { ctx.fillStyle = '#2E2118'; ctx.fillText(String(v), padL + i * bw + bw / 2 - 3, s.h - padB - bh - 4); }
+      if (v > 0) { ctx.fillStyle = '#F2EBDD'; ctx.fillText(String(v), padL + i * bw + bw / 2 - 3, s.h - padB - bh - 4); }
       if (series.labels && series.labels[i]) {
-        ctx.fillStyle = '#8A7561';
+        ctx.fillStyle = '#9AA78F';
         ctx.fillText(series.labels[i], padL + i * bw + bw / 2 - 6, s.h - 6);
       }
     });
@@ -670,7 +670,7 @@ var RC = (function () {
       var cps = pts.filter(function (m) { return m.count != null; })
         .map(function (m) { return [monthAge(pet, m.date), m.count]; });
       if (cps.length > 1) h += '<canvas class="rc-chart" data-chart="line" data-series=\'' +
-        JSON.stringify([{ color: '#4C8C4A', points: cps }]) + '\'></canvas>';
+        JSON.stringify([{ color: '#8FB573', points: cps }]) + '\'></canvas>';
       if (cps.length) {
         var last = cps[cps.length - 1][1], prev = cps.length > 1 ? cps[cps.length - 2][1] : null;
         h += '<p class="rc-muted">' + t('当前共 %d 只', last) + (prev != null ? ' · ' + (last > prev ? t('↑%d 只', last - prev) : last < prev ? t('↓%d 只', prev - last) : t('无变化')) : '') + '</p>';
@@ -681,9 +681,9 @@ var RC = (function () {
       var lp = pts.filter(function (m) { return m.lengthCm != null; })
         .map(function (m) { return [monthAge(pet, m.date), m.lengthCm]; });
       if (wp.length > 1) h += '<div class="rc-chart-label">' + t('体重（克）') + '</div><canvas class="rc-chart" data-chart="line" data-series=\'' +
-        JSON.stringify([{ color: '#BC5A28', points: wp }]) + '\'></canvas>';
+        JSON.stringify([{ color: '#E0A458', points: wp }]) + '\'></canvas>';
       if (lp.length > 1) h += '<div class="rc-chart-label">' + t('体长（厘米）') + '</div><canvas class="rc-chart" data-chart="line" data-series=\'' +
-        JSON.stringify([{ color: '#4C8C4A', points: lp }]) + '\'></canvas>';
+        JSON.stringify([{ color: '#8FB573', points: lp }]) + '\'></canvas>';
     }
     h += recList(pts.slice().reverse().slice(0, 20), function (m) {
       var sum = isFish ? (m.count != null ? t('共 %d 只', m.count) : '') :
@@ -707,9 +707,9 @@ var RC = (function () {
     var hp = pts.filter(function (c) { return c.humidityPct != null; })
       .map(function (c, i) { return [i, c.humidityPct]; });
     if (tp.length > 1) h += '<div class="rc-chart-label">' + t('温度（°C）') + '</div><canvas class="rc-chart" data-chart="line" data-series=\'' +
-      JSON.stringify([{ color: '#BC5A28', points: tp }]) + '\'></canvas>';
+      JSON.stringify([{ color: '#E0A458', points: tp }]) + '\'></canvas>';
     if (hp.length > 1) h += '<div class="rc-chart-label">' + t('湿度（%）') + '</div><canvas class="rc-chart" data-chart="line" data-series=\'' +
-      JSON.stringify([{ color: '#4C8C4A', points: hp }]) + '\'></canvas>';
+      JSON.stringify([{ color: '#8FB573', points: hp }]) + '\'></canvas>';
     h += recList(pts.slice().reverse().slice(0, 10), function (c) {
       var out = (c.temperatureC != null && (c.temperatureC < sp.temp[0] || c.temperatureC > sp.temp[1])) ||
         (c.humidityPct != null && (c.humidityPct < sp.hum[0] || c.humidityPct > sp.hum[1]));
@@ -955,14 +955,14 @@ var RC = (function () {
     var otherPets = pets.filter(function (p) { return !spDef(p.species).isFish; });
     if (fishPets.length) {
       var series = fishPets.map(function (p) {
-        return { color: '#4C8C4A', points: p.measurements.filter(function (m) { return m.count != null; })
+        return { color: '#8FB573', points: p.measurements.filter(function (m) { return m.count != null; })
           .sort(function (a, b) { return new Date(a.date) - new Date(b.date); })
           .map(function (m) { return [monthAge(p, m.date), m.count]; }) };
       }).filter(function (s) { return s.points.length > 1; });
       if (series.length) h += '<div class="rc-chart-label">' + t('数量（只）') + '</div><canvas class="rc-chart" data-chart="line" data-series=\'' + JSON.stringify(series) + '\'></canvas>';
     }
     var wseries = otherPets.map(function (p, i) {
-      return { color: ['#BC5A28', '#4C8C4A', '#5B7A99', '#8A6D3B'][i % 4],
+      return { color: ['#E0A458', '#8FB573', '#7FA8C9', '#D9B45C'][i % 4],
         points: p.measurements.filter(function (m) { return m.weightGrams != null; })
           .sort(function (a, b) { return new Date(a.date) - new Date(b.date); })
           .map(function (m) { return [monthAge(p, m.date), m.weightGrams]; }) };
@@ -979,8 +979,8 @@ var RC = (function () {
     var last30 = all.slice(-30);
     var tp = last30.filter(function (c) { return c.temperatureC != null; }).map(function (c, i) { return [i, c.temperatureC]; });
     var hp = last30.filter(function (c) { return c.humidityPct != null; }).map(function (c, i) { return [i, c.humidityPct]; });
-    if (tp.length > 1) h += '<div class="rc-chart-label">' + t('温度（°C）') + '</div><canvas class="rc-chart" data-chart="line" data-series=\'' + JSON.stringify([{ color: '#BC5A28', points: tp }]) + '\'></canvas>';
-    if (hp.length > 1) h += '<div class="rc-chart-label">' + t('湿度（%）') + '</div><canvas class="rc-chart" data-chart="line" data-series=\'' + JSON.stringify([{ color: '#4C8C4A', points: hp }]) + '\'></canvas>';
+    if (tp.length > 1) h += '<div class="rc-chart-label">' + t('温度（°C）') + '</div><canvas class="rc-chart" data-chart="line" data-series=\'' + JSON.stringify([{ color: '#E0A458', points: tp }]) + '\'></canvas>';
+    if (hp.length > 1) h += '<div class="rc-chart-label">' + t('湿度（%）') + '</div><canvas class="rc-chart" data-chart="line" data-series=\'' + JSON.stringify([{ color: '#8FB573', points: hp }]) + '\'></canvas>';
     if (!tp.length && !hp.length) h += '<p class="rc-muted">' + t('还没有温湿度记录。') + '</p>';
     return h + '</div>';
   }
@@ -1002,7 +1002,7 @@ var RC = (function () {
     var pets = speciesPets(species);
     if (sp.isFish) {
       var series = pets.map(function (p) {
-        return { color: '#4C8C4A', points: p.measurements.filter(function (m) { return m.count != null; })
+        return { color: '#8FB573', points: p.measurements.filter(function (m) { return m.count != null; })
           .sort(function (a, b) { return new Date(a.date) - new Date(b.date); })
           .map(function (m) { return [monthAge(p, m.date), m.count]; }) };
       }).filter(function (s) { return s.points.length > 0; });
@@ -1014,7 +1014,7 @@ var RC = (function () {
     } else {
       h += '<div class="rc-sec"><h3>' + t('体重对比 · %s', spName(species)) + '</h3>';
       var wseries = pets.map(function (p, i) {
-        return { color: ['#BC5A28', '#4C8C4A', '#5B7A99'][i % 3],
+        return { color: ['#E0A458', '#8FB573', '#7FA8C9'][i % 3],
           points: p.measurements.filter(function (m) { return m.weightGrams != null; })
             .sort(function (a, b) { return new Date(a.date) - new Date(b.date); })
             .map(function (m) { return [monthAge(p, m.date), m.weightGrams]; }) };
@@ -1025,7 +1025,7 @@ var RC = (function () {
       } else h += '<p class="rc-muted">' + t('还没有足够的体重记录。') + '</p>';
       h += '</div><div class="rc-sec"><h3>' + t('体长对比 · %s', spName(species)) + '</h3>';
       var lseries = pets.map(function (p, i) {
-        return { color: ['#BC5A28', '#4C8C4A', '#5B7A99'][i % 3],
+        return { color: ['#E0A458', '#8FB573', '#7FA8C9'][i % 3],
           points: p.measurements.filter(function (m) { return m.lengthCm != null; })
             .sort(function (a, b) { return new Date(a.date) - new Date(b.date); })
             .map(function (m) { return [monthAge(p, m.date), m.lengthCm]; }) };
