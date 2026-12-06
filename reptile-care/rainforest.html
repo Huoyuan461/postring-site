@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN" data-lvt-canonical="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>雨林 · My Reptile Care 我的爬宠日记</title>
+<meta name="description" content="每只被记下过的伙伴都出现在这幅雨林画卷里，标记外圈颜色就是它的喂食状态，点击直达档案。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="page-rainforest">
+<header id="topnav" data-lvt-eid="5be2424cd8"></header>
+<div id="banner" role="status" data-lvt-eid="1da639f980"></div>
+<aside id="nav-drawer" class="dark" aria-label="导航菜单" data-i18n-attr="aria-label:nav.drawerAria" data-lvt-eid="79b8ff3792"></aside>
+<main id="main" class="page-enter" data-lvt-eid="ca156323a2">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap" data-i18n="rf.title" data-lvt-eid="24a8a93502">我的雨林</h1>
+  <section class="rf-scene" id="rf-scene" aria-label="雨林场景" data-i18n-attr="aria-label:rf.sceneAria" data-lvt-eid="d2b7b37e6e"></section>
+</main>
+<footer id="site-footer" class="site-footer" data-lvt-eid="ab71e46d01"></footer>
+<div id="modal-root" role="dialog" aria-modal="true" data-lvt-eid="5853bf1dcb"></div>
+<div id="toasts" aria-live="polite" data-lvt-eid="09cabb1e99"></div>
+<script src="assets/i18n.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/site.js"></script>
+<script>
+"use strict";
+function renderScene(){
+  const scene=$("#rf-scene");
+  const pets=activePets();
+  const s=rainforestSummary();
+  const mobile=window.innerWidth<900;
+  const pos=mobile?RF_POS_M:RF_POS;
+  const avSize=mobile?34:40;
+  scene.classList.toggle("empty",!pets.length);
+  if(!pets.length){
+    scene.innerHTML=`<div class="rf-scrim" aria-hidden="true"></div>
+      <div class="rf-card"><h2>${esc(t("rf.title"))}</h2><p class="sub">${esc(t("rf.count",{n:0}))}</p><a class="rf-back" href="pets.html">${esc(t("rf.back"))}</a><div class="rf-lang"><span class="lbl">LANGUAGE</span>${langSegHTML()}</div></div>
+      <div class="rf-empty"><p>${esc(t("rf.empty"))}</p><a class="btn btn-primary" href="pets.html#add">${icon("plus",18)}${esc(t("nav.add"))}</a></div>`;
+    bindLangSegs(); refreshLangUI();
+    return;
+  }
+  const markers=pets.map((p,i)=>{
+    const [x,y]=pos[i%pos.length];
+    const c=feedStatus(p.id);
+    const halo=c.color+"29";
+    const isOver=c.daysLeft!=null&&c.daysLeft<0&&!c.off;
+    return `<a class="rf-marker" href="pet.html?id=${encodeURIComponent(p.id)}" style="left:${x}%;top:${y}%;--mk:${c.color};--mk-halo:${halo}" aria-label="${esc(t("rf.markerAria",{name:p.name,status:c.text}))}">
+      <span class="rm-av" style="animation-delay:${(i*0.4).toFixed(1)}s">${avatarHTML(p,avSize)}${isOver?'<span class="rm-bang" aria-hidden="true">!</span>':""}</span>
+      <span class="rm-name">${esc(p.name)}</span></a>`;
+  }).join("");
+  scene.innerHTML=`<div class="rf-scrim" aria-hidden="true"></div>
+    <div class="rf-card"><h2>${esc(t("rf.title"))}</h2>
+      <p class="sub"><span class="num">${s.n}</span> ${esc(t("rf.countTail"))}</p>
+      <p class="sub">${esc(t("rf.month",{n:s.month}))} · ${s.overs?`<span style="color:var(--accent)">${esc(t("rf.over",{n:s.overs}))}</span>`:esc(t("rf.noOver"))}</p>
+      <a class="rf-back" href="pets.html">${esc(t("rf.back"))}</a>
+      <div class="rf-lang"><span class="lbl">LANGUAGE</span>${langSegHTML()}</div></div>
+    ${markers}
+    <button class="btn rf-share" id="rf-share">${icon("share",18)}${esc(t("rf.share"))}</button>
+    <button class="rf-legend-btn" id="rf-legend">${esc(t("rf.legend"))}</button>`;
+  bindLangSegs(); refreshLangUI();
+  $("#rf-share").addEventListener("click",()=>{
+    const text=t("rf.summary",{n:s.n,m:s.month,o:s.overs,s:s.sheds});
+    const done=()=>toast(t("rf.copied"),"ok");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(()=>manualCopyModal(text));
+    } else manualCopyModal(text);
+  });
+  $("#rf-legend").addEventListener("click",()=>{
+    openModal(`<h3>${esc(t("rf.legend"))}</h3>
+      <div class="sub" style="display:flex;flex-direction:column;gap:10px">
+      <p>${esc(t("rf.legendBody1"))}</p>
+      <p><span class="dot" style="background:var(--ok)"></span> ${esc(t("rf.legendOk"))}　<span class="dot" style="background:var(--soon)"></span> ${esc(t("rf.legendSoon"))}</p>
+      <p><span class="dot" style="background:var(--accent)"></span> ${esc(t("rf.legendToday"))}　<span class="dot" style="background:var(--over)"></span> ${esc(t("rf.legendOver"))}</p>
+      <p>${esc(t("rf.legendPos"))}</p></div>
+      <div class="m-actions"><button class="btn btn-outline" data-mclose>${esc(t("common.gotIt"))}</button></div>`);
+  });
+  repairAvatars();
+}
+window.pageRerender=function(){ renderScene(); document.title=t("meta.rainforest"); };
+renderScene();
+let rzT=null,lastW=window.innerWidth;
+window.addEventListener("resize",()=>{
+  clearTimeout(rzT);
+  rzT=setTimeout(()=>{ const w=window.innerWidth; if((lastW<900)!==(w<900)) renderScene(); lastW=w; },150);
+});
+</script>
+
+</body></html>

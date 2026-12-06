@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="zh-CN" data-lvt-canonical="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>档案 · My Reptile Care 我的爬宠日记</title>
+<meta name="description" content="二十个物种共用一套档案逻辑：喂食倒计时、蜕皮计数、体重体长记录与今日待办，一屏看完谁该喂了。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header id="topnav" data-lvt-eid="8747d75107"></header>
+<div id="banner" role="status" data-lvt-eid="e8c799c0c3"></div>
+<aside id="nav-drawer" class="dark" aria-label="导航菜单" data-i18n-attr="aria-label:nav.drawerAria" data-lvt-eid="e62d9d274c"></aside>
+<main id="main" class="page-enter" data-lvt-eid="2d1d4b1ed8">
+  <section class="band dark" data-lvt-eid="c27b8b0db0">
+    <div class="band-deco" aria-hidden="true" data-lvt-eid="d45954292e"><svg viewBox="0 0 340 200" fill="none" data-lvt-eid="376f80fd6d"><path d="M-20 60c80-40 180-52 280-30" stroke="rgba(237,231,218,0.14)" stroke-width="1" data-lvt-eid="acc1fff776"></path><path d="M-20 90c90-44 200-56 300-32" stroke="rgba(237,231,218,0.10)" stroke-width="1" data-lvt-eid="d2133c4606"></path><path d="M-20 120c100-48 220-60 320-34" stroke="rgba(237,231,218,0.07)" stroke-width="1" data-lvt-eid="6ac52554c0"></path></svg></div>
+    <div class="wrap band-inner" data-lvt-eid="c38699ae8b">
+      <div class="band-txt" data-lvt-eid="0a00a45e72">
+        <nav class="crumbs" aria-label="面包屑" data-i18n-attr="aria-label:crumb.aria" data-lvt-eid="0c20688a30"><a href="index.html" data-i18n="crumb.home" data-lvt-eid="3da30a0ea2">首页</a><span class="sep" data-lvt-eid="4d1e374d0f">/</span><span data-i18n="pets.h1" data-lvt-eid="eee93ca04a">档案</span></nav>
+        <h1 data-i18n="pets.h1" data-lvt-eid="7387e3c212">档案</h1>
+        <p class="band-lede" data-i18n="pets.lede" data-lvt-eid="d6412d1126">二十个物种，一套档案逻辑。</p>
+      </div>
+      <div class="band-actions" id="add" data-lvt-eid="bd2fb474a4">
+        <button class="btn btn-primary" data-add-pet="" data-i18n="nav.add" data-lvt-eid="8f42d2c05e">添加宠物</button>
+      </div>
+    </div>
+  </section>
+  <div class="wrap" data-lvt-eid="e3bf4616b4">
+    <div class="pets-toolbar" data-lvt-eid="f6e3c4cc4b">
+      <input class="inp" type="search" id="pet-search" placeholder="按名字或物种搜索…" aria-label="搜索宠物" data-i18n-attr="placeholder:pets.searchPh;aria-label:pets.searchAria" data-lvt-eid="0e6ff88411">
+      <button class="chip" id="chip-due" aria-pressed="false" data-i18n="pets.due" data-lvt-eid="87f231faf9">只看待喂</button>
+      <button class="chip" id="chip-over" aria-pressed="false" data-i18n="pets.over" data-lvt-eid="e6bb7a16d9">只看逾期</button>
+      <select class="inp" id="pet-sort" aria-label="排序方式" data-i18n-attr="aria-label:pets.sortAria" data-lvt-eid="b0e7e6f1f7">
+        <option value="feed" data-i18n="pets.sort.feed" data-lvt-eid="8fe45f9513">按下次喂食</option>
+        <option value="name" data-i18n="pets.sort.name" data-lvt-eid="c0e2335c59">按名字</option>
+        <option value="created" data-i18n="pets.sort.created" data-lvt-eid="0da6e52f27">按建档时间</option>
+      </select>
+    </div>
+    <div id="pet-grid-slot" data-lvt-eid="6380ca35e6"></div>
+    <div id="quota-slot" data-lvt-eid="05054fb4e9"></div>
+    <div id="arch-slot" style="padding-bottom:64px" data-lvt-eid="f15cd16e11"></div>
+  </div>
+</main>
+<footer id="site-footer" class="site-footer" data-lvt-eid="f16e93a095"></footer>
+<div id="modal-root" role="dialog" aria-modal="true" data-lvt-eid="e55262d759"></div>
+<div id="toasts" aria-live="polite" data-lvt-eid="5be49a5036"></div>
+<script src="assets/i18n.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/site.js"></script>
+<script>
+"use strict";
+const ui={search:"",filterDue:false,filterOver:false,sort:"feed"};
+function applyHash(){
+  const h=location.hash;
+  if(h==="#today"){ ui.filterDue=true; }
+  else if(h==="#overdue"){ ui.filterOver=true; }
+  else if(h==="#add"){ setTimeout(addPetFlow,60); }
+  else if(h==="#search"){ setTimeout(()=>{ const s=$("#pet-search"); if(s) s.focus(); },60); }
+}
+function filteredPets(){
+  let list=activePets();
+  if(ui.search){
+    const q=ui.search.toLowerCase();
+    list=list.filter(p=>{ const sp=SP[p.species]; return p.name.toLowerCase().includes(q)||sp.zh.includes(ui.search)||sp.en.toLowerCase().includes(q); });
+  }
+  if(ui.filterDue) list=list.filter(p=>{ const c=feedStatus(p.id); return !c.off&&c.daysLeft!=null&&c.daysLeft<=0; });
+  if(ui.filterOver) list=list.filter(p=>overdueItems(p.id).length>0);
+  if(ui.sort==="name") list=list.slice().sort((a,b)=>a.name.localeCompare(b.name,"zh"));
+  else if(ui.sort==="created") list=list.slice().sort((a,b)=>a.createdAt<b.createdAt?1:a.createdAt>b.createdAt?-1:0);
+  else list=list.slice().sort((a,b)=>{
+    const ca=feedStatus(a.id), cb=feedStatus(b.id);
+    const ka=ca.off||ca.daysLeft==null?9e9:ca.daysLeft, kb=cb.off||cb.daysLeft==null?9e9:cb.daysLeft;
+    return ka-kb;
+  });
+  return list;
+}
+function petCardHTML(p){
+  const sp=SP[p.species]; const c=feedStatus(p.id); const sh=shedInfo(p.id);
+  const u=speciesUnits(p.species);
+  const w=currentWeight(p), l=currentLength(p);
+  const measure=u.primary==="weight"
+    ?(w!=null?`<span><span class="num">${fmtWeight(w)}</span> <span class="unit">${uWeight()}</span> ${esc(t("measure.weight"))}</span>`:`<span class="weak">${esc(t("measure.weight"))} —</span>`)
+    :(l!=null?`<span><span class="num">${fmtLength(l)}</span> <span class="unit">${uLength()}</span> ${esc(measureName(u))}</span>`:`<span class="weak">${esc(measureName(u))} —</span>`);
+  const badge=c.off?t("reminders.off"):c.text;
+  return `<a class="pet-card" href="pet.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(t("pets.cardAria",{name:p.name}))}">
+    <span class="pc-top">${avatarHTML(p,56)}<span class="pc-names"><span class="pc-name">${esc(p.name)}</span><span class="pc-sp">${esc(spPair(p.species))}</span></span></span>
+    <span class="pc-data">${measure}<span><span class="num">${petAgeMonths(p)}</span> ${esc(t("unit.months"))}</span><span>${esc(t("pets.sheds",{n:sh.count}))}</span></span>
+    <span class="pc-badge" style="color:${statusInk(c)}">${esc(badge)}</span></a>`;
+}
+function renderGrid(){
+  const pets=filteredPets();
+  const filtering=ui.search||ui.filterDue||ui.filterOver;
+  $("#pet-grid-slot").innerHTML=pets.length
+    ?`<div class="pet-grid">${pets.map(petCardHTML).join("")}</div>`
+    :`<div class="empty"><p>${esc(filtering?t("pets.noMatch"):t("index.today.empty"))}</p>${filtering?"":`<button class="btn btn-primary" data-add-pet>${icon("plus",18)}${esc(t("nav.add"))}</button>`}</div>`;
+  bindAdd();
+  repairAvatars();
+}
+function renderQuota(){
+  const n=activePets().length;
+  $("#quota-slot").innerHTML=state.pro
+    ?`<p class="quota-line"><span class="dot ok" aria-hidden="true"></span>${esc(t("rail.quotaPro"))}</p>`
+    :`<p class="quota-line">${esc(t("pets.quotaFree",{limit:FREE_LIMIT,n}))}</p>`;
+}
+function renderArch(){
+  const archived=state.pets.filter(p=>p.archived);
+  const slot=$("#arch-slot");
+  if(!archived.length){ slot.innerHTML=""; return; }
+  const wasOpen=slot.querySelector("details")&&slot.querySelector("details").open;
+  slot.innerHTML=`<details class="arch-box" ${wasOpen?"open":""}><summary>${esc(t("pets.arch",{n:archived.length}))}</summary>
+    ${archived.map(p=>`<div class="rec-item">${avatarHTML(p,34)}<span class="ri-main">${esc(p.name)} <span class="sub">${esc(spName(p.species))}</span></span><button class="btn btn-text" data-restore="${p.id}">${esc(t("pets.restore"))}</button><button class="btn btn-text danger" data-hard-del="${p.id}">${esc(t("pets.hardDel"))}</button></div>`).join("")}</details>`;
+  slot.querySelectorAll("[data-restore]").forEach(b=>b.addEventListener("click",()=>{
+    const p=petById(b.dataset.restore);
+    if(!state.pro&&activePets().length>=FREE_LIMIT){ toast(t("pets.restoreFull",{limit:FREE_LIMIT}),"warn"); return; }
+    p.archived=false; save(); toast(t("pets.restored",{name:p.name}),"ok"); rerender();
+  }));
+  slot.querySelectorAll("[data-hard-del]").forEach(b=>b.addEventListener("click",()=>{
+    const p=petById(b.dataset.hardDel);
+    confirmModal({title:t("pets.hardDelTitle",{name:p.name}),body:esc(t("pets.hardDelBody")),confirmText:t("common.delete"),inputWord:p.name,onConfirm:()=>{
+      state.events=state.events.filter(e=>e.petId!==p.id);
+      state.pairs.forEach(pr=>{ if(pr.aPetId===p.id){pr.aPetId=null;pr.label=pr.label||p.name;} if(pr.bPetId===p.id){pr.bPetId=null;pr.label=p.name;} });
+      state.pets=state.pets.filter(x=>x.id!==p.id);
+      save(); toast(t("pets.deleted",{name:p.name}),"warn"); rerender();
+    }});
+  }));
+  repairAvatars();
+}
+function bindAdd(){ document.querySelectorAll("[data-add-pet]").forEach(b=>{ if(!b.dataset.bound){ b.dataset.bound="1"; b.addEventListener("click",addPetFlow); } }); }
+function renderAll(){
+  $("#chip-due").classList.toggle("on",ui.filterDue); $("#chip-due").setAttribute("aria-pressed",ui.filterDue);
+  $("#chip-over").classList.toggle("on",ui.filterOver); $("#chip-over").setAttribute("aria-pressed",ui.filterOver);
+  renderGrid(); renderQuota(); renderArch();
+  document.title=t("meta.pets");
+}
+window.pageRerender=renderAll;
+$("#pet-search").addEventListener("input",e=>{ ui.search=e.target.value; renderGrid(); });
+$("#chip-due").addEventListener("click",()=>{ ui.filterDue=!ui.filterDue; renderAll(); });
+$("#chip-over").addEventListener("click",()=>{ ui.filterOver=!ui.filterOver; renderAll(); });
+$("#pet-sort").addEventListener("change",e=>{ ui.sort=e.target.value; renderGrid(); });
+window.addEventListener("hashchange",()=>{ applyHash(); renderAll(); });
+applyHash();
+renderAll();
+bindAdd();
+renderRails({items:[
+  {sel:".pets-toolbar",key:"pets.rail.tools"},
+  {sel:"#pet-grid-slot",key:"pets.rail.grid"},
+  {sel:"#quota-slot",key:"pets.rail.quota"},
+  {sel:"#arch-slot",key:"pets.rail.arch",hideEmpty:true}
+]});
+</script>
+</body></html>

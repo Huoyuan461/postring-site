@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="zh-CN" data-lvt-canonical="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>宠物详情 · My Reptile Care 我的爬宠日记</title>
+<meta name="description" content="单只宠物的饲养档案：喂食与称重倒计时、体重体长记录、蜕皮计数与成长记录。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header id="topnav" data-lvt-eid="43676bdd7a"></header>
+<div id="banner" role="status" data-lvt-eid="8e0bfcc7a1"></div>
+<aside id="nav-drawer" class="dark" aria-label="导航菜单" data-i18n-attr="aria-label:nav.drawerAria" data-lvt-eid="cf5aa43905"></aside>
+<main id="main" class="page-enter" data-lvt-eid="54383c3dc7">
+  <section class="band dark" data-lvt-eid="1889368a48">
+    <div class="band-deco" aria-hidden="true" data-lvt-eid="560cd00fa7"><svg viewBox="0 0 340 200" fill="none" data-lvt-eid="cc8b3a5b99"><path d="M-20 60c80-40 180-52 280-30" stroke="rgba(237,231,218,0.14)" stroke-width="1" data-lvt-eid="13173ec7e3"></path><path d="M-20 90c90-44 200-56 300-32" stroke="rgba(237,231,218,0.10)" stroke-width="1" data-lvt-eid="9b7c6ff9f9"></path><path d="M-20 120c100-48 220-60 320-34" stroke="rgba(237,231,218,0.07)" stroke-width="1" data-lvt-eid="14f0bf98c4"></path></svg></div>
+    <div class="wrap band-inner" id="band-slot" data-lvt-eid="733628a1d5"></div>
+  </section>
+  <div class="wrap detail-wrap" id="detail-slot" data-lvt-eid="b3ca6cd4ba"></div>
+</main>
+<footer id="site-footer" class="site-footer" data-lvt-eid="4b842e1069"></footer>
+<div id="modal-root" role="dialog" aria-modal="true" data-lvt-eid="a530cebaa2"></div>
+<div id="toasts" aria-live="polite" data-lvt-eid="d19860cb0d"></div>
+<script src="assets/i18n.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/petdetail.js"></script>
+<script>
+"use strict";
+const petId=new URLSearchParams(location.search).get("id");
+const pet=petId?petById(petId):null;
+function syncTitle(){ document.title=pet?t("pet.title",{name:pet.name}):t("meta.pet"); }
+syncTitle();
+function renderBand(){
+  const slot=$("#band-slot");
+  if(!pet){
+    slot.innerHTML=`<div class="band-txt"><nav class="crumbs" aria-label="${esc(t("crumb.aria"))}"><a href="index.html">${esc(t("crumb.home"))}</a><span class="sep">/</span><a href="pets.html">${esc(t("pets.h1"))}</a></nav><h1>${esc(t("pet.notFound"))}</h1><p class="band-lede">${esc(t("pet.notFoundLede"))}</p></div><div class="band-actions"><a class="btn btn-primary" href="pets.html">${esc(t("pet.back"))}</a></div>`;
+    return;
+  }
+  const sexSym=pet.sex==="male"?"♂":pet.sex==="female"?"♀":t("pet.sexUnknown");
+  const u=speciesUnits(pet.species);
+  const arthro=isArthro(pet.species);
+  slot.innerHTML=`<div class="band-txt">
+    <nav class="crumbs" aria-label="${esc(t("crumb.aria"))}"><a href="index.html">${esc(t("crumb.home"))}</a><span class="sep">/</span><a href="pets.html">${esc(t("pets.h1"))}</a><span class="sep">/</span><span>${esc(pet.name)}</span></nav>
+    <h1>${esc(pet.name)}</h1>
+    <p class="band-lede">${esc(spPair(pet.species))} · ${esc(sexSym)} · <span class="num">${petAgeMonths(pet)}</span> ${esc(t("unit.months"))}${pet.archived?" · "+esc(t("pet.archived")):""}</p>
+  </div>
+  <div class="band-actions">
+    <button class="btn btn-primary" data-ev="feeding">${icon("feeding",18)}${esc(t("pet.logFeed"))}</button>
+    <button class="btn btn-outline" data-ev="shed">${esc(t("pet.logShed"))}</button>
+    ${arthro?`<button class="btn btn-outline" data-ev="length">${esc(t("pet.logMeasure",{m:measureName(u)}))}</button>`:`<button class="btn btn-outline" data-ev="weigh">${esc(t("pet.logWeight"))}</button>`}
+    <button class="btn btn-text" id="pd-edit">${esc(t("common.edit"))}</button>
+    ${pet.archived?"":`<button class="btn btn-text" id="pd-archive">${esc(t("common.archive"))}</button>`}
+  </div>`;
+  slot.querySelectorAll("[data-ev]").forEach(b=>b.addEventListener("click",()=>eventModal(pet.id,b.dataset.ev)));
+  slot.querySelector("#pd-edit").addEventListener("click",()=>petFormModal(pet));
+  const ar=slot.querySelector("#pd-archive");
+  if(ar) ar.addEventListener("click",()=>archivePetConfirm(pet.id,()=>{ location.href="pets.html"; }));
+}
+function renderDetail(){ renderPetDetail(pet,$("#detail-slot")); }
+function renderAll(){ renderBand(); renderDetail(); syncTitle(); }
+window.pageRerender=renderAll;
+renderAll();
+renderRails({items:[
+  {sel:"#detail-slot .stat-strip",key:"detail.rail.stats"},
+  {sel:"#detail-slot .note-sec",key:"detail.rail.note"},
+  {el:()=>document.querySelectorAll("#detail-slot .pd-cols .d-sec")[0],key:"detail.rail.growth"},
+  {el:()=>document.querySelectorAll("#detail-slot .pd-cols .d-sec")[1],key:"detail.rail.recent"}
+]});
+</script>
+
+</body></html>

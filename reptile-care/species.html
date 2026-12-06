@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-CN" data-lvt-canonical="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>二十种物种 · 物种图鉴 · My Reptile Care 我的爬宠日记</title>
+<meta name="description" content="同一本日记覆盖二十种常见爬宠、异宠与节肢类：守宫与蜥蜴、蛇、龟蛙螈鱼、节肢与多足，档案模板按物种区分显示单位。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header id="topnav" data-lvt-eid="b78878d4cf"></header>
+<div id="banner" role="status" data-lvt-eid="ba67d7361d"></div>
+<aside id="nav-drawer" class="dark" aria-label="导航菜单" data-i18n-attr="aria-label:nav.drawerAria" data-lvt-eid="6c8a24ea12"></aside>
+<main id="main" class="page-enter" data-lvt-eid="558e1fb583">
+  <section class="band dark" data-lvt-eid="ec3827cc98">
+    <div class="band-deco" aria-hidden="true" data-lvt-eid="a7058a51da"><svg viewBox="0 0 340 200" fill="none" data-lvt-eid="598e823fcb"><path d="M-20 60c80-40 180-52 280-30" stroke="rgba(237,231,218,0.14)" stroke-width="1" data-lvt-eid="4b379edf4e"></path><path d="M-20 90c90-44 200-56 300-32" stroke="rgba(237,231,218,0.10)" stroke-width="1" data-lvt-eid="e785807125"></path><path d="M-20 120c100-48 220-60 320-34" stroke="rgba(237,231,218,0.07)" stroke-width="1" data-lvt-eid="b286c00719"></path></svg></div>
+    <div class="wrap band-inner" data-lvt-eid="73d795dc3e">
+      <div class="band-txt" data-lvt-eid="87649d6d2d">
+        <nav class="crumbs" aria-label="面包屑" data-lvt-eid="537920d766"><a href="index.html" data-i18n="crumb.home" data-lvt-eid="84aa6cb61e">首页</a><span class="sep" data-lvt-eid="2cbf5e7350">/</span><span data-i18n="footer.species" data-lvt-eid="456ec3b6d3">物种图鉴</span></nav>
+        <h1 data-i18n="species.h1" data-lvt-eid="69b0298bec">二十种物种</h1>
+        <p class="band-lede" data-i18n="species.lede" data-lvt-eid="13b536dd82">同一本日记，覆盖下面这些常见爬宠、异宠与节肢类。新增宠物时可从这二十种里选，档案模板按物种区分显示单位。</p>
+      </div>
+    </div>
+  </section>
+  <div class="bleed sp-plate" data-lvt-eid="6006b16d9b"><img src="assets/img/species-plate.png" alt="十四种爬行与两栖类爬宠的暖米底手绘散排图版" data-i18n-attr="alt:species.plateAlt" loading="lazy" onerror="this.parentNode.style.display='none';document.getElementById('plate-note').style.display='none'" data-lvt-eid="06d21dbacd"></div>
+  <div class="wrap" style="padding-bottom:64px" data-lvt-eid="ff6c2a2a71">
+    <p class="sp-plate-note" id="plate-note" data-i18n="species.plateNote" data-lvt-eid="e522a97489">图版仅含爬行与两栖类；节肢类见下方清单。</p>
+    <div id="sp-groups-slot" data-lvt-eid="8c049538c8"></div>
+    <p class="sub weak" style="font-size:13px;margin-top:24px" data-i18n="species.foot" data-lvt-eid="c8d5f29632">节肢类的孵化期与妊娠期为常见参考值，个体与物种差异较大，上线前请按实际观察校准。</p>
+    <p style="margin-top:24px" data-lvt-eid="28d7b7d0a4"><a href="pets.html#add" data-i18n="species.add" data-lvt-eid="54f16ab223">去档案里添加一只 →</a></p>
+  </div>
+</main>
+<footer id="site-footer" class="site-footer" data-lvt-eid="c727a64dbe"></footer>
+<div id="modal-root" role="dialog" aria-modal="true" data-lvt-eid="0864b80b54"></div>
+<div id="toasts" aria-live="polite" data-lvt-eid="613570ccd2"></div>
+<script src="assets/i18n.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/site.js"></script>
+<script>
+"use strict";
+/* 饲养提示：只用数据里已有的备注与计量说明，没有的不编（词典按语言取） */
+const SP_HINT_KEYS=["chilean_rose_tarantula","emperor_scorpion","dubian_millipede","less_spined_centipede","grey_white_hermit_crab"];
+function renderGroups(){
+  $("#sp-groups-slot").innerHTML=SPECIES_GROUPS.map((g,gi)=>{
+    const list=SPECIES.filter(sp=>sp.group===g.key);
+    return `<section class="sp-group" data-g="${g.key}" aria-label="${esc(groupName(g.key))}">
+      <div class="sec-head"><h2 class="t-panel">${esc(groupName(g.key))}</h2>${isEn()?"":`<span class="lbl">${g.en}</span>`}</div>
+      <div class="sp-grid">${list.map(sp=>{
+        const u=speciesUnits(sp.key);
+        const mName=u.primary==="weight"?t("measure.weight"):measureName(u);
+        const mUnit=u.primary==="weight"?uWeight():uLength();
+        const hint=SP_HINT_KEYS.includes(sp.key)?t("spHint."+sp.key):"";
+        return `<div class="sp-card"><span class="sp-av-slot">${speciesAvatarHTML(sp.key,72)}</span><b>${esc(spName(sp.key))}</b><span class="sp-en">${esc(spName2(sp.key))}</span><span class="sp-measure">${esc(mName)} · ${mUnit}</span>${hint?`<span class="sp-hint">${esc(hint)}</span>`:""}</div>`;
+      }).join("")}</div></section>`;
+  }).join("");
+  repairAvatars();
+  document.title=t("meta.species");
+}
+window.pageRerender=renderGroups;
+renderGroups();
+renderRails({items:()=>SPECIES_GROUPS.map(g=>({
+  sel:'#sp-groups-slot section[data-g="'+g.key+'"]',
+  label:groupName(g.key)+" "+SPECIES.filter(sp=>sp.group===g.key).length
+}))});
+</script>
+
+</body></html>

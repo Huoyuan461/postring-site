@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN" data-lvt-canonical="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>繁育 · My Reptile Care 我的爬宠日记</title>
+<meta name="description" content="交配、产卵、孵化三个节点单独记一本账：配对、窝、逐枚蛋的状态与孵化倒计时，卵生与卵胎生分开推算。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header id="topnav" data-lvt-eid="5c10240d80"></header>
+<div id="banner" role="status" data-lvt-eid="6a4ae9582e"></div>
+<aside id="nav-drawer" class="dark" aria-label="导航菜单" data-i18n-attr="aria-label:nav.drawerAria" data-lvt-eid="84aeff6e1d"></aside>
+<main id="main" class="page-enter" data-lvt-eid="e884390f79">
+  <section class="band dark" data-lvt-eid="ec5735d1d5">
+    <div class="band-deco" aria-hidden="true" data-lvt-eid="2813b620a4"><svg viewBox="0 0 340 200" fill="none" data-lvt-eid="ab1f3c1139"><path d="M-20 60c80-40 180-52 280-30" stroke="rgba(237,231,218,0.14)" stroke-width="1" data-lvt-eid="2c5578428c"></path><path d="M-20 90c90-44 200-56 300-32" stroke="rgba(237,231,218,0.10)" stroke-width="1" data-lvt-eid="61aa897cfc"></path><path d="M-20 120c100-48 220-60 320-34" stroke="rgba(237,231,218,0.07)" stroke-width="1" data-lvt-eid="e122aa15c9"></path></svg></div>
+    <div class="wrap band-inner" data-lvt-eid="39354006fc">
+      <div class="band-txt" data-lvt-eid="ea727ef1af">
+        <nav class="crumbs" aria-label="面包屑" data-lvt-eid="9e2378a52e"><a href="index.html" data-i18n="crumb.home" data-lvt-eid="5ca64d3a5a">首页</a><span class="sep" data-lvt-eid="1c149b95f4">/</span><span data-i18n="br.h1" data-lvt-eid="014cdea204">繁育</span></nav>
+        <h1 data-i18n="br.h1" data-lvt-eid="bcb7c27344">繁育</h1>
+        <p class="band-lede" data-i18n="br.lede" data-lvt-eid="dec7e492f5">一本给繁殖玩家的账。</p>
+      </div>
+      <div class="band-actions" data-lvt-eid="8b0bae82e7"><button class="btn btn-primary" data-add-pair="" data-i18n="br.addPair" data-lvt-eid="62c7949047">添加配对</button></div>
+    </div>
+  </section>
+  <div class="wrap br-list" id="br-slot" data-lvt-eid="1538aad92e"></div>
+</main>
+<footer id="site-footer" class="site-footer" data-lvt-eid="29d8065df4"></footer>
+<div id="modal-root" role="dialog" aria-modal="true" data-lvt-eid="74fafefe7e"></div>
+<div id="toasts" aria-live="polite" data-lvt-eid="f8de359788"></div>
+<script src="assets/i18n.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/breeding.js"></script>
+<script>
+"use strict";
+window.pageRerender=function(){ renderBreeding(); document.title=t("meta.breeding"); };
+renderBreeding();
+renderRails({items:()=>state.pairs.map(pr=>{
+  const a=petById(pr.aPetId), b=petById(pr.bPetId);
+  const aN=a?a.name:(pr.label||t("common.external"));
+  const solo=!!pr.aPetId&&!pr.bPetId&&!!a;
+  const bN=b?b.name:(pr.label||t("common.external"));
+  return {sel:'#br-slot article[data-pair-id="'+pr.id+'"]',label:aN+(solo?"":" × "+bN)};
+}),emptyText:t("br.railEmpty")});
+</script>
+
+</body></html>

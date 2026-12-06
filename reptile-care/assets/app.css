@@ -1,0 +1,149 @@
+/* ============================================================
+   My Reptile Care · app.css — 桌面工作台布局（独立操作环境）
+   复用 site.css 的配色 / 字体 / 组件变量；只加工作台自己的骨架
+   ============================================================ */
+body.wb{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+
+/* ---------- 顶部返回条 ---------- */
+.wb-top{height:44px;flex:none;background:var(--nav-bg);border-top:1px solid var(--dline);display:flex;align-items:center;gap:16px;padding:0 20px;color:var(--nav-fg2);font-size:13px}
+.wt-back{color:var(--nav-fg);font:500 13px/1 var(--sans);padding:8px 0;white-space:nowrap}
+.wt-back:hover{color:var(--glow)}
+.wt-note{font-size:13px;color:var(--nav-fg2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt-help{margin-left:auto;color:var(--nav-fg2);font-size:13px;padding:8px;white-space:nowrap;flex:none}
+.wt-help:hover{color:var(--nav-fg)}
+.wb-top .lang-seg{height:30px}
+.wb-top .lang-opt{font-size:11px}
+.wb-top :focus-visible,.wb-nav :focus-visible,.wb-tabs :focus-visible{outline-color:var(--glow)}
+
+/* ---------- 左侧导航 ---------- */
+.wb-shell{flex:1;display:flex;min-height:0}
+.wb-nav{width:248px;flex:none;background:var(--nav-bg);color:var(--nav-fg);display:flex;flex-direction:column;padding:20px 0 16px;min-height:0}
+.wn-brand{padding:0 20px 16px}
+.wn-items{flex:1;display:flex;flex-direction:column;gap:2px;padding:8px 0;overflow-y:auto}
+.wn-item{display:flex;align-items:center;gap:12px;padding:12px 18px;color:var(--nav-fg2);border-left:2px solid transparent;transition:background 120ms,color 120ms}
+.wn-item:hover{color:var(--nav-fg)}
+.wn-item.on{background:var(--nav-bg2);border-left-color:var(--accent);color:var(--nav-fg)}
+.wn-item svg{flex:none}
+.wn-txt{flex:1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
+.wn-zh{font:500 14px/1.4 var(--sans)}
+.wn-en{font:500 10px/1 var(--num);letter-spacing:.1em;color:var(--nav-fg2)}
+.wn-pro{border-top:1px solid var(--dline);margin-top:8px;padding:14px 20px 0;font-size:13px;color:var(--nav-fg2);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.wn-pro .wp-line{display:flex;align-items:center;gap:8px}
+.wn-pro .btn-text{color:var(--glow);padding:0;height:auto;min-height:32px;font-size:13px}
+.wn-pro .btn-text:hover{color:var(--nav-fg)}
+
+/* ---------- 内容区 ---------- */
+.wb-main{flex:1;min-width:0;background:var(--bg);display:flex;flex-direction:column;min-height:0}
+.wb-view{flex:1;min-height:0;display:flex;flex-direction:column}
+.wb-scroll{flex:1;overflow-y:auto;padding:0 24px}
+.wb-viewhead{display:flex;align-items:center;gap:12px;padding:20px 0 8px;flex-wrap:wrap}
+.wb-viewhead h1{font:600 22px/1.4 var(--font-title)}
+.wb-viewhead .lbl{flex:none}
+.wb-viewhead .vh-right{margin-left:auto}
+#view-breeding .br-list{padding:16px 0 48px}
+#view-settings .set-wrap{padding:16px 0 48px}
+
+/* ---------- 档案：主从双栏 ---------- */
+.wb-pets{flex:1;display:flex;min-height:0}
+.wbp-list{width:360px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.wbp-toolbar{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.wbp-today{font-size:13px;color:var(--fg2);display:flex;gap:12px;flex-wrap:wrap}
+.wbp-today .num{color:var(--fg)}
+.wbp-today .wt-over{color:var(--over)}
+.wbp-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wbp-controls .inp[type=search]{flex:1 1 120px;min-width:120px;height:36px}
+.wbp-controls .chip{height:32px}
+.wbp-add{height:36px;padding:0 14px;font-size:13px}
+.wbp-items{flex:1;overflow-y:auto}
+.wbp-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:92px;padding:12px 14px;border-bottom:1px solid var(--line);border-left:2px solid transparent;transition:background 120ms}
+.wbp-item:hover{background:rgba(26,33,28,.04)}
+.wbp-item.on{background:var(--surface2);border-left-color:var(--accent)}
+.wi-main{flex:1;min-width:0}
+.wi-name{font:600 15px/1.4 var(--font-title);display:block}
+.wi-sp{font-size:11px;color:var(--fg3);display:block}
+.wi-data{display:flex;gap:10px;font-size:12px;color:var(--fg2);margin-top:3px;flex-wrap:wrap}
+.wi-data .num{color:var(--fg)}
+.wi-badge{font:500 12px/1.4 var(--sans);flex:none;text-align:right;max-width:88px}
+.wbp-detail{flex:1;overflow-y:auto;padding:24px 32px 48px;min-width:0}
+.wbp-detail-inner{max-width:760px}
+.wd-back{display:none;margin-bottom:12px}
+.wd-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.wd-head .wd-names{flex:1;min-width:160px}
+.wd-head h2{font:600 22px/1.3 var(--font-title)}
+.wd-head .sub{margin-top:2px}
+.wd-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wb-note-sec{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.wb-d-sec{margin-top:28px}
+
+/* ---------- 雨林 ---------- */
+#view-rainforest{position:relative}
+.wb-rf{flex:1;min-height:0}
+#view-rainforest .rf-scene{min-height:0;height:100%}
+button.rf-marker{background:none}
+.wb-drawer{position:absolute;top:0;right:0;bottom:0;width:420px;max-width:100%;background:var(--surface);border-left:1px solid var(--line);z-index:6;overflow-y:auto;padding:20px 24px 32px;animation:wbDrawerIn 200ms ease-out both}
+@keyframes wbDrawerIn{from{transform:translateX(24px);opacity:0}to{transform:translateX(0);opacity:1}}
+.wbd-head{display:flex;align-items:flex-start;gap:12px}
+.wbd-head .wbd-names{flex:1;min-width:0}
+.wbd-head h2{font:600 19px/1.4 var(--font-title)}
+.wbd-close{flex:none}
+.wbd-stats{display:flex;flex-direction:column;gap:0;margin-top:16px;border-top:1px solid var(--line)}
+.wbd-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.wbd-row .wbd-txt{flex:1;font-size:14px}
+.wbd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- 时间线 ---------- */
+.wb-tl{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 24px}
+#view-timeline .tl-toolbar{padding:8px 0 16px}
+.wb-tl-body{flex:1;min-height:0;padding-bottom:0;grid-template-columns:minmax(0,1fr) 380px}
+#view-timeline .tl-charts{overflow-y:auto;padding:24px 32px 48px 0}
+#view-timeline .tl-charts-inner{max-width:none}
+#view-timeline .tl-stream{position:static;top:auto;max-height:none;overflow-y:auto;padding:24px 0 48px 24px}
+
+/* ---------- 底部 Tab（<900） ---------- */
+.wb-tabs{display:none;flex:none;background:var(--nav-bg);border-top:1px solid var(--dline);padding-bottom:env(safe-area-inset-bottom)}
+.wb-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 7px;color:var(--nav-fg2);font:500 11px/1 var(--sans);min-height:56px;justify-content:center}
+.wb-tabs a.on{color:var(--glow)}
+
+/* ---------- 1024–1199：图标栏 ---------- */
+@media (min-width:900px) and (max-width:1199px){
+  .wb-nav{width:76px}
+  .wn-brand{padding:0 0 16px;display:flex;justify-content:center}
+  .wn-brand .brand-txt{display:none}
+  .wn-item{justify-content:center;padding:14px 0}
+  .wn-txt{display:none}
+  .wn-pro{align-items:center;padding:12px 8px 0}
+  .wn-pro .wp-line span,.wn-pro .wp-sub,.wn-pro .btn-text{display:none}
+}
+@media (max-width:1279px){
+  .wbp-detail .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .wbp-detail .stat-cell:nth-child(3){border-left:0}
+  .wbp-detail .stat-cell:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:1199px){
+  .wb-tl-body{display:block;overflow-y:auto}
+  #view-timeline .tl-charts{overflow:visible;padding-right:0}
+  #view-timeline .tl-stream{border-left:0;border-top:1px solid var(--line);padding-left:0;overflow:visible}
+}
+@media (max-width:1023px){
+  .wb-drawer{width:100%;border-left:0}
+}
+@media (max-width:899px){
+  .wt-note{display:none}
+  .wb-nav{display:none}
+  .wb-tabs{display:flex}
+  .wt-note{font-size:12px}
+  .wbp-list{width:100%;border-right:0}
+  .wbp-detail{display:none;padding:16px 20px 48px}
+  .wb-pets.show-detail .wbp-list{display:none}
+  .wb-pets.show-detail .wbp-detail{display:block}
+  .wd-back{display:inline-flex}
+  .wb-scroll{padding:0 20px}
+  .wb-tl{padding:0 20px}
+  .wbp-controls .inp[type=search]{height:44px}
+  .wbp-controls .chip{height:36px}
+  .wbp-add{height:44px}
+}
+/* 工作台详情面板内：成长记录与最近记录纵向排（面板本身已是右栏） */
+.wbp-detail .pd-cols{display:block;margin-top:28px}
+.wbp-detail .pd-cols .pd-stream{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:28px;padding-top:20px}

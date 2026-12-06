@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh-CN" data-lvt-canonical="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>时间线 · My Reptile Care 我的爬宠日记</title>
+<meta name="description" content="活动热力图、每周喂食频率与体重体长曲线，按月筛选、按宠物筛选，可导出 CSV。日志攒久了就是健康曲线。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header id="topnav" data-lvt-eid="133cc8ab20"></header>
+<div id="banner" role="status" data-lvt-eid="9068d9ef08"></div>
+<aside id="nav-drawer" class="dark" aria-label="导航菜单" data-i18n-attr="aria-label:nav.drawerAria" data-lvt-eid="95dc1a2ed3"></aside>
+<main id="main" class="page-enter" data-lvt-eid="c1f825e562">
+  <section class="band dark" data-lvt-eid="0d05a95ce0">
+    <div class="band-deco" aria-hidden="true" data-lvt-eid="7b1cbb7e05"><svg viewBox="0 0 340 200" fill="none" data-lvt-eid="5ff6b348a2"><path d="M-20 60c80-40 180-52 280-30" stroke="rgba(237,231,218,0.14)" stroke-width="1" data-lvt-eid="23e5010c91"></path><path d="M-20 90c90-44 200-56 300-32" stroke="rgba(237,231,218,0.10)" stroke-width="1" data-lvt-eid="235e4baf9a"></path><path d="M-20 120c100-48 220-60 320-34" stroke="rgba(237,231,218,0.07)" stroke-width="1" data-lvt-eid="3e332b5714"></path></svg></div>
+    <div class="wrap band-inner" data-lvt-eid="226003b812">
+      <div class="band-txt" data-lvt-eid="394fffea9e">
+        <nav class="crumbs" aria-label="面包屑" data-lvt-eid="68ee2b8b63"><a href="index.html" data-i18n="crumb.home" data-lvt-eid="800ae652ef">首页</a><span class="sep" data-lvt-eid="5e43e1ba3d">/</span><span data-i18n="tl.h1" data-lvt-eid="d263414e06">时间线</span></nav>
+        <h1 data-i18n="tl.h1" data-lvt-eid="38a49c56e5">时间线</h1>
+        <p class="band-lede" data-i18n="tl.lede" data-lvt-eid="ee30eb421f">日志攒久了，就是健康曲线。</p>
+      </div>
+      <div class="band-actions" data-lvt-eid="e4e88c0307"><button class="btn btn-primary" id="tl-record" data-i18n="tl.record" data-lvt-eid="74caa0dd75">记一笔</button></div>
+    </div>
+  </section>
+  <div class="wrap" data-lvt-eid="4c848b09a6">
+    <div class="tl-toolbar" id="tl-toolbar" data-lvt-eid="19dc603174"></div>
+    <div class="tl-body" style="padding-bottom:48px" data-lvt-eid="e0f8fbb219">
+      <div class="tl-charts" data-lvt-eid="8ba81d1e87"><div class="tl-charts-inner" id="tl-charts-slot" data-lvt-eid="e1328d99d7"></div></div>
+      <aside class="tl-stream" id="tl-stream" aria-label="记录流" data-i18n-attr="aria-label:tl.streamAria" data-lvt-eid="d0ea59e0e3"></aside>
+    </div>
+  </div>
+</main>
+<footer id="site-footer" class="site-footer" data-lvt-eid="78357b6f5c"></footer>
+<div id="modal-root" role="dialog" aria-modal="true" data-lvt-eid="3d4d90763a"></div>
+<div id="toasts" aria-live="polite" data-lvt-eid="2cf835e876"></div>
+<script src="assets/i18n.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+"use strict";
+function renderAll(){ renderToolbar(); renderCharts(); renderStream(); document.title=t("meta.timeline"); if(typeof railQueueRefresh==="function") railQueueRefresh(); }
+window.pageRerender=renderAll;
+$("#tl-record").addEventListener("click",()=>recordFlow(ui.tlPet!=="all"?ui.tlPet:null));
+renderAll();
+renderRails({items:[
+  {el:()=>document.querySelectorAll("#tl-charts-slot .tl-block")[0],key:"tl.heatmap"},
+  {el:()=>document.querySelectorAll("#tl-charts-slot .tl-block")[1],key:"tl.feedFreq"},
+  {el:()=>document.querySelectorAll("#tl-charts-slot .tl-block")[2],key:"tl.weightCurve"},
+  {el:()=>document.querySelectorAll("#tl-charts-slot .tl-block")[3],key:"tl.lengthCurve"},
+  {sel:"#tl-stream",key:"tl.rail.stream"}
+]});
+</script>
+
+</body></html>
