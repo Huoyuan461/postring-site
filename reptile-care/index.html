@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://postring.cn/reptile-care/">
 <meta property="og:image" content="https://postring.cn/reptile-care/img/app-icon.png">
 <link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="app/app.css">
 <style>
   :root {
     --cream: #F7F1E6;
@@ -172,11 +173,18 @@
     <span class="name serif" data-zh="我的爬宠管理" data-en="My Reptile Care">我的爬宠管理</span>
     <span class="spacer"></span>
     <div class="lang-toggle">
-      <button id="btn-zh" type="button" onclick="setLang('zh')">中文</button>
-      <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      <button id="btn-zh" type="button" onclick="window.RC && RC.applyLang('zh')">中文</button>
+      <button id="btn-en" type="button" onclick="window.RC && RC.applyLang('en')">EN</button>
     </div>
   </div>
 </nav>
+
+<section class="rc-app-intro">
+  <div class="wrap">
+    <p data-zh="网页版记账本 · 打开就能用，数据只保存在你的浏览器里，不用登录、没有服务器。" data-en="Web diary · Ready to use right here — your data stays in your browser. No sign-up, no server.">网页版记账本 · 打开就能用，数据只保存在你的浏览器里，不用登录、没有服务器。</p>
+  </div>
+</section>
+<div id="app"></div>
 
 <header class="hero">
   <div class="wrap">
@@ -271,31 +279,8 @@
   </div>
 </footer>
 
-<script>
-  var TITLES = {
-    zh: '我的爬宠管理 — 爬宠饲养记录，喂食蜕皮体重全掌握',
-    en: 'My Reptile Care — Reptile care diary & tracker'
-  };
-  function setLang(lang) {
-    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
-    document.title = TITLES[lang];
-    document.querySelectorAll('[data-zh]').forEach(function (el) {
-      el.textContent = (lang === 'zh') ? el.dataset.zh : el.dataset.en;
-    });
-    document.querySelectorAll('img[data-src-zh]').forEach(function (im) {
-      im.src = (lang === 'zh') ? im.dataset.srcZh : im.dataset.srcEn;
-      if (im.dataset.altZh) im.alt = (lang === 'zh') ? im.dataset.altZh : im.dataset.altEn;
-    });
-    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
-    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-    try { localStorage.setItem('rc-lang', lang); } catch (e) {}
-  }
-  (function () {
-    var saved = null;
-    try { saved = localStorage.getItem('rc-lang'); } catch (e) {}
-    var lang = saved || ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-    setLang(lang);
-  })();
-</script>
+<script src="app/data.js"></script>
+<script src="app/seed.js"></script>
+<script src="app/app.js"></script>
 </body>
 </html>
