@@ -121,6 +121,7 @@ var RC = (function () {
     "换水记录（%d）": "Water changes (%d)",
     "提醒用的是全局阈值：温度高于上限或湿度低于下限就提醒。每个品种在详情页里还有自己的适宜范围，超出时那一行会标出来。鬃狮蜥的热点 36–38°C 是正常的，但高于全局上限 35°C 也会提醒；北方冬天湿度常低于 30%，同样会提醒。觉得提醒太多，可以把上限调高、下限调低。": "Alerts use global thresholds: you get reminded when the temperature goes above the upper limit or humidity drops below the lower limit. Each species also has its own comfortable range shown on its detail page — a row outside that range is marked. A bearded dragon basking spot at 36–38°C is normal, but it is still above the global 35°C ceiling, so it triggers a reminder; in northern winters humidity is often below 30%, which also triggers one. If the reminders feel noisy, raise the temperature limit or lower the humidity limit.",
     "数据只保存在这个浏览器里，不上传到任何服务器。换浏览器或清掉网站数据会丢失，请定期导出备份。": "Your data stays in this browser only and is never uploaded to any server. Switching browsers or clearing site data will lose it — export a backup regularly.",
+    "生长": "Growth",
     "数量对比 · %s": "Count comparison · %s",
     "数量（只）": "Count",
     "无变化": "No change",
@@ -833,7 +834,7 @@ var RC = (function () {
   var TL_KINDS = ['all', 'feeding', 'shed', 'measurement', 'climate', 'water'];
   function tlKindName(kind) {
     var m = { all: '全部', feeding: '喂食', shed: '蜕皮', measurement: '生长', climate: '温湿度', water: '换水' };
-    return state.lang === 'zh' ? m[kind] : (D.I18N[m[kind]] || m[kind]);
+    return state.lang === 'zh' ? m[kind] : (WEB_I18N[m[kind]] || D.I18N[m[kind]] || m[kind]);
   }
   function tlPets() {
     return state.tlPetId === 'all' ? db.pets : db.pets.filter(function (p) { return p.id === state.tlPetId; });
