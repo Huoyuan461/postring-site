@@ -904,14 +904,19 @@ var RC = (function () {
     });
     var cells = '';
     var today = startOfDay(new Date());
-    var max = 0;
-    Object.keys(counts).forEach(function (k) { if (counts[k] > max) max = counts[k]; });
+    var max = 0, min = Infinity;
+    Object.keys(counts).forEach(function (k) { if (counts[k] > max) max = counts[k]; if (counts[k] < min) min = counts[k]; });
+    if (min === Infinity) min = 0;
+    var span = max - min;
     for (var w = 4; w >= 0; w--) {
       for (var d = 6; d >= 0; d--) {
         var day = new Date(today.getTime() - (w * 7 + d) * DAY);
         var k = day.toISOString().slice(0, 10);
         var c = counts[k] || 0;
-        var lvl = c === 0 ? 0 : c <= max / 3 ? 1 : c <= max * 2 / 3 ? 2 : 3;
+        /* spread the observed range (min..max) across the 3 shades so a
+           dense demo seed (e.g. 7..19/day) still shows contrast; absolute
+           thresholds made every cell the same darkest shade */
+        var lvl = c === 0 ? 0 : span === 0 ? 2 : c < min + span / 3 ? 1 : c < min + span * 2 / 3 ? 2 : 3;
         cells += '<span class="rc-heat lvl' + lvl + '" title="' + k + ' · ' + c + '"></span>';
       }
     }
