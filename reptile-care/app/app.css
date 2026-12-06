@@ -113,9 +113,11 @@
 .rc-focus select { font-family: inherit; font-size: 15px; padding: 6px 10px; border-radius: 8px; border: 1px solid #E9DFCE; background: #FFFDFA; }
 .rc-heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 420px; }
 .rc-heat { aspect-ratio: 1; border-radius: 4px; background: #F3E2D3; }
-.rc-heat.lvl1 { background: #E8B48C; }
-.rc-heat.lvl2 { background: #D98A4E; }
-.rc-heat.lvl3 { background: #BC5A28; }
+.rc-heat.lvl1 { background: #F0C9A8; }
+.rc-heat.lvl2 { background: #E8B48C; }
+.rc-heat.lvl3 { background: #D98A4E; }
+.rc-heat.lvl4 { background: #C96A24; }
+.rc-heat.lvl5 { background: #BC5A28; }
 .rc-alerts { list-style: none; padding: 0; margin: 0; }
 .rc-alerts li { padding: 8px 0; border-top: 1px solid #F3E2D3; }
 .rc-alerts li:first-child { border-top: none; }

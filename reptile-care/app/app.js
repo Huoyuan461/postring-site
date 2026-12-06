@@ -904,19 +904,24 @@ var RC = (function () {
     });
     var cells = '';
     var today = startOfDay(new Date());
-    var max = 0, min = Infinity;
-    Object.keys(counts).forEach(function (k) { if (counts[k] > max) max = counts[k]; if (counts[k] < min) min = counts[k]; });
-    if (min === Infinity) min = 0;
-    var span = max - min;
+    /* Percentile shading: the demo seed logs every day, so daily counts sit
+       in a tight band (e.g. 7..19) and any fixed or min-max 3-way split puts
+       ~all cells in one shade. Quintile cutoffs from the actual values spread
+       the cells across 5 shades so real variation stays visible. */
+    var vals = [];
+    for (var w0 = 4; w0 >= 0; w0--) for (var d0 = 6; d0 >= 0; d0--) {
+      var day0 = new Date(today.getTime() - (w0 * 7 + d0) * DAY);
+      vals.push(counts[day0.toISOString().slice(0, 10)] || 0);
+    }
+    vals.sort(function (a, b) { return a - b; });
+    var cuts = [vals[7], vals[14], vals[21], vals[28]];
     for (var w = 4; w >= 0; w--) {
       for (var d = 6; d >= 0; d--) {
         var day = new Date(today.getTime() - (w * 7 + d) * DAY);
         var k = day.toISOString().slice(0, 10);
         var c = counts[k] || 0;
-        /* spread the observed range (min..max) across the 3 shades so a
-           dense demo seed (e.g. 7..19/day) still shows contrast; absolute
-           thresholds made every cell the same darkest shade */
-        var lvl = c === 0 ? 0 : span === 0 ? 2 : c < min + span / 3 ? 1 : c < min + span * 2 / 3 ? 2 : 3;
+        var lvl = 0;
+        if (c > 0) { lvl = 1; for (var ci = 0; ci < 4; ci++) if (c > cuts[ci]) lvl = ci + 2; }
         cells += '<span class="rc-heat lvl' + lvl + '" title="' + k + ' · ' + c + '"></span>';
       }
     }
