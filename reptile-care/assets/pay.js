@@ -77,7 +77,8 @@ function showLicenseModal(code){
 function openProPurchaseModal(){
   const m = openModal(`<h3>${esc(t("pay.title"))}</h3>
     <p class="sub">${esc(t("pay.sub"))}</p>
-    <div class="pro-block"><ul><li>${esc(t("buy.1"))}</li><li>${esc(t("buy.2"))}</li><li>${esc(t("buy.3"))}</li></ul></div>
+    <div class="pro-block"><ul><li>${esc(t("buy.1"))}</li><li>${esc(t("buy.2"))}</li><li>${esc(t("buy.3"))}</li><li>${esc(t("buy.4"))}</li><li>${esc(t("buy.5"))}</li></ul></div>
+    <p class="pro-note" style="margin-top:-6px">${esc(t("buy.free"))}</p>
     <div class="m-actions" style="flex-direction:column;align-items:stretch;gap:8px">
       <button class="btn btn-primary" id="pp-paypal">${esc(t("pay.paypal"))}</button>
       <button class="btn btn-primary" id="pp-alipay">${esc(t("pay.alipay"))}</button>

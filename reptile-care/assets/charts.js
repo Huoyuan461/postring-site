@@ -169,7 +169,7 @@ function renderStream(){
     const valTxt=e.type==="weigh"?fmtWeight(e.value):fmtLength(e.value);
     return `<div class="ts-item"><span class="ts-date">${showDate?mdLabel(e.date):"···"}</span>
       <span class="ts-ic">${icon(e.type,18)}</span>
-      <div class="ts-main"><b>${esc(p?p.name:t("common.unknown"))}</b> · ${esc(evName(e.type))}${e.value!=null?` <span class="num">${valTxt}</span> <span class="unit">${unit}</span>`:""}${e.note?`<div class="sub">${esc(e.note)}</div>`:""}</div>
+      <div class="ts-main"><b>${esc(p?p.name:t("common.unknown"))}</b> · ${esc(evName(e.type))}${e.refused?` <span class="lbl" style="color:var(--soon-ink)">${esc(t("ev.refusedTag"))}</span>`:""}${e.value!=null?` <span class="num">${valTxt}</span> <span class="unit">${unit}</span>`:""}${e.note?`<div class="sub">${esc(e.note)}</div>`:""}</div>
       <button class="btn-icon" data-del-ev="${e.id}" aria-label="${esc(t("tl.delAria",{date:dateDisp(e.date),name:p?p.name:"",type:evName(e.type)}))}" style="width:36px;height:36px">${icon("trash",16)}</button></div>`;
   }).join("");
   $("#tl-stream").setAttribute("aria-label",t("tl.streamAria"));
@@ -186,7 +186,7 @@ function renderStream(){
     const unitOf=e=>e.type==="weigh"?"g":e.type==="length"?"cm":"";
     const rows=["# units: metric (g, cm, C) — converted for display only","date,pet,type,value,unit,note"].concat(list.map(e=>{
       const p=petById(e.petId);
-      return [e.date,p?p.name:"",e.type,e.value==null?"":e.value,unitOf(e),e.note||""].map(csvCell).join(",");
+      return [e.date,p?p.name:"",e.type,e.value==null?"":e.value,unitOf(e),e.refused?(e.note?e.note+" ":"")+t("ev.refusedTag"):(e.note||"")].map(csvCell).join(",");
     }));
     downloadFile("mrc-records-"+ui.tlMonth+".csv","\ufeff"+rows.join("\n"),"text/csv");
     toast(t("tl.exported",{n:list.length}),"ok");

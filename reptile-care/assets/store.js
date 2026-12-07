@@ -4,7 +4,8 @@
    逻辑原样继承自工作台版：数据模型 / 20 物种表 / 计算规则 / 种子数据
    ============================================================ */
 const LS_KEY = "mrc.state.v1";
-const FREE_LIMIT = 3;
+const FREE_LIMIT = 2;
+const FREE_PHOTO_LIMIT = 10;
 const SPECIES = [
   {key:"leopard_gecko",   zh:"豹纹守宫", en:"Leopard Gecko",    group:"geckos", sheet:1, avatar:"0% 0%"},
   {key:"fat_tail_gecko",  zh:"肥尾守宫", en:"Fat-tailed Gecko", group:"geckos", sheet:2, avatar:"0% 0%"},
@@ -193,7 +194,7 @@ function loadState(){
     const s=JSON.parse(raw);
     if(!validState(s)) throw new Error("bad structure");
     s.settings=Object.assign(defaultSettings(),s.settings);
-    s.pets.forEach(p=>{ if(p.archived==null)p.archived=false; });
+    s.pets.forEach(p=>{ if(p.archived==null)p.archived=false; if(!Array.isArray(p.photos))p.photos=[]; });
     return s;
   }catch(e){
     if(e && (e.name==="SecurityError")) { storageOK=false; return seedBasic(); }
@@ -220,6 +221,12 @@ function lastEvent(id,type){
   for(const e of state.events){ if(e.petId===id&&e.type===type&&(!best||e.date>best.date)) best=e; }
   return best;
 }
+/* 拒食不重置喂食周期（与 App 一致）：喂食倒计时只看最近一次真正吃到的记录 */
+function lastFedEvent(petId){
+  let best=null;
+  for(const e of state.events){ if(e.petId===petId&&e.type==="feeding"&&!e.refused&&(!best||e.date>best.date)) best=e; }
+  return best;
+}
 function eventCount(id,type){ return state.events.filter(e=>e.petId===id&&e.type===type).length; }
 function remindersOff(type){
   const s=state.settings;
@@ -235,7 +242,7 @@ function countdown(petId,type){
   const interval = type==="feeding"?s.feedingIntervalDays : type==="weigh"?s.weighIntervalDays : s.waterIntervalDays;
   const pet=petById(petId);
   const weighNA = type==="weigh"&&!!pet&&ARTHRO_RULES[pet.species]&&ARTHRO_RULES[pet.species].weight==="none";
-  const last=lastEvent(petId,type);
+  const last = type==="feeding" ? lastFedEvent(petId) : lastEvent(petId,type);
   const off=remindersOff(type)||weighNA;
   if(weighNA) return {kind:"off", color:STATUS_COLORS.off, text:t("cd.na"), daysLeft:null, interval, off:true, na:true};
   if(!last) return {kind:"none", color:STATUS_COLORS.none, text:t("cd.none."+type), daysLeft:null, interval, off};

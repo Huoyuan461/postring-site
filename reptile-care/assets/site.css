@@ -860,3 +860,35 @@ html[lang="en"] .hero h1,html[lang="en"] .band h1,html[lang="en"] .band .band-h1
   .chart-anim .curve-line{stroke-dasharray:none;stroke-dashoffset:0}
   .reveal{opacity:1!important;transform:none!important}
 }
+/* ===== Pro 对齐新增：锁卡片 / 洞察 / 生长照片 / 健康档案打印 ===== */
+.lock-block{border:1px dashed var(--line2);border-radius:16px;padding:20px}
+.lock-card{border:1px dashed var(--line2);border-radius:16px;padding:20px}
+.lock-card .btn-primary,.lock-block .btn-primary{margin-top:4px}
+.ins-alerts{margin-top:4px}
+.ins-alert{border:1px solid var(--line2);border-left:3px solid var(--soon-ink,#B85C1E);border-radius:12px;padding:12px 14px;margin:10px 0}
+.ins-alert p{margin:6px 0 0}
+.ins-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 8px}
+.ins-legend-item{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--fg2)}
+.ins-legend-item i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ins-chart{position:relative}
+.ins-unit{position:absolute;right:4px;top:0;font-size:11px;color:var(--fg2)}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
+.ph-item{position:relative;margin:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--line)}
+.ph-item img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-del{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ph-del svg{width:16px;height:16px}
+.dossier{font-family:Georgia,serif;color:#222;max-width:640px;margin:0 auto}
+.dossier h1{font-size:22px;margin:0 0 4px}
+.dossier h2{font-size:15px;margin:20px 0 8px}
+.dossier-sub{color:#666;margin:0 0 16px}
+.dossier-table{width:100%;border-collapse:collapse;margin:8px 0}
+.dossier-table th,.dossier-table td{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left;font-size:14px}
+.dossier-table th{width:38%;font-weight:600;color:#555}
+.dossier-list{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
+.dossier-foot{margin-top:24px;color:#999;font-size:12px}
+@media print{
+  body *{visibility:hidden}
+  #print-host,#print-host *{visibility:visible}
+  #print-host{position:absolute;left:0;top:0;width:100%;padding:24px;box-sizing:border-box}
+  .dossier{max-width:100%}
+}

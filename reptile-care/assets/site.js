@@ -299,8 +299,9 @@ function addPetFlow(opts){
 }
 function proGateModal(opts){
   const m=openModal(`<h3>${esc(t("form.proTitle",{limit:FREE_LIMIT}))}</h3>
-    <p class="sub">${esc(t("form.proBody"))}</p>
-    <div class="pro-block"><ul><li>${esc(t("buy.1"))}</li><li>${esc(t("buy.2"))}</li><li>${esc(t("buy.3"))}</li></ul></div>
+    <p class="sub">${esc(t("form.proBody",{limit:FREE_LIMIT,n:activePets().length}))}</p>
+    <div class="pro-block"><ul><li>${esc(t("buy.1"))}</li><li>${esc(t("buy.2"))}</li><li>${esc(t("buy.3"))}</li><li>${esc(t("buy.4"))}</li><li>${esc(t("buy.5"))}</li></ul></div>
+    <p class="pro-note">${esc(t("buy.free"))}</p>
     <div class="m-actions"><button class="btn btn-outline" data-mclose>${esc(t("common.cancel"))}</button><button class="btn btn-primary" id="pg-unlock">${esc(t("form.proUnlock"))}</button></div>
     <p class="pro-note">${esc(t("form.proNote"))}</p>`);
   m.querySelector("#pg-unlock").addEventListener("click",()=>{ closeModal(); if(typeof openProPurchaseModal==="function") openProPurchaseModal(); });
@@ -394,6 +395,7 @@ function eventModal(petId,type,prefillYesterday){
       <div class="field"><label for="ef-date">${esc(t("ev.date"))}</label><input class="inp" type="date" id="ef-date" value="${defDate}" max="${todayStr()}"><span class="ferr">${esc(t("ev.dateErr"))}</span></div>
       ${needValue?`<div class="field"><label for="ef-val">${esc(type==="length"?measureLabel:t("ev.value"))}（${unit}）${rangeHint?`<span class="weak" style="font-weight:400"> · ${esc(rangeHint)}</span>`:""}</label><input class="inp" type="number" id="ef-val" step="${isEn()&&type==="weigh"?"0.01":"0.1"}" min="0" inputmode="decimal" placeholder="${type==="weigh"?(isEn()?"e.g. 2.20":"例如 62.4"):u.range?(isEn()?"e.g. "+(u.range[0]/IN_CM).toFixed(1):"例如 "+u.range[0]):(isEn()?"e.g. 5.6":"例如 14.2")}"><span class="ferr">${esc(t("ev.valErr"))}</span></div>`:""}
       <div class="field"><label for="ef-note">${esc(t("ev.note"))}</label><textarea class="inp" id="ef-note" maxlength="60"></textarea></div>
+      ${type==="feeding"?`<div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="ef-refused" style="width:18px;height:18px"> ${esc(t("ev.refused"))}</label></div>`:""}
       <div class="m-actions"><button type="button" class="btn btn-outline" data-mclose>${esc(t("common.cancel"))}</button><button type="submit" class="btn btn-primary" id="ef-ok">${esc(t("ev.ok"))}</button></div>
     </form>`);
   const form=m.querySelector("#ev-form"), dateI=m.querySelector("#ef-date"), valI=m.querySelector("#ef-val"), ok=m.querySelector("#ef-ok");
@@ -410,7 +412,9 @@ function eventModal(petId,type,prefillYesterday){
   form.addEventListener("submit",e=>{
     e.preventDefault(); if(!validate(true)) return;
     const storedVal=needValue?(type==="weigh"?parseWeightInput(valI.value):parseLengthInput(valI.value)):null;
-    state.events.push({id:uid("ev"),petId,type,date:dateI.value,value:storedVal,note:m.querySelector("#ef-note").value.trim()});
+    const rfBox=m.querySelector("#ef-refused");
+    const refused=type==="feeding"&&rfBox?rfBox.checked:false;
+    state.events.push({id:uid("ev"),petId,type,date:dateI.value,value:storedVal,note:m.querySelector("#ef-note").value.trim(),...(refused?{refused:true}:{})});
     save(); closeModal(); toast(t("ev.logged",{date:fmtDateShort(dateI.value),m:isEn()?evShort(type):measureLabel}),"ok"); rerender();
   });
 }
@@ -439,6 +443,7 @@ function recordDetailModal(evId){
       <p><span class="lbl">Date</span><br><span class="num" style="font-size:17px;color:var(--fg)">${dateDisp(e.date)}</span></p>
       <p><span class="lbl">Pet</span><br>${esc(p?p.name:t("common.unknown"))}</p>
       ${e.value!=null?`<p><span class="lbl">Value</span><br><span class="num" style="font-size:17px;color:var(--fg)">${valTxt} ${unit}</span></p>`:""}
+      ${e.refused?`<p><span class="lbl">${esc(t("ev.refusedTag"))}</span><br>${esc(t("ev.refused"))}</p>`:""}
       <p><span class="lbl">Note</span><br>${e.note?esc(e.note):esc(t("ev.noNote"))}</p>
     </div>
     <div class="m-actions"><button class="btn btn-outline" data-mclose>${esc(t("common.close"))}</button><button class="btn" style="background:var(--danger);color:#FFFDF7" id="rd-del">${esc(t("ev.del"))}</button></div>`,

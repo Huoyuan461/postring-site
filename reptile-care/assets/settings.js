@@ -83,15 +83,18 @@ function renderSettings(slotSel){
     <div class="set-head"><h2 class="t-panel">${esc(t("set.pro"))}</h2>${en?"":'<span class="lbl">One-time Purchase</span>'}</div>
     ${state.pro&&state.license?`
       <p style="display:flex;align-items:center;gap:8px"><span class="dot ok"></span>${esc(t("rail.quotaPro"))}</p>
+      <p class="sub" style="margin-top:8px">${esc(t("pro.unlockedSub"))}</p>
       <p class="sub" style="margin-top:12px">${esc(t("pay.myCode"))}：<b style="letter-spacing:1px">${esc(state.license)}</b></p>
       <div style="margin-top:12px"><button class="btn btn-text" id="pro-copy">${esc(t("pay.copy"))}</button></div>
       <p class="pro-note">${esc(t("pay.saveCode"))}</p>`
     :state.pro?`
       <p style="display:flex;align-items:center;gap:8px"><span class="dot ok"></span>${esc(t("rail.quotaPro"))}</p>
+      <p class="sub" style="margin-top:8px">${esc(t("pro.unlockedSub"))}</p>
       <div style="margin-top:12px"><button class="btn btn-text muted" id="pro-off">${esc(t("set.proOff"))}</button></div>`
     :`
       <p>${esc(t("pets.quotaFree",{limit:FREE_LIMIT,n}))}</p>
-      <div class="pro-block"><ul><li>${esc(t("buy.1"))}</li><li>${esc(t("buy.2"))}</li><li>${esc(t("buy.3"))}</li></ul></div>
+      <div class="pro-block"><ul><li>${esc(t("buy.1"))}</li><li>${esc(t("buy.2"))}</li><li>${esc(t("buy.3"))}</li><li>${esc(t("buy.4"))}</li><li>${esc(t("buy.5"))}</li></ul></div>
+      <p class="pro-note" style="margin-top:-6px">${esc(t("buy.free"))}</p>
       <button class="btn btn-primary" id="pro-on">${esc(t("form.proUnlock"))}</button>
       <p class="pro-note">${esc(t("form.proNote"))}</p>`}
   </section>

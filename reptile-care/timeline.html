@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
 <header id="topnav" data-lvt-eid="133cc8ab20"></header>
@@ -28,7 +28,7 @@
   <div class="wrap" data-lvt-eid="4c848b09a6">
     <div class="tl-toolbar" id="tl-toolbar" data-lvt-eid="19dc603174"></div>
     <div class="tl-body" style="padding-bottom:48px" data-lvt-eid="e0f8fbb219">
-      <div class="tl-charts" data-lvt-eid="8ba81d1e87"><div class="tl-charts-inner" id="tl-charts-slot" data-lvt-eid="e1328d99d7"></div></div>
+      <div class="tl-charts" data-lvt-eid="8ba81d1e87"><div id="tl-insights-slot"></div><div class="tl-charts-inner" id="tl-charts-slot" data-lvt-eid="e1328d99d7"></div></div>
       <aside class="tl-stream" id="tl-stream" aria-label="Entries" data-i18n-attr="aria-label:tl.streamAria" data-lvt-eid="d0ea59e0e3"></aside>
     </div>
   </div>
@@ -36,17 +36,20 @@
 <footer id="site-footer" class="site-footer" data-lvt-eid="78357b6f5c"></footer>
 <div id="modal-root" role="dialog" aria-modal="true" data-lvt-eid="3d4d90763a"></div>
 <div id="toasts" aria-live="polite" data-lvt-eid="2cf835e876"></div>
-<script src="assets/i18n.js?v=4"></script>
-<script src="assets/store.js?v=2"></script>
-<script src="assets/site.js?v=6"></script>
-<script src="assets/charts.js?v=3"></script>
+<script src="assets/i18n.js?v=5"></script>
+<script src="assets/store.js?v=3"></script>
+<script src="assets/site.js?v=7"></script>
+<script src="assets/charts.js?v=4"></script>
+<script src="assets/pay.js?v=4"></script>
+<script src="assets/insights.js?v=1"></script>
 <script>
 "use strict";
-function renderAll(){ renderToolbar(); renderCharts(); renderStream(); document.title=t("meta.timeline"); if(typeof railQueueRefresh==="function") railQueueRefresh(); }
+function renderAll(){ renderToolbar(); renderCharts(); renderInsights(); renderStream(); document.title=t("meta.timeline"); if(typeof railQueueRefresh==="function") railQueueRefresh(); }
 window.pageRerender=renderAll;
 $("#tl-record").addEventListener("click",()=>recordFlow(ui.tlPet!=="all"?ui.tlPet:null));
 renderAll();
 renderRails({items:[
+  {sel:"#tl-insights-slot",key:"ins.title"},
   {el:()=>document.querySelectorAll("#tl-charts-slot .tl-block")[0],key:"tl.heatmap"},
   {el:()=>document.querySelectorAll("#tl-charts-slot .tl-block")[1],key:"tl.feedFreq"},
   {el:()=>document.querySelectorAll("#tl-charts-slot .tl-block")[2],key:"tl.weightCurve"},

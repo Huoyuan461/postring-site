@@ -58,13 +58,37 @@ function renderPetDetail(pet,slot){
       <span class="sh-right"><button class="btn btn-text muted" id="ev-menu">${esc(t("detail.logMenu"))}</button></span></div>
     <div class="rec-list">${recent.length?recent.map(e=>`
       <div class="rec-item"><span class="ri-ic">${icon(e.type,20)}</span>
-        <div class="ri-main">${esc(evName(e.type))}${e.value!=null?` <span class="num">${e.type==="weigh"?fmtWeight(e.value):fmtLength(e.value)}</span> <span class="unit">${e.type==="weigh"?uWeight():e.type==="length"?uLength():""}</span>`:""}${e.note?`<div class="sub">${esc(e.note)}</div>`:""}</div>
+        <div class="ri-main">${esc(evName(e.type))}${e.refused?` <span class="lbl" style="color:var(--soon-ink)">${esc(t("ev.refusedTag"))}</span>`:""}${e.value!=null?` <span class="num">${e.type==="weigh"?fmtWeight(e.value):fmtLength(e.value)}</span> <span class="unit">${e.type==="weigh"?uWeight():e.type==="length"?uLength():""}</span>`:""}${e.note?`<div class="sub">${esc(e.note)}</div>`:""}</div>
         <span class="ri-date">${dateDisp(e.date)}</span>
         <button class="btn-icon" data-del-ev="${e.id}" aria-label="${esc(t("detail.delEvAria",{type:evName(e.type)}))}">${icon("trash",18)}</button></div>`).join(""):`<p class="sub weak" style="padding:16px 0">${esc(t("detail.noRecords"))}</p>`}</div>
   </section>
-  </div>`;
+  </div>
+  <section class="d-sec" style="margin-top:20px" aria-label="${esc(t("ph.title"))}">
+    <div class="sec-head"><h2 class="t-panel">${esc(t("ph.title"))}</h2><span class="sub">${(pet.photos||[]).length} / ${state.pro?"\u221e":FREE_PHOTO_LIMIT}</span></div>
+    <p class="sub">${esc(state.pro?t("ph.unlimited"):t("ph.limit"))}</p>
+    ${(pet.photos||[]).length?`<div class="ph-grid">${pet.photos.map((src,i)=>`<figure class="ph-item"><img src="${esc(src)}" alt="" loading="lazy"><button class="ph-del" data-ph-del="${i}" aria-label="${esc(t("ph.del"))}">${icon("trash",16)}</button></figure>`).join("")}</div>`:`<p class="sub weak">${esc(t("ph.empty"))}</p>`}
+    <div style="margin-top:12px"><button class="btn btn-outline" id="ph-add">${esc(t("ph.add"))}</button></div>
+    <input type="file" id="ph-file" accept="image/*" hidden>
+  </section>
+  <section class="d-sec" style="margin-top:20px" aria-label="${esc(t("pdf.title"))}">
+    <div class="sec-head"><h2 class="t-panel">${esc(t("pdf.title"))}</h2></div>
+    <p class="sub">${(()=>{ const vets=petEvents(pet.id).filter(e=>e.type==="vet").sort((a,b)=>a.date>b.date?-1:1); return vets.length?esc(evName("vet"))+" \u00d7 "+vets.length+" \u00b7 "+esc(dateDisp(vets[0].date)):esc(t("pdf.noVet")); })()}</p>
+    <div style="margin-top:12px"><button class="btn btn-outline" id="pdf-export">${esc(t("pdf.export"))}</button></div>
+    <p class="sub weak" style="margin-top:8px">${esc(t("pdf.note"))}</p>
+  </section>`;
   slot.querySelectorAll("[data-ev]").forEach(b=>b.addEventListener("click",()=>eventModal(pet.id,b.dataset.ev,b.hasAttribute("data-prefill-yesterday"))));
   slot.querySelectorAll("[data-rec-detail]").forEach(b=>b.addEventListener("click",()=>recordDetailModal(b.dataset.recDetail)));
+  const phAdd=slot.querySelector("#ph-add"), phFile=slot.querySelector("#ph-file");
+  if(phAdd&&phFile){
+    phAdd.addEventListener("click",()=>phFile.click());
+    phFile.addEventListener("change",()=>{ const f=phFile.files&&phFile.files[0]; if(f) addPetPhoto(pet,f); phFile.value=""; });
+  }
+  slot.querySelectorAll("[data-ph-del]").forEach(b=>b.addEventListener("click",()=>{
+    if(pet.photos) pet.photos.splice(+b.dataset.phDel,1);
+    save(); rerender();
+  }));
+  const pdfBtn=slot.querySelector("#pdf-export");
+  if(pdfBtn) pdfBtn.addEventListener("click",()=>printDossier(pet));
   slot.querySelectorAll("[data-del-ev]").forEach(b=>b.addEventListener("click",()=>deleteEventConfirm(b.dataset.delEv)));
   slot.querySelector("#ev-menu").addEventListener("click",()=>eventTypeMenu(pet.id));
   slot.querySelector("#note-edit").addEventListener("click",()=>{
@@ -76,4 +100,60 @@ function renderPetDetail(pet,slot){
     body.querySelector("#note-cancel").addEventListener("click",()=>rerender());
   });
   repairAvatars();
+}
+
+/* 生长照片：上传时缩到最长边 900px、JPEG 0.82；免费每只 10 张（FREE_PHOTO_LIMIT），Pro 不限 */
+function addPetPhoto(pet,file){
+  if(!state.pro&&(pet.photos||[]).length>=FREE_PHOTO_LIMIT){ toast(t("ph.quota"),"warn"); return; }
+  const img=new Image();
+  const url=URL.createObjectURL(file);
+  img.onload=()=>{
+    URL.revokeObjectURL(url);
+    const maxSide=900;
+    const scale=Math.min(1,maxSide/Math.max(img.width||1,img.height||1));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    let dataUrl;
+    try{ dataUrl=canvas.toDataURL("image/jpeg",0.82); }catch(e){ toast(t("ph.tooBig"),"error"); return; }
+    if(!Array.isArray(pet.photos)) pet.photos=[];
+    pet.photos.push(dataUrl);
+    if(!persist(state)){ pet.photos.pop(); return; }
+    rerender();
+  };
+  img.onerror=()=>{ URL.revokeObjectURL(url); toast(t("ph.tooBig"),"error"); };
+  img.src=url;
+}
+/* 健康档案打印版（Pro）：window.print() + @media print 只印档案，打印对话框选“另存为 PDF” */
+function dossierHTML(pet){
+  const evs=petEvents(pet.id).sort((a,b)=>a.date>b.date?-1:1);
+  const ws=weightSeries(pet.id), ls=lengthSeries(pet.id);
+  const u=speciesUnits(pet.species);
+  const cnt=ty=>evs.filter(e=>e.type===ty).length;
+  const row=(label,val)=>`<tr><th>${esc(label)}</th><td>${esc(val)}</td></tr>`;
+  const lastVet=evs.find(e=>e.type==="vet");
+  return `<div class="dossier">
+    <h1>${esc(t("pdf.title"))}</h1>
+    <p class="dossier-sub">${esc(pet.name)} \u00b7 ${esc(spName(pet.species))} \u00b7 ${esc(pet.sex==="male"?"\u2642":pet.sex==="female"?"\u2640":t("form.unknown"))}</p>
+    <table class="dossier-table"><tbody>
+      ${row(t("detail.weight"),fmtWeight(currentWeight(pet))+" "+uWeight())}
+      ${row(isEn()?measureName(u):u.measureEn+" \u00b7 "+u.measure,fmtLength(currentLength(pet))+" "+uLength())}
+      ${row(evName("feeding"),String(cnt("feeding")))}
+      ${row(evName("shed"),String(cnt("shed")))}
+      ${row(evName("water"),String(cnt("water")))}
+      ${row(evName("vet"),lastVet?cnt("vet")+" \u00b7 "+dateDisp(lastVet.date):"0")}
+    </tbody></table>
+    <h2>${esc(t("detail.recent"))}</h2>
+    ${evs.length?`<ul class="dossier-list">${evs.slice(0,12).map(e=>`<li>${dateDisp(e.date)} \u2014 ${esc(evName(e.type))}${e.value!=null?" "+(e.type==="weigh"?fmtWeight(e.value)+" "+uWeight():fmtLength(e.value)+" "+uLength()):""}${e.refused?" ("+esc(t("ev.refusedTag"))+")":""}${e.note?" \u2014 "+esc(e.note):""}</li>`).join("")}</ul>`:`<p>${esc(t("detail.noRecords"))}</p>`}
+    ${pet.note?`<h2>${esc(t("detail.note"))}</h2><p>${esc(pet.note)}</p>`:""}
+    <p class="dossier-foot">My Reptile Care \u00b7 ${esc(todayStr())}</p>
+  </div>`;
+}
+function printDossier(pet){
+  if(!state.pro){ toast(t("pdf.proOnly"),"warn"); if(typeof openProPurchaseModal==="function") openProPurchaseModal(); return; }
+  let host=document.getElementById("print-host");
+  if(!host){ host=document.createElement("div"); host.id="print-host"; document.body.appendChild(host); }
+  host.innerHTML=dossierHTML(pet);
+  window.print();
 }

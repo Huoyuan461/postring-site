@@ -30,6 +30,21 @@ function pairPartnerHTML(pair){
   return {aH,bH,aN,bN,ext,solo};
 }
 function renderBreeding(slotSel){
+  const slot=($(slotSel||"#br-slot")||$("#wb-br-slot"));
+  if(!state.pro){
+    slot.innerHTML=`<div class="lock-card">
+      <h2 class="t-panel">${esc(t("br.lockTitle"))}</h2>
+      <p class="sub">${esc(t("br.lockLede"))}</p>
+      <div class="pro-block"><ul><li>${esc(t("br.lock1"))}</li><li>${esc(t("br.lock2"))}</li><li>${esc(t("br.lock3"))}</li><li>${esc(t("br.lock4"))}</li></ul></div>
+      <button class="btn btn-primary" id="br-unlock">${esc(t("br.unlock"))}</button>
+      <p class="pro-note">${esc(t("br.lockFoot"))}</p>
+    </div>`;
+    const un=slot.querySelector("#br-unlock");
+    if(un) un.addEventListener("click",()=>{ if(typeof openProPurchaseModal==="function") openProPurchaseModal(); });
+    bindAddPairGate();
+    repairAvatars();
+    return;
+  }
   const cards=state.pairs.map(pair=>{
     const {aH,bH,aN,bN,ext,solo}=pairPartnerHTML(pair);
     const c=pairCounts(pair);
@@ -83,8 +98,14 @@ function renderBreeding(slotSel){
   bindBreeding();
   repairAvatars();
 }
+function bindAddPairGate(){
+  document.querySelectorAll("[data-add-pair]").forEach(b=>{ if(!b.dataset.bound){ b.dataset.bound="1"; b.addEventListener("click",()=>{
+    if(!state.pro){ if(typeof openProPurchaseModal==="function") openProPurchaseModal(); return; }
+    pairFormModal(null);
+  }); } });
+}
 function bindBreeding(){
-  document.querySelectorAll("[data-add-pair]").forEach(b=>{ if(!b.dataset.bound){ b.dataset.bound="1"; b.addEventListener("click",()=>pairFormModal(null)); } });
+  bindAddPairGate();
   document.querySelectorAll("[data-edit-pair]").forEach(b=>b.addEventListener("click",()=>pairFormModal(state.pairs.find(p=>p.id===b.dataset.editPair))));
   document.querySelectorAll("[data-del-pair]").forEach(b=>b.addEventListener("click",()=>{
     const pair=state.pairs.find(p=>p.id===b.dataset.delPair);

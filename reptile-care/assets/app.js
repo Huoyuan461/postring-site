@@ -225,7 +225,7 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ===== 时间线视图（复用 charts.js） ===== */
-function renderTL(){ renderToolbar(); renderCharts(); renderStream(); }
+function renderTL(){ renderToolbar(); renderCharts(); renderInsights(); renderStream(); }
 /* charts.js 的工具条事件回调 renderAll()：在工作台里它只重绘时间线 */
 function renderAll(){ renderTL(); }
 
