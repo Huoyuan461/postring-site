@@ -80,7 +80,7 @@ function curveHTML(series,unit,emptyText,ariaName,kind){
   const pts=series.map(e=>[X(e),Y(e)]);
   const line=pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
   const area=`M${pts[0][0].toFixed(1)},180 L`+line.split(" ").join(" L")+` L${pts[pts.length-1][0].toFixed(1)},180 Z`;
-  const dots=pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="#1A211C"/>`).join("");
+  const dots=pts.map((p,i)=>`<circle class="curve-dot" style="animation-delay:${i*120}ms" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="#1A211C"/>`).join("");
   const latest=series[series.length-1];
   const delta=weekDelta(series);
   const deltaTxt=delta==null?"—":(delta>=0?"↑ ":"↓ ")+fv(Math.abs(delta))+" "+unit+" "+t("detail.perWeek");
@@ -88,11 +88,11 @@ function curveHTML(series,unit,emptyText,ariaName,kind){
     <div class="curve-svg-box">
     <svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid meet" style="width:100%;height:180px" role="img" aria-label="${ariaName}">
       <title>${esc(ariaName)}</title><desc>${esc(t("tl.curveDesc",{d1:dateDisp(series[0].date),v1:fv(series[0].value),u:unit,d2:dateDisp(latest.date),v2:fv(latest.value),n:series.length}))}</desc>
-      <path d="${area}" fill="rgba(208,99,44,0.10)"/>
+      <path class="curve-area" d="${area}" fill="rgba(208,99,44,0.10)"/>
       <polyline class="curve-line" points="${line}" fill="none" stroke="#D0632C" stroke-width="2" vector-effect="non-scaling-stroke"/>
       ${dots}
-      <text x="${pts[0][0].toFixed(1)}" y="${(pts[0][1]-10).toFixed(1)}" font-size="12" font-family="Space Grotesk,sans-serif" fill="#5A6656">${fv(series[0].value)}</text>
-      <text x="${pts[pts.length-1][0].toFixed(1)}" y="${(pts[pts.length-1][1]-10).toFixed(1)}" text-anchor="end" font-size="12" font-family="Space Grotesk,sans-serif" fill="#5A6656">${fv(latest.value)}</text>
+      <text class="curve-lbl" x="${pts[0][0].toFixed(1)}" y="${(pts[0][1]-10).toFixed(1)}" font-size="12" font-family="Space Grotesk,sans-serif" fill="#5A6656">${fv(series[0].value)}</text>
+      <text class="curve-lbl" x="${pts[pts.length-1][0].toFixed(1)}" y="${(pts[pts.length-1][1]-10).toFixed(1)}" text-anchor="end" font-size="12" font-family="Space Grotesk,sans-serif" fill="#5A6656">${fv(latest.value)}</text>
     </svg></div>
     <div class="curve-side"><div class="num-big">${fv(latest.value)}<span class="unit" style="font-size:15px"> ${unit}</span></div><p class="sub">${deltaTxt}</p></div>
   </div>`;
@@ -150,10 +150,10 @@ function renderCharts(){
       <div class="tb-head"><h2 class="t-panel">${esc(lName)}</h2>${isEn()?"":'<span class="lbl">Length Curve</span>'}</div>
       ${ui.tlPet==="all"?`<div class="empty" style="padding:24px"><p>${esc(t("tl.pickOne"))}</p></div>`:curveHTML(ls,uLength(),t("tl.lengthEmpty"),lName,"length")}
     </section>`;
-  /* 入视口各做一次生长动画 */
+  /* 入视口各做一次生长动画 + 最新值滚动计数 */
   if(!reduceMotion&&"IntersectionObserver" in window){
     const io=new IntersectionObserver(entries=>{
-      entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("chart-anim"); io.unobserve(en.target); } });
+      entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("chart-anim"); if(typeof countUpNums==="function") countUpNums(en.target); io.unobserve(en.target); } });
     },{threshold:0.2});
     document.querySelectorAll("#tl-charts-slot .tl-block").forEach(b=>io.observe(b));
   }

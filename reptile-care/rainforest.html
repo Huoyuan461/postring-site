@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body class="page-rainforest">
 <header id="topnav" data-lvt-eid="5be2424cd8"></header>
@@ -22,7 +22,7 @@
 <div id="toasts" aria-live="polite" data-lvt-eid="09cabb1e99"></div>
 <script src="assets/i18n.js?v=2"></script>
 <script src="assets/store.js?v=2"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 <script>
 "use strict";
 function renderScene(){
@@ -35,6 +35,7 @@ function renderScene(){
   scene.classList.toggle("empty",!pets.length);
   if(!pets.length){
     scene.innerHTML=`<div class="rf-scrim" aria-hidden="true"></div>
+      <div class="rf-drift" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="rf-card"><h2>${esc(t("rf.title"))}</h2><p class="sub">${esc(t("rf.count",{n:0}))}</p><a class="rf-back" href="pets.html">${esc(t("rf.back"))}</a><div class="rf-lang"><span class="lbl">LANGUAGE</span>${langSegHTML()}</div></div>
       <div class="rf-empty"><p>${esc(t("rf.empty"))}</p><a class="btn btn-primary" href="pets.html#add">${icon("plus",18)}${esc(t("nav.add"))}</a></div>`;
     bindLangSegs(); refreshLangUI();
@@ -50,6 +51,7 @@ function renderScene(){
       <span class="rm-name">${esc(p.name)}</span></a>`;
   }).join("");
   scene.innerHTML=`<div class="rf-scrim" aria-hidden="true"></div>
+    <div class="rf-drift" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="rf-card"><h2>${esc(t("rf.title"))}</h2>
       <p class="sub"><span class="num">${s.n}</span> ${esc(t("rf.countTail"))}</p>
       <p class="sub">${esc(t("rf.month",{n:s.month}))} · ${s.overs?`<span style="color:var(--accent)">${esc(t("rf.over",{n:s.overs}))}</span>`:esc(t("rf.noOver"))}</p>

@@ -793,10 +793,57 @@ function renderRails(pageConfig){
 const railOrigSave=save;
 save=function(){ const r=railOrigSave(); railQueueRefresh(); return r; };
 
+/* ===== motion: 滚动进场 + 数字滚动计数（reduceMotion 时全部跳过，内容直接可见） ===== */
+const REVEAL_SEL=".mod-card,.sp-tile,.sp-card,.pet-card,.shot,.kp-item,.step,.mp-item,.usage-row,.buy-list li,.ab-sec,.priv-list li,.faq-item,.sp-group,.task-row";
+function initReveals(){
+  if(reduceMotion||!("IntersectionObserver" in window)) return;
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  },{threshold:0.12,rootMargin:"0px 0px -6% 0px"});
+  const seen=new Map();
+  document.querySelectorAll(REVEAL_SEL).forEach(el=>{
+    if(el.dataset.rev) return;
+    el.dataset.rev="1";
+    const p=el.parentElement;
+    const n=seen.get(p)||0;
+    seen.set(p,n+1);
+    el.style.setProperty("--rd",Math.min(n*70,350)+"ms");
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+}
+function animateCount(el){
+  if(reduceMotion||!el||el.dataset.counted) return;
+  const node=el.childNodes[0];
+  if(!node||node.nodeType!==3) return;
+  const m=node.textContent.trim().match(/^(-?\d+(?:\.\d+)?)$/);
+  if(!m) return;
+  el.dataset.counted="1";
+  const target=parseFloat(m[1]), dec=(m[1].split(".")[1]||"").length, t0=performance.now(), dur=900;
+  const tick=t=>{
+    const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    node.textContent=(target*e).toFixed(dec);
+    if(p<1) requestAnimationFrame(tick); else node.textContent=m[1];
+  };
+  requestAnimationFrame(tick);
+}
+function countUpNums(root){
+  if(reduceMotion) return;
+  (root||document).querySelectorAll(".ho-n,.curve-side .num-big").forEach(animateCount);
+}
+
 /* ===== boot ===== */
 function bootChrome(){
   renderNav(); renderDrawerNav(); renderFooter();
   watchAvatarSheets();
+  initReveals(); countUpNums(document);
+  /* 语言切换/数据刷新会重绘页面：包一层，顺带补进场动画（幂等，已处理过的跳过） */
+  if(typeof window.pageRerender==="function"&&!window.pageRerender.__revWrapped){
+    const prev=window.pageRerender;
+    const w=function(){ prev(); initReveals(); };
+    w.__revWrapped=true;
+    window.pageRerender=w;
+  }
   if(!storageOK) showBanner(t("hook.blocked"));
   if(loadFellBack) showBanner(t("banner.fallback"));
   /* 支付回跳：?license=CODE&unlocked=1 → 校验解锁；?pay=<reason> → 提示 */
