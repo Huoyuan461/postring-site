@@ -109,7 +109,7 @@ const ICON_PATHS = {
 function icon(name, size=20, cls=""){
   return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]||""}</svg>`;
 }
-const LOGO_IMG = '<img class="brand-mark" src="assets/img/eye-mark.png" width="32" height="32" alt="" aria-hidden="true">';
+const LOGO_IMG = '<img class="brand-mark brand-mark-dark" src="assets/img/eye-mark.png" width="32" height="32" alt="" aria-hidden="true"><img class="brand-mark brand-mark-light" src="assets/img/eye-mark-light.png" width="32" height="32" alt="" aria-hidden="true">';
 
 /* ===== avatars ===== */
 function avatarHTML(p,size){
