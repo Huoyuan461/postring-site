@@ -67,7 +67,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 #topnav.nav-hidden{transform:translateY(-100%)}
 .tn-inner{max-width:var(--wrap-max);margin:0 auto;padding:0 var(--pad-x);height:100%;display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;flex:none}
-.brand svg{flex:none}
+.brand img{flex:none;width:32px;height:32px}
 .brand-txt b{display:block;font:700 15px/1.3 var(--num);color:var(--nav-fg)}
 .brand-txt span{display:block;font:400 11px/1.5 var(--font-body);color:var(--nav-fg2)}
 .tn-links{display:flex;align-items:center;gap:4px;margin-left:auto}

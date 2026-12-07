@@ -109,7 +109,7 @@ const ICON_PATHS = {
 function icon(name, size=20, cls=""){
   return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]||""}</svg>`;
 }
-const LOGO_SVG = '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="12" stroke="#A8D05E" stroke-width="1.5"/><path d="M13 6.5c2.4 0 4.5 3.6 4.5 7a4.5 4.5 0 0 1-9 0c0-3.4 2.1-7 4.5-7z" stroke="#D0632C" stroke-width="1.5"/></svg>';
+const LOGO_IMG = '<img class="brand-mark" src="assets/img/eye-mark.png" width="32" height="32" alt="" aria-hidden="true">';
 
 /* ===== avatars ===== */
 function avatarHTML(p,size){
@@ -512,7 +512,7 @@ function navActive(href){
   return false;
 }
 function brandHTML(){
-  return `<a class="brand" href="index.html" aria-label="${esc(t("brand.aria"))}">${LOGO_SVG}<span class="brand-txt"><b>My Reptile Care</b><span>${esc(t("brand.sub"))}</span></span></a>`;
+  return `<a class="brand" href="index.html" aria-label="${esc(t("brand.aria"))}">${LOGO_IMG}<span class="brand-txt"><b>My Reptile Care</b><span>${esc(t("brand.sub"))}</span></span></a>`;
 }
 function renderNav(){
   const nav=$("#topnav"); if(!nav) return;
