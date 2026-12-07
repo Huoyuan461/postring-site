@@ -306,6 +306,16 @@ function proGateModal(opts){
     <p class="pro-note">${esc(t("form.proNote"))}</p>`);
   m.querySelector("#pg-unlock").addEventListener("click",()=>{ closeModal(); if(typeof openProPurchaseModal==="function") openProPurchaseModal(); });
 }
+/* 分享主题的 Pro 门禁：与 proGateModal 同款（五条 Pro 权益 + 购买按钮），只换标题与说明 */
+function themeGateModal(){
+  const m=openModal(`<h3>${esc(t("theme.proTitle"))}</h3>
+    <p class="sub">${esc(t("theme.proBody"))}</p>
+    <div class="pro-block"><ul><li>${esc(t("buy.1"))}</li><li>${esc(t("buy.2"))}</li><li>${esc(t("buy.3"))}</li><li>${esc(t("buy.4"))}</li><li>${esc(t("buy.5"))}</li></ul></div>
+    <p class="pro-note">${esc(t("buy.free"))}</p>
+    <div class="m-actions"><button class="btn btn-outline" data-mclose>${esc(t("common.cancel"))}</button><button class="btn btn-primary" id="tg-unlock">${esc(t("form.proUnlock"))}</button></div>
+    <p class="pro-note">${esc(t("form.proNote"))}</p>`);
+  m.querySelector("#tg-unlock").addEventListener("click",()=>{ closeModal(); if(typeof openProPurchaseModal==="function") openProPurchaseModal(); });
+}
 function petFormModal(existing, opts={}){
   const isEdit=!!existing;
   const p=existing||{name:"",species:"leopard_gecko",sex:"unknown",ageMonths:"",weight:"",length:"",note:""};

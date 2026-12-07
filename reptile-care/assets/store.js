@@ -6,6 +6,30 @@
 const LS_KEY = "mrc.state.v1";
 const FREE_LIMIT = 2;
 const FREE_PHOTO_LIMIT = 10;
+/* ===== 分享主题（与 App ShareTheme 对齐：雨林免费，其余 6 个 Pro） ===== */
+/* 雨林主题复用网页现有的雨林场景图 img/scene.png；其余 6 张直接挪用 App 包里的
+   Theme*.imageset/theme.png（1080×1440），转 JPEG 压到约 250–360KB/张，未改色、未滤镜。 */
+const SHARE_THEMES = [
+  {id:"rainforest", img:"scene.png", pro:false},
+  {id:"dune", img:"theme-dune.jpg", pro:true},
+  {id:"midnight", img:"theme-midnight.jpg", pro:true},
+  {id:"nightRain", img:"theme-night-rain.jpg", pro:true},
+  {id:"aurora", img:"theme-aurora.jpg", pro:true},
+  {id:"neonJungle", img:"theme-neon-jungle.jpg", pro:true},
+  {id:"midnightGarden", img:"theme-midnight-garden.jpg", pro:true}
+];
+const SHARE_THEME_IDS = new Set(SHARE_THEMES.map(x=>x.id));
+function shareThemeDef(id){ return SHARE_THEMES.find(x=>x.id===id)||SHARE_THEMES[0]; }
+/* 当前主题：读 settings.shareTheme，未知值回落雨林（老备份合并默认设置后即带该键） */
+function shareTheme(){
+  const id=state&&state.settings?state.settings.shareTheme:"rainforest";
+  return SHARE_THEME_IDS.has(id)?id:"rainforest";
+}
+function shareThemeImg(id){ return "assets/img/"+shareThemeDef(id).img; }
+/* --scene 变量由 site.css 的 .rf-scene::before 消费，url 按 CSS 文件位置解析，
+   所以这里给相对 assets/ 的路径（img/...），与 :root 里 --scene 的写法一致；
+   直接写 assets/img/... 会被解析成 assets/assets/img/... 而 404 */
+function shareThemeSceneURL(id){ return 'url("img/'+shareThemeDef(id).img+'")'; }
 const SPECIES = [
   {key:"leopard_gecko",   zh:"豹纹守宫", en:"Leopard Gecko",    group:"geckos", sheet:1, avatar:"0% 0%"},
   {key:"fat_tail_gecko",  zh:"肥尾守宫", en:"Fat-tailed Gecko", group:"geckos", sheet:2, avatar:"0% 0%"},
@@ -94,22 +118,15 @@ function defaultSettings(){
     waterReminder:true, waterIntervalDays:3, shedWatch:true,
     weighReminder:true, weighIntervalDays:14,
     tempCeiling:35, tempCurrent:31, humidityFloor:30, humidityCurrent:45,
-    unitWeight:"g", unitLength:"cm"};
+    unitWeight:"g", unitLength:"cm", shareTheme:"rainforest"};
 }
 function seedBasic(){
   const t = todayStr();
   const mkPet=(name,species,sex,ageMonths,weight,length,note)=>({id:uid("pet"),name,species,sex,ageMonths,weight,length,note,createdAt:t,archived:false});
-  const p1=mkPet("沙丘","leopard_gecko","male",16,62.4,14.2,"蜕皮期注意保湿，垫材换成湿椰土。");
   const p2=mkPet("岩岩","bearded_dragon","male",22,268,31.5,"补钙粉每周两次，沾在饲料上。");
   const p3=mkPet("赤尾","corn_snake","female",31,340,92,"解冻乳鼠一顿一根。");
   const events=[];
   const ev=(pet,type,off,value)=>events.push({id:uid("ev"),petId:pet.id,type,date:offsetDate(off),value:value==null?null:value,note:""});
-  [1,4,7,10,13,16,19,22,25,28,31,34,37,40,43,46,49,52,55,58].forEach(o=>ev(p1,"feeding",o));
-  [12,35,58,80,104].forEach(o=>ev(p1,"shed",o));
-  [[0,62.4],[7,61.5],[14,61.0],[21,60.2],[28,59.6],[35,58.9],[42,58.1],[49,57.4],[56,56.6]].forEach(([o,v])=>ev(p1,"weigh",o,v));
-  [[0,14.2],[42,13.6],[56,13.2]].forEach(([o,v])=>ev(p1,"length",o,v));
-  [0,1,2,3,4,5,6].forEach(o=>ev(p1,"mist",o));
-  [2,5,8].forEach(o=>ev(p1,"water",o));
   [1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55].forEach(o=>ev(p2,"feeding",o));
   [9,26,43,60,77,94,111].forEach(o=>ev(p2,"shed",o));
   [[0,268],[14,262],[28,257],[42,251],[56,246]].forEach(([o,v])=>ev(p2,"weigh",o,v));
@@ -128,7 +145,7 @@ function seedBasic(){
   ]},{id:uid("pair"),aPetId:p2.id,bPetId:null,mateDate:offsetDate(40),label:"焰焰",clutches:[
     {id:uid("cl"),laidDate:offsetDate(30),eggs:[mkEgg("hatched",4),mkEgg("hatched",2),mkEgg("incubating"),mkEgg("incubating")]}
   ]}];
-  return {version:1,pro:false,seeded:"basic",settings:defaultSettings(),pets:[p1,p2,p3],events,pairs};
+  return {version:1,pro:false,seeded:"basic",settings:defaultSettings(),pets:[p2,p3],events,pairs};
 }
 function extendSeed(st){
   const t=todayStr();

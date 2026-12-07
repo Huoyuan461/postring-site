@@ -137,6 +137,8 @@ function wbAddPet(){ addPetFlow({onAdded:np=>{ wui.petId=np.id; wui.showDetail=t
 function renderRF(){
   closeDrawer(false);
   const scene=$("#wb-rf");
+  /* 当前分享主题即场景背景（默认雨林 scene.png；Pro 主题为对应场景图） */
+  scene.style.setProperty("--scene",shareThemeSceneURL(shareTheme()));
   const pets=activePets();
   const s=rainforestSummary();
   const mobile=wbMobile();

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body class="page-rainforest">
 <header id="topnav" data-lvt-eid="5be2424cd8"></header>
@@ -20,13 +20,15 @@
 <footer id="site-footer" class="site-footer" data-lvt-eid="ab71e46d01"></footer>
 <div id="modal-root" role="dialog" aria-modal="true" data-lvt-eid="5853bf1dcb"></div>
 <div id="toasts" aria-live="polite" data-lvt-eid="09cabb1e99"></div>
-<script src="assets/i18n.js?v=5"></script>
-<script src="assets/store.js?v=3"></script>
-<script src="assets/site.js?v=7"></script>
+<script src="assets/i18n.js?v=6"></script>
+<script src="assets/store.js?v=4"></script>
+<script src="assets/site.js?v=8"></script>
 <script>
 "use strict";
 function renderScene(){
   const scene=$("#rf-scene");
+  /* 当前分享主题即场景背景（默认雨林 scene.png；Pro 主题为对应场景图） */
+  scene.style.setProperty("--scene",shareThemeSceneURL(shareTheme()));
   const pets=activePets();
   const s=rainforestSummary();
   const mobile=window.innerWidth<900;

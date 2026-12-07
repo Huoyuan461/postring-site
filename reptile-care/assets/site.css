@@ -234,6 +234,22 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pro-block{border:1px solid var(--line2);border-radius:12px;padding:16px 20px;margin:12px 0 16px}
 .pro-block li{padding:6px 0;font-size:14px;display:flex;gap:10px;align-items:center}
 .pro-block li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
+/* ---------- 分享主题（设置页，照 App 设置页：预览 + 列表） ---------- */
+.theme-preview{position:relative;height:180px;border-radius:16px;background-position:center;background-size:cover;background-repeat:no-repeat;overflow:hidden;margin-bottom:12px}
+.theme-preview-card{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;background:rgba(255,253,247,.88);border-radius:12px;padding:12px}
+.theme-preview-card b{display:block;font-weight:600}
+.theme-preview-card .sub{display:block;font-size:12px}
+.theme-list{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.theme-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;text-align:left;background:var(--surface)}
+.theme-row+.theme-row{border-top:1px solid var(--line)}
+.theme-row.on{background:var(--surface2)}
+.theme-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
+.theme-row.on .theme-thumb{outline:2px solid var(--accent);outline-offset:1px}
+.theme-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.theme-name{font-weight:600;font-size:14px}
+.theme-desc{font-size:12px;color:var(--fg2)}
+.pro-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;color:#FFFDF7;background:var(--accent);border-radius:999px;padding:2px 6px;vertical-align:1px;margin-left:6px}
+.theme-check{margin-left:auto;color:var(--accent);font-size:20px;font-weight:700;flex:none}
 .manual-copy{width:100%;min-height:88px;font-size:13px}
 
 /* ---------- species picker (custom listbox) ---------- */

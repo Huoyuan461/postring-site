@@ -98,6 +98,21 @@ function renderSettings(slotSel){
       <button class="btn btn-primary" id="pro-on">${esc(t("form.proUnlock"))}</button>
       <p class="pro-note">${esc(t("form.proNote"))}</p>`}
   </section>
+  <section class="set-sec" id="theme-section" aria-label="${esc(t("set.rail.theme"))}">
+    <div class="set-head"><h2 class="t-panel">${esc(t("theme.title"))}</h2>${en?"":'<span class="lbl">Share Themes</span>'}</div>
+    <div class="theme-preview" style="background-image:url('${esc(shareThemeImg(shareTheme()))}')">
+      ${(()=>{const fp=activePets()[0]; if(!fp) return `<div class="theme-preview-card"><div><b>${esc(t("theme.preview"))}</b></div></div>`;
+        return `<div class="theme-preview-card">${avatarHTML(fp,56)}<div><b>${esc(fp.name)}</b><span class="sub">${esc(spName(fp.species))}</span></div></div>`;})()}
+    </div>
+    <div class="theme-list">
+      ${SHARE_THEMES.map(th=>{const on=shareTheme()===th.id; return `<button type="button" class="theme-row${on?" on":""}" data-theme="${th.id}" aria-pressed="${on}">
+        <img class="theme-thumb" src="assets/img/${th.img}" alt="" loading="lazy">
+        <span class="theme-txt"><span class="theme-name">${esc(t("theme.name."+th.id))}${th.pro?'<span class="pro-badge">Pro</span>':""}</span>
+        <span class="theme-desc">${esc(t("theme.desc."+th.id))}</span></span>
+        ${on?'<span class="theme-check" aria-hidden="true">✓</span>':""}
+      </button>`;}).join("")}
+    </div>
+  </section>
   <section class="set-sec" aria-label="${esc(t("set.rail.data"))}">
     <div class="set-head"><h2 class="t-panel">${esc(t("set.data"))}</h2>${en?"":'<span class="lbl">Local Data</span>'}</div>
     <p class="sub">${esc(t("set.dataNote"))}</p>
@@ -167,6 +182,16 @@ function bindSettings(){
   }));
   const pon=$("#pro-on");
   if(pon) pon.addEventListener("click",()=>{ if(typeof openProPurchaseModal==="function") openProPurchaseModal(); });
+  /* 分享主题：免费点 Pro 主题弹购买窗（themeGateModal），Pro 解锁后可选；选中即换雨林场景背景 */
+  document.querySelectorAll("[data-theme]").forEach(b=>b.addEventListener("click",()=>{
+    const th=shareThemeDef(b.dataset.theme);
+    if(th.pro&&!state.pro){ themeGateModal(); return; }
+    if(shareTheme()===th.id) return;
+    state.settings.shareTheme=th.id; save();
+    toast(t("theme.picked",{name:t("theme.name."+th.id)}),"ok");
+    renderSettings();
+    if(typeof renderRF==="function"){ try{ renderRF(); }catch(e){} }
+  }));
   const pcopy=$("#pro-copy");
   if(pcopy) pcopy.addEventListener("click", async ()=>{
     try{ await navigator.clipboard.writeText(state.license); toast(t("pay.copied"),"ok"); }
