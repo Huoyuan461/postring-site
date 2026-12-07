@@ -81,7 +81,12 @@ function renderSettings(slotSel){
   </section>
   <section class="set-sec" id="pro-section" aria-label="${esc(t("set.rail.pro"))}">
     <div class="set-head"><h2 class="t-panel">${esc(t("set.pro"))}</h2>${en?"":'<span class="lbl">One-time Purchase</span>'}</div>
-    ${state.pro?`
+    ${state.pro&&state.license?`
+      <p style="display:flex;align-items:center;gap:8px"><span class="dot ok"></span>${esc(t("rail.quotaPro"))}</p>
+      <p class="sub" style="margin-top:12px">${esc(t("pay.myCode"))}：<b style="letter-spacing:1px">${esc(state.license)}</b></p>
+      <div style="margin-top:12px"><button class="btn btn-text" id="pro-copy">${esc(t("pay.copy"))}</button></div>
+      <p class="pro-note">${esc(t("pay.saveCode"))}</p>`
+    :state.pro?`
       <p style="display:flex;align-items:center;gap:8px"><span class="dot ok"></span>${esc(t("rail.quotaPro"))}</p>
       <div style="margin-top:12px"><button class="btn btn-text muted" id="pro-off">${esc(t("set.proOff"))}</button></div>`
     :`
@@ -158,7 +163,12 @@ function bindSettings(){
     s.unitLength=r.value; save(); toast(t("set.unitToast"),"warn"); renderSettings();
   }));
   const pon=$("#pro-on");
-  if(pon) pon.addEventListener("click",()=>{ state.pro=true; save(); toast(t("form.proDone"),"ok"); renderSettings(); });
+  if(pon) pon.addEventListener("click",()=>{ if(typeof openProPurchaseModal==="function") openProPurchaseModal(); });
+  const pcopy=$("#pro-copy");
+  if(pcopy) pcopy.addEventListener("click", async ()=>{
+    try{ await navigator.clipboard.writeText(state.license); toast(t("pay.copied"),"ok"); }
+    catch(e){ toast(state.license,"ok"); }
+  });
   const poff=$("#pro-off");
   if(poff) poff.addEventListener("click",()=>{
     state.pro=false; save();

@@ -303,7 +303,7 @@ function proGateModal(opts){
     <div class="pro-block"><ul><li>${esc(t("buy.1"))}</li><li>${esc(t("buy.2"))}</li><li>${esc(t("buy.3"))}</li></ul></div>
     <div class="m-actions"><button class="btn btn-outline" data-mclose>${esc(t("common.cancel"))}</button><button class="btn btn-primary" id="pg-unlock">${esc(t("form.proUnlock"))}</button></div>
     <p class="pro-note">${esc(t("form.proNote"))}</p>`);
-  m.querySelector("#pg-unlock").addEventListener("click",()=>{ state.pro=true; save(); closeModal(); toast(t("form.proDone"),"ok"); rerender(); petFormModal(null,opts); });
+  m.querySelector("#pg-unlock").addEventListener("click",()=>{ closeModal(); if(typeof openProPurchaseModal==="function") openProPurchaseModal(); });
 }
 function petFormModal(existing, opts={}){
   const isEdit=!!existing;
@@ -799,6 +799,8 @@ function bootChrome(){
   watchAvatarSheets();
   if(!storageOK) showBanner(t("hook.blocked"));
   if(loadFellBack) showBanner(t("banner.fallback"));
+  /* 支付回跳：?license=CODE&unlocked=1 → 校验解锁；?pay=<reason> → 提示 */
+  if(typeof handlePayReturn==="function") handlePayReturn();
   try{
     const f=sessionStorage.getItem("mrc.flash");
     if(f){ sessionStorage.removeItem("mrc.flash"); const {msg,kind}=JSON.parse(f); toast(msg,kind); }
