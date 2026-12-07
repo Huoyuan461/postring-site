@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="zh-CN" data-lvt-canonical="1"><head>
+<!DOCTYPE html><html lang="en" data-lvt-canonical="1"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>档案 · My Reptile Care 我的爬宠日记</title>
-<meta name="description" content="二十个物种共用一套档案逻辑：喂食倒计时、蜕皮计数、体重体长记录与今日待办，一屏看完谁该喂了。">
+<title>Profiles · My Reptile Care</title>
+<meta name="description" content="Twenty species, one set of logic: feeding countdowns, shed counts, weight and length records and today&#x27;s to-dos, all on one screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&amp;display=swap" rel="stylesheet">
@@ -12,30 +12,30 @@
 <body>
 <header id="topnav" data-lvt-eid="8747d75107"></header>
 <div id="banner" role="status" data-lvt-eid="e8c799c0c3"></div>
-<aside id="nav-drawer" class="dark" aria-label="导航菜单" data-i18n-attr="aria-label:nav.drawerAria" data-lvt-eid="e62d9d274c"></aside>
+<aside id="nav-drawer" class="dark" aria-label="Navigation menu" data-i18n-attr="aria-label:nav.drawerAria" data-lvt-eid="e62d9d274c"></aside>
 <main id="main" class="page-enter" data-lvt-eid="2d1d4b1ed8">
   <section class="band dark" data-lvt-eid="c27b8b0db0">
     <div class="band-deco" aria-hidden="true" data-lvt-eid="d45954292e"><svg viewBox="0 0 340 200" fill="none" data-lvt-eid="376f80fd6d"><path d="M-20 60c80-40 180-52 280-30" stroke="rgba(237,231,218,0.14)" stroke-width="1" data-lvt-eid="acc1fff776"></path><path d="M-20 90c90-44 200-56 300-32" stroke="rgba(237,231,218,0.10)" stroke-width="1" data-lvt-eid="d2133c4606"></path><path d="M-20 120c100-48 220-60 320-34" stroke="rgba(237,231,218,0.07)" stroke-width="1" data-lvt-eid="6ac52554c0"></path></svg></div>
     <div class="wrap band-inner" data-lvt-eid="c38699ae8b">
       <div class="band-txt" data-lvt-eid="0a00a45e72">
-        <nav class="crumbs" aria-label="面包屑" data-i18n-attr="aria-label:crumb.aria" data-lvt-eid="0c20688a30"><a href="index.html" data-i18n="crumb.home" data-lvt-eid="3da30a0ea2">首页</a><span class="sep" data-lvt-eid="4d1e374d0f">/</span><span data-i18n="pets.h1" data-lvt-eid="eee93ca04a">档案</span></nav>
-        <h1 data-i18n="pets.h1" data-lvt-eid="7387e3c212">档案</h1>
-        <p class="band-lede" data-i18n="pets.lede" data-lvt-eid="d6412d1126">二十个物种，一套档案逻辑。</p>
+        <nav class="crumbs" aria-label="Breadcrumb" data-i18n-attr="aria-label:crumb.aria" data-lvt-eid="0c20688a30"><a href="index.html" data-i18n="crumb.home" data-lvt-eid="3da30a0ea2">Home</a><span class="sep" data-lvt-eid="4d1e374d0f">/</span><span data-i18n="pets.h1" data-lvt-eid="eee93ca04a">Profiles</span></nav>
+        <h1 data-i18n="pets.h1" data-lvt-eid="7387e3c212">Profiles</h1>
+        <p class="band-lede" data-i18n="pets.lede" data-lvt-eid="d6412d1126">Twenty species, one set of logic.</p>
       </div>
       <div class="band-actions" id="add" data-lvt-eid="bd2fb474a4">
-        <button class="btn btn-primary" data-add-pet="" data-i18n="nav.add" data-lvt-eid="8f42d2c05e">添加宠物</button>
+        <button class="btn btn-primary" data-add-pet="" data-i18n="nav.add" data-lvt-eid="8f42d2c05e">Add a pet</button>
       </div>
     </div>
   </section>
   <div class="wrap" data-lvt-eid="e3bf4616b4">
     <div class="pets-toolbar" data-lvt-eid="f6e3c4cc4b">
-      <input class="inp" type="search" id="pet-search" placeholder="按名字或物种搜索…" aria-label="搜索宠物" data-i18n-attr="placeholder:pets.searchPh;aria-label:pets.searchAria" data-lvt-eid="0e6ff88411">
-      <button class="chip" id="chip-due" aria-pressed="false" data-i18n="pets.due" data-lvt-eid="87f231faf9">只看待喂</button>
-      <button class="chip" id="chip-over" aria-pressed="false" data-i18n="pets.over" data-lvt-eid="e6bb7a16d9">只看逾期</button>
-      <select class="inp" id="pet-sort" aria-label="排序方式" data-i18n-attr="aria-label:pets.sortAria" data-lvt-eid="b0e7e6f1f7">
-        <option value="feed" data-i18n="pets.sort.feed" data-lvt-eid="8fe45f9513">按下次喂食</option>
-        <option value="name" data-i18n="pets.sort.name" data-lvt-eid="c0e2335c59">按名字</option>
-        <option value="created" data-i18n="pets.sort.created" data-lvt-eid="0da6e52f27">按建档时间</option>
+      <input class="inp" type="search" id="pet-search" placeholder="Search pets" aria-label="Search pets" data-i18n-attr="placeholder:pets.searchPh;aria-label:pets.searchAria" data-lvt-eid="0e6ff88411">
+      <button class="chip" id="chip-due" aria-pressed="false" data-i18n="pets.due" data-lvt-eid="87f231faf9">Due to feed only</button>
+      <button class="chip" id="chip-over" aria-pressed="false" data-i18n="pets.over" data-lvt-eid="e6bb7a16d9">Overdue only</button>
+      <select class="inp" id="pet-sort" aria-label="Sort order" data-i18n-attr="aria-label:pets.sortAria" data-lvt-eid="b0e7e6f1f7">
+        <option value="feed" data-i18n="pets.sort.feed" data-lvt-eid="8fe45f9513">Sort: next feed</option>
+        <option value="name" data-i18n="pets.sort.name" data-lvt-eid="c0e2335c59">Sort: name</option>
+        <option value="created" data-i18n="pets.sort.created" data-lvt-eid="0da6e52f27">Sort: newest</option>
       </select>
     </div>
     <div id="pet-grid-slot" data-lvt-eid="6380ca35e6"></div>
