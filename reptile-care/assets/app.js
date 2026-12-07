@@ -243,7 +243,7 @@ function wbLangSync(){
   }
   bindLangSegs(); refreshLangUI();
   const brand=$(".wn-brand");
-  if(brand){ brand.innerHTML=`${LOGO_SVG}<span class="brand-txt"><b>My Reptile Care</b><span>${esc(t("brand.sub"))}</span></span>`; brand.setAttribute("aria-label",t("wb.brandAria")); }
+  if(brand){ brand.innerHTML=`${LOGO_IMG}<span class="brand-txt"><b>${esc(t("brand.name"))}</b><span>${esc(t("brand.sub"))}</span></span>`; brand.setAttribute("aria-label",t("wb.brandAria")); }
   const navAria=$(".wb-nav"); if(navAria) navAria.setAttribute("aria-label",t("wb.navAria"));
   const wnItems=$("#wn-items"); if(wnItems) wnItems.setAttribute("aria-label",t("wb.viewAria"));
   const tabs=$("#wb-tabs"); if(tabs) tabs.setAttribute("aria-label",t("wb.tabsAria"));

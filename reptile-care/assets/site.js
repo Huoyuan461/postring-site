@@ -512,7 +512,7 @@ function navActive(href){
   return false;
 }
 function brandHTML(){
-  return `<a class="brand" href="index.html" aria-label="${esc(t("brand.aria"))}">${LOGO_IMG}<span class="brand-txt"><b>My Reptile Care</b><span>${esc(t("brand.sub"))}</span></span></a>`;
+  return `<a class="brand" href="index.html" aria-label="${esc(t("brand.aria"))}">${LOGO_IMG}<span class="brand-txt"><b>${esc(t("brand.name"))}</b><span>${esc(t("brand.sub"))}</span></span></a>`;
 }
 function renderNav(){
   const nav=$("#topnav"); if(!nav) return;
