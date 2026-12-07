@@ -391,6 +391,8 @@ a.ho-cell:hover .ho-n{color:var(--glow)}
 .rf-marker .rm-bang{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:var(--over);color:#FFFDF7;font:700 11px/16px var(--num);text-align:center}
 .rf-share{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);border:1px solid rgba(237,231,218,.5);color:var(--nav-fg);background:rgba(18,32,26,.4);z-index:2}
 .rf-share:hover{background:rgba(18,32,26,.7)}
+.rf-download{position:absolute;bottom:24px;left:24px;border:1px solid rgba(237,231,218,.5);color:var(--nav-fg);background:rgba(18,32,26,.4);z-index:2}
+.rf-download:hover{background:rgba(18,32,26,.7)}
 .rf-legend-btn{position:absolute;bottom:24px;right:24px;color:var(--nav-fg);font-size:13px;padding:12px;text-shadow:0 1px 3px rgba(0,0,0,.6);min-height:44px;z-index:2}
 .rf-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--nav-fg);text-align:center;padding:24px;z-index:2}
 
@@ -645,6 +647,7 @@ a.ho-cell:hover .ho-n{color:var(--glow)}
   .rf-card h2{font-size:16px}
   .rf-card .rf-back{margin-top:0;margin-left:auto}
   .rf-share{bottom:16px}
+  .rf-download{bottom:16px;left:12px}
   .rf-legend-btn{bottom:16px;right:12px}
   .keepers{flex-direction:column}
   .keepers .kp-img{width:100%;max-width:360px}
