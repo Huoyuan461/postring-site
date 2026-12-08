@@ -605,7 +605,7 @@ function renderFooter(){
       <nav class="sf-col" aria-label="${esc(t("footer.info"))}"><span class="lbl">${esc(t("footer.info"))}</span><ul>
         <li><a href="species.html">${esc(t("footer.species"))}</a></li><li><a href="about.html">${esc(t("footer.aboutFaq"))}</a></li><li><a href="about.html#pricing">${esc(t("footer.pricing"))}</a></li><li><a href="about.html#privacy">${esc(t("footer.privacy"))}</a></li></ul></nav>
       <div class="sf-col"><span class="lbl">${esc(t("footer.download"))}</span><ul>
-        <li><a href="#" aria-label="${esc(t("footer.appstoreAria"))}">App Store</a></li></ul>
+        <li><a href="https://apps.apple.com/app/id6839986503" aria-label="${esc(t("footer.appstoreAria"))}">App Store</a></li></ul>
         <p class="sf-note">${esc(t("footer.note"))}</p></div>
     </div>
     <div class="sf-bottom"><span>${esc(t("footer.copy"))}</span><span>No account · No ads · Stays local</span></div>
