@@ -20,15 +20,6 @@
  }
  addEventListener('scroll',()=>{if(!scheduled){requestAnimationFrame(markLocation);scheduled=true}},{passive:true});
  addEventListener('resize',markLocation);
- const views=$$('[data-view]'),gear=$('.gear');
- views.forEach((btn,i)=>btn.addEventListener('click',()=>{
-    const f=new URL(['exploded','assembled','plan'][i],assets).href;
-    views.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-    $('.model').dataset.state=i;
-    gear.alt=JSON.parse(gear.dataset.alt)[i];
-    gear.srcset=f+'-sm.webp 850w, '+f+'.webp '+[1590,1410,1250][i]+'w';
-    gear.src=f+'.webp';
- }));
  const tabs=$$('.tabs a'),panels=$$('.panel');
  $('.tabs').setAttribute('role','tablist');
  document.body.classList.add('enhanced');
@@ -45,7 +36,7 @@
    panels[i].setAttribute('role','tabpanel');
    a.addEventListener('click',event=>{
      event.preventDefault();select(i);
-     history.replaceState(null,'',a.hash);
+     try { history.replaceState(null,'',a.hash); } catch {}
      if($('.tabs').getBoundingClientRect().top<$('header').offsetHeight)$('#products').scrollIntoView();
    });
    a.addEventListener('keydown',e=>{
