@@ -1,301 +1,119 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>发环 PostRing — AI 内容，一键分发全平台</title>
-<meta name="description" content="发环 PostRing：连接 B站与微信公众号官方 API，一次创作，多平台定时发布。AI Agent 可通过 MCP 直接调用。">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<style>
-  :root{
-    --cream:#f3eee1; --paper:#faf7ee; --ink:#1a1a1a; --ink-soft:#4a463c;
-    --muted:#8a8578; --line:#e2dccb; --card:#faf7ee;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--cream); color:var(--ink); line-height:1.7;
-    -webkit-font-smoothing:antialiased; overflow-x:clip;
-  }
-  body::after{ /* film grain */
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  }
-  ::selection{background:#1a1a1a;color:#f3eee1}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-  .eyebrow{font-size:12px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase}
-  /* nav */
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);
-    background:rgba(243,238,225,.82);border-bottom:1px solid rgba(26,26,26,.08)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-  .brand svg{width:30px;height:30px;display:block}
-  .brand b{font-size:17px;letter-spacing:.28em;font-weight:700}
-  .brand small{font-size:10px;letter-spacing:.3em;color:var(--muted)}
-  .navlinks{display:flex;gap:30px;align-items:center}
-  .navlinks a{font-size:14px;color:var(--ink-soft);text-decoration:none;letter-spacing:.08em}
-  .navlinks a:hover{color:var(--ink)}
-  .btn{display:inline-block;padding:12px 30px;border:1px solid var(--ink);border-radius:999px;
-    font-size:14px;letter-spacing:.14em;text-decoration:none;color:var(--ink);
-    transition:background .25s,color .25s;cursor:pointer;background:transparent}
-  .btn:hover{background:var(--ink);color:var(--cream)}
-  .btn.solid{background:var(--ink);color:var(--cream)}
-  .btn.solid:hover{background:#000}
-  .btn.sm{padding:9px 22px;font-size:13px}
-  /* hero */
-  header{padding:170px 0 110px;text-align:center;position:relative}
-  header .mark{width:120px;height:120px;margin:0 auto 34px;display:block}
-  header h1{font-size:clamp(44px,7vw,76px);font-weight:700;letter-spacing:.3em;margin:0 0 8px -0.3em;text-indent:.3em}
-  header .en{font-size:15px;letter-spacing:.55em;color:var(--muted);margin-bottom:34px;text-indent:.55em}
-  header .tag{font-size:clamp(19px,2.6vw,25px);color:var(--ink-soft);letter-spacing:.06em;margin-bottom:16px}
-  header .sub{font-size:15px;color:var(--muted);max-width:620px;margin:0 auto 44px}
-  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-  .beta-note{margin-top:26px;font-size:13px;color:var(--muted);letter-spacing:.1em}
-  .hero-meta{margin-top:70px;display:flex;justify-content:center;gap:0;flex-wrap:wrap;
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .hero-meta div{padding:22px 44px;text-align:center}
-  .hero-meta div+div{border-left:1px solid var(--line)}
-  .hero-meta b{display:block;font-size:22px;letter-spacing:.06em}
-  .hero-meta span{font-size:12px;color:var(--muted);letter-spacing:.2em}
-  /* platforms */
-  .plats{padding:70px 0;text-align:center;border-bottom:1px solid var(--line)}
-  .plats .row{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;margin-top:30px}
-  .plat{font-size:17px;letter-spacing:.24em}
-  .plat small{display:block;font-size:11px;letter-spacing:.2em;color:var(--muted);margin-top:6px}
-  .plat.soon{opacity:.38}
-  /* sections */
-  section{padding:110px 0}
-  .sec-head{text-align:center;margin-bottom:64px}
-  .sec-head h2{font-size:clamp(28px,4vw,40px);letter-spacing:.24em;margin:14px 0 10px -0.24em;text-indent:.24em}
-  .sec-head p{color:var(--muted);font-size:15px;letter-spacing:.06em}
-  /* features */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 32px;
-    transition:transform .3s,box-shadow .3s}
-  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(26,26,26,.25)}
-  .card .n{font-size:11px;letter-spacing:.3em;color:var(--muted);margin-bottom:16px}
-  .card h3{font-size:18px;letter-spacing:.12em;margin-bottom:12px;font-weight:700}
-  .card p{font-size:14px;color:var(--ink-soft)}
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
-  .step{border-top:2px solid var(--ink);padding-top:26px}
-  .step .k{font-size:12px;letter-spacing:.34em;color:var(--muted);margin-bottom:10px}
-  .step h3{font-size:19px;letter-spacing:.1em;margin-bottom:10px}
-  .step p{font-size:14px;color:var(--ink-soft)}
-  /* pricing */
-  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
-  .plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:36px 28px;
-    display:flex;flex-direction:column;position:relative}
-  .plan.hot{border:1.5px solid var(--ink);box-shadow:0 24px 50px -28px rgba(26,26,26,.35)}
-  .plan .flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--ink);
-    color:var(--cream);font-size:11px;letter-spacing:.24em;padding:5px 18px;border-radius:999px;white-space:nowrap}
-  .plan h3{font-size:16px;letter-spacing:.22em;margin-bottom:6px}
-  .plan .price{font-size:34px;font-weight:700;margin:10px 0 2px;letter-spacing:.02em}
-  .plan .price small{font-size:13px;font-weight:400;color:var(--muted)}
-  .plan .per{font-size:12px;color:var(--muted);margin-bottom:20px;letter-spacing:.08em}
-  .plan ul{list-style:none;font-size:13.5px;color:var(--ink-soft);margin-bottom:28px;flex:1}
-  .plan ul li{padding:7px 0;border-top:1px dashed var(--line)}
-  .plan ul li:first-child{border-top:none}
-  .plan .btn{text-align:center}
-  .price-note{text-align:center;margin-top:28px;font-size:13px;color:var(--muted);letter-spacing:.06em}
-  /* faq */
-  .faq{max-width:760px;margin:0 auto}
-  .qa{border-bottom:1px solid var(--line)}
-  .qa:first-child{border-top:1px solid var(--line)}
-  .qa button{width:100%;background:none;border:none;text-align:left;padding:24px 6px;font-size:16px;
-    letter-spacing:.06em;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-    font-family:inherit}
-  .qa button .pm{font-size:20px;color:var(--muted);font-weight:300;flex:none;margin-left:20px}
-  .qa .a{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:14.5px;color:var(--ink-soft);padding:0 6px}
-  .qa.open .a{max-height:220px;padding-bottom:26px}
-  /* footer */
-  footer{border-top:1px solid var(--line);padding:60px 0 44px;margin-top:40px}
-  footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
-  footer .fbrand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-  footer .fbrand svg{width:26px;height:26px}
-  footer p{font-size:13px;color:var(--muted);letter-spacing:.04em}
-  footer .corp{font-size:14px;color:var(--ink-soft);letter-spacing:.1em}
-  /* reveal */
-  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-  .rv.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-  @media(max-width:900px){
-    .grid,.steps{grid-template-columns:1fr 1fr}
-    .plans{grid-template-columns:1fr 1fr}
-    .navlinks a{display:none}
-  }
-  @media(max-width:600px){
-    .grid,.steps,.plans{grid-template-columns:1fr}
-    .hero-meta div{padding:16px 22px}
-    header{padding:130px 0 80px}
-    section{padding:80px 0}
-  }
-</style>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>霍禹安｜汽车工艺工程师与独立采购对接</title><meta name="description" content="霍禹安，16 年汽车零部件行业经验，专注新产品导入、焊接工艺和量产质量改善。以个人名义为海外买家对接国内独立加工厂。">
+<link rel="canonical" href="https://postring.cn/">
+<link rel="alternate" hreflang="zh-CN" href="https://postring.cn/"><link rel="alternate" hreflang="en" href="https://postring.cn/en/">
+<link rel="alternate" hreflang="x-default" href="https://postring.cn/">
+<meta property="og:type" content="profile"><meta property="og:url" content="https://postring.cn/"><meta property="og:title" content="霍禹安｜汽车工艺工程师与独立采购对接">
+<meta property="og:description" content="霍禹安，16 年汽车零部件行业经验，专注新产品导入、焊接工艺和量产质量改善。以个人名义为海外买家对接国内独立加工厂。"><meta property="og:image" content="https://postring.cn/profile/profile-zh.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfbf7"><link rel="icon" href="sourcing/mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "霍禹安", "alternateName": "Yuan Huo", "url": "https://postring.cn/", "description": "霍禹安，16 年汽车零部件行业经验，专注新产品导入、焊接工艺和量产质量改善。以个人名义为海外买家对接国内独立加工厂。", "jobTitle": "汽车工艺工程师", "email": "huoyuan453@gmail.com", "knowsAbout": ["Welding", "Production quality", "New product introduction", "Parts sourcing"]}</script>
+<link rel="stylesheet" href="sourcing/gallery.css"><link rel="stylesheet" href="profile/profile.css">
+<script defer src="sourcing/gallery.js"></script><script defer src="profile/profile.js"></script>
 </head>
-<body>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <svg viewBox="0 0 100 100"><g fill="#1a1a1a" stroke="#1a1a1a"><circle cx="50" cy="64" r="2.6"/><circle cx="37.9" cy="57" r="2.6"/><circle cx="37.9" cy="43" r="2.6"/><circle cx="50" cy="36" r="2.6"/><circle cx="62.1" cy="43" r="2.6"/><circle cx="62.1" cy="57" r="2.6"/><circle cx="75" cy="50" r="2.1"/><circle cx="71.7" cy="62.5" r="2.1"/><circle cx="62.5" cy="71.7" r="2.1"/><circle cx="50" cy="75" r="2.1"/><circle cx="37.5" cy="71.7" r="2.1"/><circle cx="28.3" cy="62.5" r="2.1"/><circle cx="25" cy="50" r="2.1"/><circle cx="28.3" cy="37.5" r="2.1"/><circle cx="37.5" cy="28.3" r="2.1"/><circle cx="50" cy="25" r="2.1"/><circle cx="62.5" cy="28.3" r="2.1"/><circle cx="71.7" cy="37.5" r="2.1"/></g></svg>
-      <span><b>发环</b><br><small>POSTRING</small></span>
-    </a>
-    <div class="navlinks">
-      <a href="#features">功能</a><a href="#how">流程</a><a href="#pricing">定价</a><a href="#faq">问答</a>
-      <a class="btn sm solid" href="#pricing">免费开始</a>
-    </div>
-  </div>
-</nav>
-
-<header id="top">
-  <div class="wrap">
-    <svg class="mark" viewBox="0 0 100 100"><g fill="#1a1a1a" stroke="#1a1a1a"><circle cx="50" cy="64" r="2.6"/><circle cx="37.9" cy="57" r="2.6"/><circle cx="37.9" cy="43" r="2.6"/><circle cx="50" cy="36" r="2.6"/><circle cx="62.1" cy="43" r="2.6"/><circle cx="62.1" cy="57" r="2.6"/><circle cx="75" cy="50" r="2.1"/><circle cx="71.7" cy="62.5" r="2.1"/><circle cx="62.5" cy="71.7" r="2.1"/><circle cx="50" cy="75" r="2.1"/><circle cx="37.5" cy="71.7" r="2.1"/><circle cx="28.3" cy="62.5" r="2.1"/><circle cx="25" cy="50" r="2.1"/><circle cx="28.3" cy="37.5" r="2.1"/><circle cx="37.5" cy="28.3" r="2.1"/><circle cx="50" cy="25" r="2.1"/><circle cx="62.5" cy="28.3" r="2.1"/><circle cx="71.7" cy="37.5" r="2.1"/></g></svg>
-    <p class="eyebrow">PostRing · AI Social Distribution</p>
-    <h1>发环</h1>
-    <p class="en">POSTRING</p>
-    <p class="tag">AI 内容，一键分发全平台</p>
-    <p class="sub">连接 B站与微信公众号官方 API，一次创作，多平台定时发布。<br>AI Agent 可通过 MCP 协议直接调用，把分发变成一条指令。</p>
-    <div class="cta-row">
-      <a class="btn solid" href="#pricing">免费开始</a>
-      <a class="btn" href="#features">了解功能</a>
-    </div>
-    <p class="beta-note">产品内测中 · 预约开通 · 全官方 API，零封号风险</p>
-    <div class="hero-meta">
-      <div><b>官方 API</b><span>ZERO BAN RISK</span></div>
-      <div><b>14</b><span>MCP TOOLS</span></div>
-      <div><b>一次创作</b><span>MULTI POST</span></div>
-      <div><b>定时排期</b><span>SCHEDULED</span></div>
-    </div>
-  </div>
-</header>
-
-<div class="plats">
-  <div class="wrap">
-    <p class="eyebrow">支持平台 · Platforms</p>
-    <div class="row">
-      <div class="plat">哔哩哔哩<small>视频投稿 · 官方 API</small></div>
-      <div class="plat">微信公众号<small>图文群发 · 官方 API</small></div>
-      <div class="plat soon">小红书<small>路线图中</small></div>
-      <div class="plat soon">快手<small>路线图中</small></div>
-    </div>
-  </div>
-</div>
-
-<section id="features">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">Features</p>
-      <h2>为分发而生</h2>
-      <p>不止是一个群发工具，而是一层 AI 可调用的分发基础设施</p>
-    </div>
-    <div class="grid">
-      <div class="card rv"><p class="n">01</p><h3>官方 API · 零封号</h3><p>B站、微信公众号全部走官方开放接口，不碰灰色 RPA 与模拟登录，账号安全是底线。</p></div>
-      <div class="card rv"><p class="n">02</p><h3>MCP Server · Agent 可调用</h3><p>14 个开箱即用的 MCP 工具：创建内容、排期、发布、查询状态。你的 AI Agent 一句话就能完成一次全平台分发。</p></div>
-      <div class="card rv"><p class="n">03</p><h3>一次创作 · 多平台排期</h3><p>写一篇，定时发往多个平台。发布时间、标题、封面可按平台单独微调。</p></div>
-      <div class="card rv"><p class="n">04</p><h3>AI 文案助手</h3><p>输入主题，自动生成多个标题变体并打分，告别"标题想半小时"。</p></div>
-      <div class="card rv"><p class="n">05</p><h3>数据看板</h3><p>发布成功率、各平台分发量、失败原因，一屏看清，分发效果有数可依。</p></div>
-      <div class="card rv"><p class="n">06</p><h3>私有化部署</h3><p>Docker 一键启动，账号凭证加密存储，数据不出内网。企业版支持完全私有化。</p></div>
-    </div>
-  </div>
+<body id="home">
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="wrap topbar">
+<a href="#home" class="brand"><img src="sourcing/mark.svg" alt="" width="36" height="36">霍禹安</a>
+<nav id="nav" aria-label="页面导航"><a href="#home" aria-current="location">首页</a><a href="#experience">工作经历</a><a href="#practice">工程实践</a><a href="#sourcing">采购对接</a><a class="company" href="shanmu/">闪木软件 <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></nav>
+<div class="actions"><a class="short-company" href="shanmu/">闪木软件 <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="lang" lang="en" href="en/"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> EN</a>
+<a class="ink contactLink" href="#contact">联系我 <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg></a>
+<button class="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="profile">
+ <div class="intro"><h1 id="profile">你好，我是 <em>霍禹安<svg aria-hidden="true" viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M5 24Q113 3 290 8Q200 8 171 23"/></svg></em></h1>
+ <p>我是汽车工艺工程师，<span>在汽车一级供应商工作了 <b>16 年</b>。</span></p>
+ <div class="quick"><a href="#experience" class="ink">我的经历 <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a><a href="sourcing/">制造业与采购 <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </div>
+ <figure class="part" data-stage data-fan><div class="arc"><div class="spread"><button class="part-stage" aria-haspopup="dialog" aria-label="放大样图"><img alt="电驱动电机总成" width="1200" height="900" src="sourcing/samples/assembly.webp" srcset="sourcing/samples/assembly-sm.webp 640w, sourcing/samples/assembly.webp 1200w" sizes="(max-width: 760px) 88vw, 40vw" fetchpriority="high"><span class="model-tag">工艺示意</span><span class="enlarge"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg></span></button><div class="wings"></div>
+ <svg class="loop-arrow" aria-hidden="true" viewBox="0 0 105 90"><path d="M5 10c40-13 68 41 44 41-22 0-8-64 49 9M74 57l24 6-1-25"/></svg>
+ <svg class="spark" aria-hidden="true" viewBox="0 0 67 71"><path d="M8 30 18 5M22 43 53 24M33 60 57 58"/></svg>
+ </div></div><figcaption><span class="readout" aria-live="polite" aria-atomic="true"><strong>装配</strong><span>电驱动电机总成</span></span><div class="step-buttons"><button type="button" data-step="-1" aria-label="上一道工艺"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><div class="pins" role="group" aria-label="选择工艺"></div><button type="button" data-step="1" aria-label="下一道工艺"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div><button class="pause" type="button" aria-pressed="false" aria-label="暂停动效"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path d="M7 5V19M17 5V19" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>暂停动效</span></button></figcaption></figure>
 </section>
-
-<section id="how" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">How it works</p>
-      <h2>三步，开始分发</h2>
-    </div>
-    <div class="steps">
-      <div class="step rv"><p class="k">STEP 01</p><h3>连接账号</h3><p>B站扫码 OAuth 授权，公众号填入 AppID / AppSecret。凭证加密保存，随时可解绑。</p></div>
-      <div class="step rv"><p class="k">STEP 02</p><h3>创作与排期</h3><p>在调度台写好内容，或让 AI Agent 通过 MCP 传入。设定各平台的发布时间。</p></div>
-      <div class="step rv"><p class="k">STEP 03</p><h3>自动分发</h3><p>到点自动投稿 / 群发，失败自动重试并通知。数据回流到看板。</p></div>
-    </div>
-  </div>
+<section class="section wrap resume" id="experience">
+ <div class="heading"><div class="eyebrow">工作经历</div><h2>汽车行业的 16 年</h2>
+ <p>从在芜湖改进工装夹具，到在长春负责新产品导入，我的工作是让图纸上的零件能在产线上稳定量产。</p></div>
+ <ol><li><div class="tenure"><time>2010.12 — 2012.12</time><span class="venture">中美合资</span></div><div><h3>塔奥 · 芜湖</h3><strong>项目经理 / 工艺工程师</strong></div><p>制定新产品的工艺方案，协调客户和供应商，改善工装夹具的防错设计。</p></li>
+<li><div class="tenure"><time>2013.01 — 2014.12</time><span class="venture">中美合资</span></div><div><h3>塔奥 · 大连</h3><strong>工程部主管</strong></div><p>参与新工厂筹建，负责车间布局、产线规划和设备调试，带领团队优化工装与生产节拍。</p></li>
+<li><div class="tenure"><time>2014.12 — 2021.02</time><span class="venture">中日合资</span></div><div><h3>富奥威泰克</h3><strong>工艺工程师 / 质量工程师</strong></div><p>负责<b>丰田项目</b>的焊接工艺与量产质量管理。统一焊接作业标准，用 8D 报告跟踪问题根因、纠正措施和验证结果。</p></li>
+<li><div class="tenure"><time>2021.03 — 至今</time><span class="venture">中美合资</span></div><div><h3>天纳克一汽富晟 · 长春</h3><strong>新产品导入工程师</strong></div><p>对接<b>卡特彼勒</b>，负责新产品导入和量产前的焊接调试。分析工位负荷，调整工序分配，推进产线自动化。</p></li>
+</ol>
+ <div class="education"><span>长春理工大学 · 机械电子工程本科</span><span>东北师范大学 · MBA</span><span>中级工程师</span></div>
 </section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">Pricing</p>
-      <h2>定价</h2>
-      <p>从个人创作者到企业团队，按需选择，随时升级</p>
-    </div>
-    <div class="plans">
-      <div class="plan rv">
-        <h3>免费版</h3><p class="price">¥0<small></small></p><p class="per">个人体验</p>
-        <ul><li>2 个平台账号</li><li>每月 10 次发布</li><li>基础排期功能</li><li>社区支持</li></ul>
-        <a class="btn" href="#faq">开始使用</a>
-      </div>
-      <div class="plan hot rv">
-        <p class="flag">最受欢迎</p>
-        <h3>专业版</h3><p class="price">¥99<small>/月</small></p><p class="per">年付 ¥999（省 2 个月）</p>
-        <ul><li>10 个平台账号</li><li>无限次发布</li><li>AI 文案助手</li><li>MCP 完整调用</li><li>数据看板</li><li>优先支持</li></ul>
-        <a class="btn solid" href="#faq">立即订阅</a>
-      </div>
-      <div class="plan rv">
-        <h3>团队版</h3><p class="price">¥299<small>/月</small></p><p class="per">MCN / 小团队</p>
-        <ul><li>50 个平台账号</li><li>专业版全部功能</li><li>多人协作与权限</li><li>团队数据看板</li></ul>
-        <a class="btn" href="#faq">联系开通</a>
-      </div>
-      <div class="plan rv">
-        <h3>企业版</h3><p class="price">¥9,999<small>/年起</small></p><p class="per">私有化 · 定制</p>
-        <ul><li>私有化部署</li><li>专属客户成功</li><li>定制开发对接</li><li>SLA 保障</li></ul>
-        <a class="btn" href="#faq">商务洽谈</a>
-      </div>
-    </div>
-    <p class="price-note">支持对公转账 · 可开具发票 · 年付享 2 个月优惠</p>
+<section class="practice section" id="practice"><div class="wrap case-body">
+ <div class="story"><div class="eyebrow">工程实践 · 电阻点焊</div>
+ <h2>点焊良率跌破 60%，问题出在哪？</h2>
+ <p>一家供应商的焊点频繁脱落。我到现场逐项排查气压、电流和焊接时间，最后发现上下电极不平行，压在板材上的接触面不均匀。</p>
+ <p>我们用复写纸检查压痕，校平电极后，良率恢复稳定。我把处理过程写进 8D 报告，更新了作业指导书，把电极接触检查列入每日点检。</p>
+ </div><figure class="weld" data-state="before">
+        <div class="diagram-head"><strong>电极接触状态</strong>
+          <div hidden class="switch" role="group" aria-label="对比电极校平前后"><button data-align="before" aria-pressed="true">调整前</button><button data-align="after" aria-pressed="false">调整后</button></div>
+        </div>
+        <svg viewBox="0 0 500 363" class="weld-svg" role="img" aria-labelledby="diagram-title">
+          <title id="diagram-title">点焊电极与两层板材的接触示意</title>
+          <defs>
+           <linearGradient id="copper"><stop stop-color="#835130"/><stop offset=".24" stop-color="#dfa45c"/><stop offset=".39" stop-color="#ffe0a8"/><stop offset=".84" stop-color="#a55a2a"/><stop offset="1" stop-color="#66371e"/></linearGradient>
+           <linearGradient id="alloy"><stop stop-color="#425674"/><stop offset=".36" stop-color="#b9c7d3"/><stop offset=".84" stop-color="#536680"/><stop offset="1" stop-color="#344862"/></linearGradient>
+           <g id="electrode"><rect x="-62" width="124" height="42" rx="3" fill="url(#alloy)"/><path d="M-50 42H50V95L29 132H-29L-50 95Z" fill="url(#copper)"/><path d="M-50 50H50M-50 53H50M-50 95H50" stroke="#47250f" opacity=".65"/><path d="M-29 132H29" stroke="#ffb743" stroke-width="3"/></g>
+          </defs>
+          <g stroke="#a2bad4" opacity=".48" fill="none" stroke-dasharray="5 6"><path d="M250 0V363M24 181.5H476"/></g>
+          <g transform="translate(250 32)"><g id="upper"><use href="#electrode"/></g></g>
+          <use href="#electrode" transform="translate(250 331) scale(1 -1)"/>
+          <g stroke="#b2c8d8"><rect x="61" y="165" width="378" height="15" fill="#637c97"/><rect x="61" y="183" width="378" height="15" fill="#455e7a"/></g>
+          <g fill="none" stroke="#afc1d6" stroke-width="1.2"><path d="M128 76H150L186 98M127 281H153L198 261M389 243H408L422 197"/></g>
+          <g fill="#d1ddeb"><text x="36" y="61">上电极</text><text x="36" y="81"></text><text x="36" y="266">下电极</text><text x="36" y="286"></text><text x="333" y="248">板材</text></g>
+          <g fill="none" stroke="#ffbc4b" stroke-width="2"><path d="M283 143L338 90H452"/><circle cx="254" cy="161" r="40" stroke-dasharray="5 5"/></g>
+          <g fill="#ffbd54"><text x="343" y="80" class="before">间隙</text><text x="343" y="80" class="after">校平</text></g>
+        </svg>
+        <figcaption aria-live="polite"><span class="before">接触不均</span><span class="after">上下电极平行</span><small>原理示意图</small></figcaption>
+      </figure></div></section>
+<section class="section source" id="sourcing"><div class="wrap">
+ <div class="source-head"><div><div class="eyebrow">INDEPENDENT SOURCING</div>
+ <h2>零部件采购对接</h2>
+ <p>我以个人名义为海外买家寻找国内工厂，核查生产现场、比较原始报价，跟进打样和出货检验。金属件和塑料件由独立工厂加工，我的服务费与工厂报价分开列明。</p></div>
+ <a class="source-link ink" href="sourcing/">制造业与采购主页（英文） <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+ </div>
+ <div class="sample-grid" role="group" aria-label="制造工艺"><button type="button" class="specimen" aria-haspopup="dialog" data-process="装配" data-name="电驱动电机总成" data-image="sourcing/samples/assembly.webp" data-detail="sourcing/samples/assembly-detail.webp" data-fan-src="sourcing/samples/assembly-fan.webp" data-feature="定子铜绕组"><img loading="lazy" width="340" height="255" src="sourcing/samples/assembly-thumb.webp" alt="电驱动电机总成"><span>装配<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+<button type="button" class="specimen" aria-haspopup="dialog" data-process="焊接" data-name="不锈钢 V 形卡箍弯管" data-image="sourcing/samples/vband.webp" data-detail="sourcing/samples/orbital-316l.jpg" data-fan-src="sourcing/samples/orbital-316l-fan.webp" data-photo data-feature="316L 不锈钢管环焊缝"><img loading="lazy" width="340" height="255" src="sourcing/samples/vband-thumb.webp" alt="不锈钢 V 形卡箍弯管"><span>焊接<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+<button type="button" class="specimen" aria-haspopup="dialog" data-process="冲压" data-name="车身冲压加强件" data-image="sourcing/samples/stamping.webp" data-detail="sourcing/samples/stamping-detail.webp" data-fan-src="sourcing/samples/stamping-fan.webp" data-feature="加强筋与翻边"><img loading="lazy" width="340" height="255" src="sourcing/samples/stamping-thumb.webp" alt="车身冲压加强件"><span>冲压<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+<button type="button" class="specimen" aria-haspopup="dialog" data-process="机加工" data-name="整体式离心叶轮" data-image="sourcing/samples/machining.webp" data-detail="sourcing/samples/machining-detail.webp" data-fan-src="sourcing/samples/machining-fan.webp" data-feature="叶片曲面"><img loading="lazy" width="340" height="255" src="sourcing/samples/machining-thumb.webp" alt="整体式离心叶轮"><span>机加工<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+<button type="button" class="specimen" aria-haspopup="dialog" data-process="注塑" data-name="双极高压连接器外壳" data-image="sourcing/samples/molding.webp" data-detail="sourcing/samples/molding-detail.webp" data-fan-src="sourcing/samples/molding-fan.webp" data-feature="绝缘隔筋与壳体"><img loading="lazy" width="340" height="255" src="sourcing/samples/molding-thumb.webp" alt="双极高压连接器外壳"><span>注塑<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+<button type="button" class="specimen" aria-haspopup="dialog" data-process="喷涂" data-name="金属红制动卡钳" data-image="sourcing/samples/coating.webp" data-detail="sourcing/samples/coating-detail.webp" data-fan-src="sourcing/samples/coating-fan.webp" data-feature="卡钳表面涂层"><img loading="lazy" width="340" height="255" src="sourcing/samples/coating-thumb.webp" alt="金属红制动卡钳"><span>喷涂<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+<button type="button" class="specimen" aria-haspopup="dialog" data-process="电泳" data-name="黑色电泳悬架下控制臂" data-image="sourcing/samples/ecoat.webp" data-detail="sourcing/samples/ecoat-detail.webp" data-fan-src="sourcing/samples/ecoat-fan.webp" data-feature="控制臂电泳涂层"><img loading="lazy" width="340" height="255" src="sourcing/samples/ecoat-thumb.webp" alt="黑色电泳悬架下控制臂"><span>电泳<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+<a class="sample-case" href="sourcing/#case"><span>工程案例</span><strong>点焊良率改善</strong><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div><p class="disclosure">环焊缝特写为第三方实拍参考，其余样图为三维示意。图片不代表客户项目。<span class="image-source"><a href="https://commons.wikimedia.org/wiki/File:Orbital_Welding_316L_Stainless_Steel.jpg" target="_blank" rel="noopener noreferrer">Orbital Welding 316L Stainless Steel</a><span><a href="https://www.flickr.com/photos/chrisyarzab/27964588231/" target="_blank" rel="noopener noreferrer">fourbyfourblazer (4X4 Blazer 1776)</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></span><span>局部裁切，缩略图转为 WebP</span></span></p>
+</div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">CONTACT</div>
+<h2>联系霍禹安</h2>
+<a class="mail" href="mailto:huoyuan453@gmail.com">huoyuan453@gmail.com <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 霍禹安 · 中国长春</span><a class="company" href="shanmu/">我创办的公司 · 闪木软件 <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<a class="postring" href="postring/">发环 PostRing <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">吉ICP备2025031191号-4</a>
+<a href="#home">回到顶部 <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></div></footer>
+<dialog id="detail" aria-labelledby="sample-label">
+ <div class="detail-shell">
+  <div class="detail-bar">
+   <span data-kind>工艺示意</span><span data-kind-photo hidden>实拍参考</span>
+   <div class="sample-switch" role="group" aria-label="样图视角">
+    <button type="button" data-view="full" aria-pressed="true">整体</button>
+    <button type="button" data-view="detail" aria-pressed="false" data-photo-label="实拍细节">细节</button>
+   </div>
+   <button type="button" aria-label="关闭" data-close><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </div>
-</section>
-
-<section id="faq" style="padding-top:40px">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">FAQ</p>
-      <h2>常见问题</h2>
-    </div>
-    <div class="faq">
-      <div class="qa rv"><button>发环支持哪些平台？<span class="pm">＋</span></button><div class="a">目前支持哔哩哔哩（视频投稿）与微信公众号（图文群发），均为官方 API 接入。小红书、快手已在路线图中。</div></div>
-      <div class="qa rv"><button>用发环会被平台封号吗？<span class="pm">＋</span></button><div class="a">不会。发环只调用各平台官方开放接口，不使用任何模拟登录或灰色自动化手段，这是我们与市面上 RPA 群发工具的本质区别。</div></div>
-      <div class="qa rv"><button>MCP 是什么？我需要懂技术吗？<span class="pm">＋</span></button><div class="a">MCP 是一种让 AI Agent 调用外部工具的标准协议。普通用户直接在网页调度台操作即可；如果你有自己的 AI 助手或工作流，可以通过 MCP 让它替你完成"写完就发"的全流程。</div></div>
-      <div class="qa rv"><button>我的平台账号安全吗？<span class="pm">＋</span></button><div class="a">B站采用官方 OAuth 扫码授权，我们不接触你的密码；所有凭证经加密存储，可随时解绑。企业版支持私有化部署，数据完全留在你的服务器。</div></div>
-      <div class="qa rv"><button>免费版有什么限制？<span class="pm">＋</span></button><div class="a">免费版可绑定 2 个平台账号，每月 10 次发布，包含基础排期功能。AI 文案、MCP 调用与数据看板需要专业版及以上。</div></div>
-      <div class="qa rv"><button>可以对公付款、开发票吗？<span class="pm">＋</span></button><div class="a">可以。签约主体为闪木（长春）软件开发有限公司，支持对公转账并开具发票，欢迎企业客户咨询。</div></div>
-    </div>
+  <div class="closeup"><img alt="" width="1200" height="900">
+   <span class="feature" aria-live="polite" hidden></span>
+   <a class="photo-open" href="sourcing/samples/orbital-316l.jpg" target="_blank" rel="noopener" hidden><span>查看原图 <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
   </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <div class="fbrand">
-        <svg viewBox="0 0 100 100"><g fill="#1a1a1a" stroke="#1a1a1a"><circle cx="50" cy="64" r="2.6"/><circle cx="37.9" cy="57" r="2.6"/><circle cx="37.9" cy="43" r="2.6"/><circle cx="50" cy="36" r="2.6"/><circle cx="62.1" cy="43" r="2.6"/><circle cx="62.1" cy="57" r="2.6"/><circle cx="75" cy="50" r="2.1"/><circle cx="71.7" cy="62.5" r="2.1"/><circle cx="62.5" cy="71.7" r="2.1"/><circle cx="50" cy="75" r="2.1"/><circle cx="37.5" cy="71.7" r="2.1"/><circle cx="28.3" cy="62.5" r="2.1"/><circle cx="25" cy="50" r="2.1"/><circle cx="28.3" cy="37.5" r="2.1"/><circle cx="37.5" cy="28.3" r="2.1"/><circle cx="50" cy="25" r="2.1"/><circle cx="62.5" cy="28.3" r="2.1"/><circle cx="71.7" cy="37.5" r="2.1"/></g></svg>
-        <span><b style="letter-spacing:.28em">发环</b> <small style="color:var(--muted);letter-spacing:.3em">POSTRING</small></span>
-      </div>
-      <p>AI 内容，一键分发全平台</p>
-    </div>
-    <div>
-      <p class="corp"><a href="/shanmu/" style="color:inherit;text-decoration:underline;text-underline-offset:4px">闪木（长春）软件开发有限公司 ↗</a></p>
-      <p>© 2026 发环 PostRing · 保留所有权利</p>
-      <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none">吉ICP备2025031191号-4</a></p>
-    </div>
+  <div class="detail-foot">
+   <div class="readout" id="sample-label" aria-live="polite" aria-atomic="true">
+    <strong></strong><span class="part-name"></span><span class="photo-credit" hidden><a href="https://www.flickr.com/photos/chrisyarzab/27964588231/" target="_blank" rel="noopener noreferrer">fourbyfourblazer</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></span>
+   </div>
+   <div class="step-buttons"><button data-step="-1" aria-label="上一道工艺"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><button data-step="1" aria-label="下一道工艺"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
   </div>
-</footer>
-
-<script>
-  // scroll reveal
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {threshold: .12});
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
-  // faq accordion
-  document.querySelectorAll('.qa button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const qa = btn.parentElement, was = qa.classList.contains('open');
-      document.querySelectorAll('.qa').forEach(q => { q.classList.remove('open'); q.querySelector('.pm').textContent = '＋'; });
-      if (!was) { qa.classList.add('open'); btn.querySelector('.pm').textContent = '－'; }
-    });
-  });
-</script>
-</body>
-</html>
+ </div>
+</dialog>
+</body></html>

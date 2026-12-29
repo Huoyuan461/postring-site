@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://postring.cn/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://postring.cn/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://postring.cn/reptile-care/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://postring.cn/reptile-care/about.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://postring.cn/reptile-care/species.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://postring.cn/reptile-care/faq.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://postring.cn/reptile-care/support.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://postring.cn/reptile-care/privacy-policy.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://postring.cn/shanmu/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://postring.cn/shanmu/en/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://postring.cn/shanmu/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://postring.cn/shanmu/en/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://postring.cn/en/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://postring.cn/sourcing/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://postring.cn/postring/</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
