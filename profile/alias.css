@@ -1,0 +1,13 @@
+.alias { white-space: nowrap; display: inline-block; }
+.alias > .given { display: inline-block; text-align: left; clip-path: inset(-.35em -.05em -.35em -.12em); }
+/* Reserve the longer signature without resizing the logo, the link or the nav. */
+.brand-name::before {
+  content: "Carson Huo";
+  visibility: hidden;
+  display: block;
+  height: 0;
+  padding-inline-end: 1px; /* Allow for subpixel rounding across the name boundary. */
+}
+.brand:has(.brand-name):focus-visible { color: var(--accent); }
+#profile .alias { cursor: default; }
+#profile em svg { pointer-events: none; }

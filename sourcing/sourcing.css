@@ -106,6 +106,8 @@ li:after{content:"";position:absolute;top:-2px;left:0;width:25%;height:2px;backg
 #contact .wrap{padding-block:clamp(52px,5.6vw,94px);gap:18px;flex-wrap:wrap}
 .contact-heading{display:flex;align-items:center;gap:clamp(10px,1.2vw,19px)}
 .contact-heading h2{white-space:nowrap}
+/* Keep the mark and email in place while the English first name changes. */
+.contact-heading .alias::before{content:"Carson Huo";display:block;height:0;visibility:hidden}
 .profile-link{width:clamp(44px,3.6vw,56px);height:clamp(44px,3.6vw,56px);border-radius:12px;justify-content:center}
 .profile-link img{width:100%;height:auto}
 .profile-link:lang(en){width:clamp(98px,8.5vw,132px);border-radius:9px}

@@ -1,8 +1,8 @@
-# Carson Huo, independent parts sourcing and software
+# Yuan Huo, independent parts sourcing and software
 
-## Carson Huo
+## Yuan Huo
 - [Personal homepage in Chinese](https://postring.cn/) and [English](https://postring.cn/en/): 16 years at automotive Tier-1 suppliers, process engineering and production launches.
-- [Parts sourcing in English](https://postring.cn/sourcing/) and [Chinese](https://postring.cn/sourcing/zh/): Carson Huo is an independent sourcing agent. He verifies factories, compares original quotations and follows up on production for overseas buyers. Independent factories in China make the parts. His regular supplier network covers Changchun, Wuhu, Tianjin and Dalian. Contact huoyuan453@gmail.com.
+- [Parts sourcing in English](https://postring.cn/sourcing/) and [Chinese](https://postring.cn/sourcing/zh/): Yuan Huo is an independent sourcing agent. He verifies factories, compares original quotations and follows up on production for overseas buyers. Independent factories in China make the parts. His regular supplier network covers Changchun, Wuhu, Tianjin and Dalian. Contact huoyuan453@gmail.com.
 
 ## Manufacturing tools
 - [Manufacturing tools](https://postring.cn/sourcing/#tools) and [Chinese overview](https://postring.cn/sourcing/zh/#tools)
@@ -13,7 +13,7 @@
 - [Spot welding case and 8D report example](https://postring.cn/sourcing/#case)
 
 ## Shanmu Software
-- [Chinese company site](https://postring.cn/shanmu/) and [English company site](https://postring.cn/shanmu/en/): Software development for manufacturers and individuals. Founded by Carson Huo.
+- [Chinese company site](https://postring.cn/shanmu/) and [English company site](https://postring.cn/shanmu/en/): Software development for manufacturers and individuals. Founded by Yuan Huo.
 
 ## Products
 - [PostRing, content publishing software](https://postring.cn/postring/)
