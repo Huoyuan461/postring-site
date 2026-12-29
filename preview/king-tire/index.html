@@ -1,0 +1,2573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>King Tire &amp; Mechanic — Dayton, OH | Open 7 Days</title>
+  <meta name="description" content="King Tire &amp; Mechanic in Dayton, Ohio. Tire shop and auto service open 7 days a week at 2701 Linden Ave. Rated 4.8 stars across 212 reviews. Call (937) 999-4014.">
+  <meta name="theme-color" content="#0A0A0A">
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --bg-elevated: #131313;
+      --bg-card: #161616;
+      --bg-card-hover: #1C1C1C;
+      --yellow: #FFD600;
+      --yellow-hot: #FFE135;
+      --yellow-deep: #D9B400;
+      --ink: #F6F6F2;
+      --ink-muted: #B8B8AF;
+      --ink-dim: #8D8D84;
+      --dark-ink: #0A0A0A;
+      --border: #282828;
+      --border-strong: #3A3A3A;
+      --stripe-gap: 14px;
+      --font-display: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif;
+      --font-condensed: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --container: 1240px;
+      --radius: 4px;
+      --header-h: 72px;
+      --mobile-bar-h: 64px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      position: relative;
+    }
+
+    /* Subtle tactical dot/grain texture overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.04;
+      background-image:
+        radial-gradient(rgba(255, 214, 0, 0.5) 0.75px, transparent 0.75px),
+        radial-gradient(rgba(255, 255, 255, 0.35) 0.75px, transparent 0.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 999;
+      background: var(--yellow);
+      color: var(--dark-ink);
+      padding: 12px 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 36px;
+      }
+    }
+
+    /* Decorative diagonal stripe bands */
+    .hazard-band {
+      height: 14px;
+      width: 100%;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        var(--yellow) 0px,
+        var(--yellow) 16px,
+        #0A0A0A 16px,
+        #0A0A0A 32px
+      );
+      border-top: 2px solid #0A0A0A;
+      border-bottom: 2px solid #0A0A0A;
+    }
+
+    .hazard-band--thin {
+      height: 8px;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        var(--yellow) 0px,
+        var(--yellow) 10px,
+        #111111 10px,
+        #111111 20px
+      );
+      border: none;
+    }
+
+    .hazard-band--dark {
+      height: 14px;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #0A0A0A 0px,
+        #0A0A0A 16px,
+        rgba(10, 10, 10, 0.14) 16px,
+        rgba(10, 10, 10, 0.14) 32px
+      );
+      border: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 26px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, box-shadow 0.2s var(--ease-out), color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .btn--yellow {
+      background: var(--yellow);
+      color: var(--dark-ink);
+      border-color: var(--yellow);
+      box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .btn--yellow:hover {
+      background: var(--yellow-hot);
+      border-color: var(--yellow-hot);
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 rgba(255, 214, 0, 0.35);
+    }
+
+    .btn--yellow:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 rgba(255, 214, 0, 0.3);
+    }
+
+    .btn--dark {
+      background: var(--dark-ink);
+      color: var(--yellow);
+      border-color: var(--dark-ink);
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .btn--dark:hover {
+      background: #1B1B1B;
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      background: rgba(255, 214, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .btn--lg {
+      padding: 19px 32px;
+      font-size: 1.05rem;
+    }
+
+    /* Section eyebrows */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 3px;
+      background: var(--yellow);
+      transform: skewX(-24deg);
+    }
+
+    .eyebrow--dark {
+      color: var(--dark-ink);
+    }
+
+    .eyebrow--dark::before {
+      background: var(--dark-ink);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 6vw, 4.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+
+    /* =====================================================================
+       HEADER
+    ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .site-header.is-scrolled {
+      border-bottom-color: rgba(255, 214, 0, 0.45);
+      background: rgba(10, 10, 10, 0.97);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(25deg);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .header-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .header-nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-cta {
+      padding: 11px 16px;
+      font-size: 0.8rem;
+      box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .header-cta .cta-full {
+      display: none;
+    }
+
+    @media (min-width: 560px) {
+      .header-cta .cta-short {
+        display: none;
+      }
+      .header-cta .cta-full {
+        display: inline;
+      }
+    }
+
+    @media (min-width: 920px) {
+      .header-nav {
+        display: flex;
+      }
+      .header-cta {
+        padding: 12px 20px;
+        font-size: 0.84rem;
+      }
+    }
+
+    /* =====================================================================
+       HERO
+    ===================================================================== */
+    .hero {
+      position: relative;
+      padding-block: 44px 56px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 28%, rgba(255, 214, 0, 0.14) 0%, rgba(255, 214, 0, 0.03) 34%, transparent 62%),
+        linear-gradient(135deg, #0A0A0A 0%, #111111 58%, #0E0D09 100%);
+    }
+
+    /* Technical grid background */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.15));
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.15));
+      pointer-events: none;
+    }
+
+    /* Diagonal sporty slash */
+    .hero-slash {
+      position: absolute;
+      top: -10%;
+      right: -140px;
+      width: 440px;
+      height: 140%;
+      background: linear-gradient(180deg, rgba(255, 214, 0, 0.09) 0%, rgba(255, 214, 0, 0.01) 100%);
+      transform: skewX(-18deg);
+      border-left: 2px solid rgba(255, 214, 0, 0.22);
+      pointer-events: none;
+    }
+
+    .hero-tread-bg {
+      position: absolute;
+      top: -120px;
+      left: -170px;
+      width: 420px;
+      height: 420px;
+      opacity: 0.07;
+      pointer-events: none;
+      animation: spin-slow 72s linear infinite;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding-block: 68px 80px;
+      }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 44px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--yellow);
+      color: var(--dark-ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transform: skewX(-8deg);
+      box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.14);
+      margin-bottom: 22px;
+    }
+
+    .hero-badge > span {
+      transform: skewX(8deg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dark-ink);
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .pulse-dot--yellow {
+      background: var(--yellow);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 11.2vw, 6.2rem);
+      line-height: 0.89;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .hero-title .accent {
+      color: var(--yellow);
+      display: block;
+    }
+
+    .hero-title .outline-word {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title .outline-word {
+        -webkit-text-stroke: 2.5px var(--ink);
+      }
+    }
+
+    .hero-tagline {
+      margin: 22px 0 0;
+      max-width: 560px;
+      font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+      line-height: 1.5;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .hero-tagline strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Rating line */
+    .hero-rating {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 22px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--yellow);
+      border-radius: var(--radius);
+      max-width: max-content;
+    }
+
+    .stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .stars svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .rating-score {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--yellow);
+      letter-spacing: 0.01em;
+    }
+
+    .rating-meta {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .rating-meta strong {
+      color: var(--ink);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-quickmeta {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px 24px;
+    }
+
+    .quickmeta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .quickmeta-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .quickmeta-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Hero SVG Showcase */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-svg-frame {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 6 / 5.4;
+      background:
+        radial-gradient(circle at 52% 46%, rgba(255, 214, 0, 0.12) 0%, rgba(16, 16, 16, 0.94) 68%),
+        #121212;
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      box-shadow: 12px 12px 0 var(--yellow);
+      overflow: hidden;
+    }
+
+    @media (max-width: 520px) {
+      .hero-svg-frame {
+        box-shadow: 8px 8px 0 var(--yellow);
+      }
+    }
+
+    .hero-svg-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tire-spin-group {
+      transform-origin: 325px 250px;
+      animation: spin-slow 46s linear infinite;
+    }
+
+    .ring-spin-reverse {
+      transform-origin: 325px 250px;
+      animation: spin-reverse 64s linear infinite;
+    }
+
+    /* Corner bracket decorations on frame */
+    .frame-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: #0A0A0A;
+      border: 1px solid rgba(255, 214, 0, 0.55);
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    /* =====================================================================
+       MARQUEE TICKER
+    ===================================================================== */
+    .ticker {
+      position: relative;
+      background: var(--yellow);
+      color: var(--dark-ink);
+      border-top: 3px solid var(--dark-ink);
+      border-bottom: 3px solid var(--dark-ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      padding: 15px 22px 15px 0;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.4vw, 1.32rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .ticker-sep {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       SERVICES
+    ===================================================================== */
+    .services {
+      position: relative;
+      padding-block: 76px 88px;
+      background: #0D0D0D;
+      overflow: hidden;
+    }
+
+    .services-bg-tread {
+      position: absolute;
+      right: -180px;
+      bottom: -160px;
+      width: 520px;
+      height: 520px;
+      opacity: 0.055;
+      pointer-events: none;
+      animation: spin-reverse 90s linear infinite;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    @media (min-width: 860px) {
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 52px;
+      }
+      .section-head p {
+        max-width: 390px;
+        text-align: right;
+      }
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (min-width: 680px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 26px 26px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s var(--ease-out), background-color 0.25s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--yellow) 0px,
+        var(--yellow) 10px,
+        #161616 10px,
+        #161616 18px
+      );
+      opacity: 0.7;
+      transition: opacity 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translate(-3px, -5px);
+      border-color: var(--yellow);
+      background: var(--bg-card-hover);
+      box-shadow: 7px 7px 0 var(--yellow);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 16px;
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius);
+      background: #0A0A0A;
+      border: 2px solid rgba(255, 214, 0, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--yellow);
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--yellow);
+      color: var(--dark-ink);
+      transform: rotate(-4deg) scale(1.04);
+    }
+
+    .service-icon svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+      transition: -webkit-text-stroke-color 0.25s ease;
+    }
+
+    .service-card:hover .service-num {
+      -webkit-text-stroke-color: rgba(255, 214, 0, 0.7);
+    }
+
+    .service-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .service-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .service-footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .service-card--cta {
+      background: var(--yellow);
+      color: var(--dark-ink);
+      border-color: var(--yellow);
+      justify-content: space-between;
+    }
+
+    .service-card--cta::before {
+      background: repeating-linear-gradient(
+        -45deg,
+        #0A0A0A 0px,
+        #0A0A0A 10px,
+        transparent 10px,
+        transparent 18px
+      );
+      opacity: 0.85;
+    }
+
+    .service-card--cta:hover {
+      background: var(--yellow-hot);
+      border-color: var(--dark-ink);
+      box-shadow: 7px 7px 0 #FFFFFF;
+    }
+
+    .service-card--cta .service-title {
+      color: var(--dark-ink);
+      font-size: 1.65rem;
+    }
+
+    .service-card--cta .service-desc {
+      color: #242420;
+      font-weight: 500;
+    }
+
+    .service-card--cta .btn {
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    /* =====================================================================
+       WHY CHOOSE US (VERIFIED FACTS ONLY)
+    ===================================================================== */
+    .why-us {
+      position: relative;
+      background: var(--yellow);
+      color: var(--dark-ink);
+      padding-block: 76px 86px;
+      overflow: hidden;
+    }
+
+    .why-us::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0px,
+          transparent 36px,
+          rgba(10, 10, 10, 0.035) 36px,
+          rgba(10, 10, 10, 0.035) 38px
+        );
+      pointer-events: none;
+    }
+
+    .why-tread-bg {
+      position: absolute;
+      top: -150px;
+      right: -130px;
+      width: 480px;
+      height: 480px;
+      opacity: 0.08;
+      pointer-events: none;
+      animation: spin-slow 80s linear infinite;
+    }
+
+    .why-layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 980px) {
+      .why-layout {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 48px;
+      }
+    }
+
+    /* Rating Gauge Card */
+    .gauge-card {
+      background: #0A0A0A;
+      color: var(--ink);
+      padding: 32px 26px 28px;
+      border-radius: 6px;
+      border: 3px solid #0A0A0A;
+      box-shadow: 12px 12px 0 rgba(10, 10, 10, 0.25);
+      text-align: center;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 10px;
+    }
+
+    .gauge-arc-fill {
+      stroke-dasharray: 295;
+      stroke-dashoffset: 295;
+      transition: stroke-dashoffset 1.3s var(--ease-out);
+    }
+
+    .gauge-card.is-visible .gauge-arc-fill {
+      /* 4.8 / 5 = 96% -> 4% remaining -> 295 * 0.04 ≈ 11.8 */
+      stroke-dashoffset: 12;
+    }
+
+    .gauge-stars {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin: 4px 0 12px;
+    }
+
+    .gauge-stars svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .gauge-caption {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .gauge-sub {
+      margin: 10px auto 0;
+      max-width: 300px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .fact-card {
+      background: #0A0A0A;
+      color: var(--ink);
+      padding: 24px 22px;
+      border-radius: var(--radius);
+      border: 2px solid #0A0A0A;
+      box-shadow: 6px 6px 0 rgba(10, 10, 10, 0.2);
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+    }
+
+    .fact-card:hover {
+      transform: translate(-2px, -4px);
+      box-shadow: 9px 9px 0 rgba(10, 10, 10, 0.28);
+    }
+
+    .fact-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 10px;
+    }
+
+    .fact-big {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .fact-big span {
+      color: var(--yellow);
+    }
+
+    .fact-text {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       VISIT & HOURS
+    ===================================================================== */
+    .visit {
+      position: relative;
+      padding-block: 78px 88px;
+      background: #0B0B0B;
+      overflow: hidden;
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 920px) {
+      .visit-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 32px;
+        align-items: stretch;
+      }
+    }
+
+    .location-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .location-graphic {
+      position: relative;
+      height: 220px;
+      background: #101010;
+      border-bottom: 2px solid var(--border);
+      overflow: hidden;
+    }
+
+    .location-graphic svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .location-body {
+      padding: 28px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .address-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .address-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .address-line {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .phone-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.8vw, 1.55rem);
+      color: var(--yellow);
+      width: fit-content;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .phone-line:hover {
+      color: var(--yellow-hot);
+      transform: translateX(3px);
+    }
+
+    .phone-line svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .location-actions .btn {
+      flex: 1 1 170px;
+    }
+
+    /* Hours Panel */
+    .hours-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 28px 24px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 600px) {
+      .hours-card {
+        padding: 32px 30px 28px;
+      }
+    }
+
+    .hours-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .hours-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 214, 0, 0.14);
+      border: 1px solid rgba(255, 214, 0, 0.5);
+      color: var(--yellow);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .status-pill.is-closed {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
+      color: var(--ink-muted);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.96rem;
+    }
+
+    .hours-table thead th {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      padding-top: 4px;
+      padding-bottom: 10px;
+    }
+
+    .hours-table td:last-child,
+    .hours-table thead th:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .hours-table tbody tr {
+      transition: background-color 0.2s ease;
+    }
+
+    .hours-table tbody tr:last-child th,
+    .hours-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hours-table tbody tr.is-today {
+      background: rgba(255, 214, 0, 0.11);
+    }
+
+    .hours-table tbody tr.is-today th {
+      color: var(--yellow);
+      font-weight: 800;
+    }
+
+    .hours-table tbody tr.is-today td {
+      color: var(--yellow);
+    }
+
+    .hours-table tbody th {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .today-tag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 6px;
+      background: var(--yellow);
+      color: var(--dark-ink);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .hours-note {
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       BIG CLOSING CTA
+    ===================================================================== */
+    .closing-cta {
+      position: relative;
+      background: var(--yellow);
+      color: var(--dark-ink);
+      padding-block: 76px 84px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .closing-tread-left,
+    .closing-tread-right {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      opacity: 0.09;
+      pointer-events: none;
+    }
+
+    .closing-tread-left {
+      left: -150px;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: spin-slow 60s linear infinite;
+    }
+
+    .closing-tread-right {
+      right: -150px;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: spin-reverse 60s linear infinite;
+    }
+
+    .closing-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin-inline: auto;
+    }
+
+    .closing-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 8.2vw, 5.4rem);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--dark-ink);
+    }
+
+    .closing-sub {
+      margin: 20px auto 32px;
+      max-width: 560px;
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      font-weight: 600;
+      color: #1F1F1B;
+    }
+
+    .closing-phone-btn {
+      font-size: clamp(1.1rem, 3vw, 1.45rem);
+      padding: 20px 36px;
+    }
+
+    .closing-phone-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* =====================================================================
+       FOOTER
+    ===================================================================== */
+    .site-footer {
+      background: #070707;
+      border-top: 1px solid var(--border);
+      padding-top: 46px;
+      padding-bottom: calc(32px + var(--mobile-bar-h));
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        padding-bottom: 34px;
+      }
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    .footer-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .footer-text {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--yellow);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-dim);
+    }
+
+    @media (min-width: 680px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .footer-disclaimer {
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* =====================================================================
+       MOBILE FIXED BOTTOM CALL BAR
+    ===================================================================== */
+    .mobile-call-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      height: var(--mobile-bar-h);
+      background: #0A0A0A;
+      border-top: 2px solid var(--yellow);
+      padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+    }
+
+    .mobile-call-bar a {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--yellow);
+      color: var(--dark-ink);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+    }
+
+    .mobile-call-bar svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-call-bar {
+        display: none;
+      }
+    }
+
+    /* Copy toast */
+    .copy-feedback {
+      position: fixed;
+      bottom: calc(var(--mobile-bar-h) + 16px);
+      left: 50%;
+      transform: translate(-50%, 14px);
+      background: var(--yellow);
+      color: var(--dark-ink);
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      box-shadow: 4px 4px 0 #0A0A0A;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    .copy-feedback.is-open {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 768px) {
+      .copy-feedback {
+        bottom: 24px;
+      }
+    }
+
+    /* =====================================================================
+       REVEAL & KEYFRAMES
+    ===================================================================== */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+      transition-delay: var(--delay, 0s);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .gauge-arc-fill {
+        stroke-dashoffset: 12 !important;
+      }
+      .ticker-track {
+        animation: none !important;
+      }
+      .ticker {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Reusable SVG definitions (tire tread motif & stars) -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden;">
+    <defs>
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/>
+      </symbol>
+
+      <symbol id="icon-star-full" viewBox="0 0 24 24">
+        <path fill="#FFD600" d="m12 2.2 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3.2 1.2-6.5L2.5 9.1l6.6-.9L12 2.2Z"/>
+      </symbol>
+
+      <symbol id="icon-star-80" viewBox="0 0 24 24">
+        <linearGradient id="star80Grad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="78%" stop-color="#FFD600"/>
+          <stop offset="78%" stop-color="#3A3A3A"/>
+        </linearGradient>
+        <path fill="url(#star80Grad)" d="m12 2.2 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3.2 1.2-6.5L2.5 9.1l6.6-.9L12 2.2Z"/>
+      </symbol>
+
+      <symbol id="motif-tread-ring" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="14 8"/>
+        <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="11" stroke-dasharray="18 7"/>
+        <circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="10 10"/>
+        <circle cx="100" cy="100" r="36" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="100" cy="100" r="14" fill="none" stroke="currentColor" stroke-width="4"/>
+      </symbol>
+
+      <symbol id="icon-tread-sep" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="5 3"/>
+        <circle cx="12" cy="12" r="3.5" fill="currentColor"/>
+      </symbol>
+
+      <symbol id="icon-brand-mark" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="21" fill="#0A0A0A" stroke="#FFD600" stroke-width="3"/>
+        <circle cx="24" cy="24" r="16.5" fill="none" stroke="#FFD600" stroke-width="4" stroke-dasharray="5.5 3.1"/>
+        <circle cx="24" cy="24" r="11" fill="#0A0A0A" stroke="#FFD600" stroke-width="1.5"/>
+        <!-- Minimal geometric crown inside rim -->
+        <path fill="#FFD600" d="M16 28.5 14.5 20l5 3.8L24 17l4.5 6.8 5-3.8-1.5 8.5H16Z"/>
+        <rect x="16" y="30" width="16" height="2.2" rx="1" fill="#FFD600"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="King Tire &amp; Mechanic home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#icon-brand-mark"/></svg>
+        <span class="brand-text">
+          <span class="brand-name">King Tire &amp; Mechanic</span>
+          <span class="brand-sub">Dayton, OH &bull; Open 7 Days</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#visit">Visit &amp; Hours</a>
+      </nav>
+
+      <a href="tel:+19379994014" class="btn btn--yellow header-cta" aria-label="Call King Tire &amp; Mechanic at (937) 999-4014">
+        <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+        <span class="cta-short">Call Now</span>
+        <span class="cta-full">(937) 999-4014</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero-slash" aria-hidden="true"></div>
+      <svg class="hero-tread-bg" style="color:#FFD600;" aria-hidden="true"><use href="#motif-tread-ring"/></svg>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge" data-reveal>
+            <span>
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Dayton, Ohio &bull; Open 7 Days a Week
+            </span>
+          </div>
+
+          <h1 class="hero-title" id="hero-heading" data-reveal style="--delay:0.06s">
+            King Tire
+            <span class="accent">&amp; Mechanic</span>
+            <span class="outline-word">Dayton</span>
+          </h1>
+
+          <p class="hero-tagline" data-reveal style="--delay:0.12s">
+            Tire shop and auto service in Dayton, Ohio — built around <strong>fast service</strong> and work that is <strong>priced right</strong>.
+          </p>
+
+          <div class="hero-rating" data-reveal style="--delay:0.18s" aria-label="Rated 4.8 out of 5 stars based on 212 reviews">
+            <span class="stars" aria-hidden="true">
+              <svg><use href="#icon-star-full"/></svg>
+              <svg><use href="#icon-star-full"/></svg>
+              <svg><use href="#icon-star-full"/></svg>
+              <svg><use href="#icon-star-full"/></svg>
+              <svg><use href="#icon-star-80"/></svg>
+            </span>
+            <span class="rating-score">4.8 ★</span>
+            <span class="rating-meta"><strong>212 reviews</strong> &bull; One of the most-reviewed tire shops in Dayton</span>
+          </div>
+
+          <div class="hero-actions" data-reveal style="--delay:0.24s">
+            <a href="tel:+19379994014" class="btn btn--yellow btn--lg">
+              <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+              Call (937) 999-4014
+            </a>
+            <a href="#services" class="btn btn--ghost btn--lg">
+              View Services
+            </a>
+          </div>
+
+          <div class="hero-quickmeta" data-reveal style="--delay:0.3s">
+            <div class="quickmeta-item">
+              <span class="quickmeta-label">Location</span>
+              <span class="quickmeta-value">2701 Linden Ave, Dayton, OH 45410</span>
+            </div>
+            <div class="quickmeta-item">
+              <span class="quickmeta-label">Hours</span>
+              <span class="quickmeta-value">Mon–Fri 8–6 &bull; Sat–Sun 9–5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Layered Automotive & Tire SVG Illustration -->
+        <div class="hero-visual" data-reveal style="--delay:0.18s">
+          <div class="hero-svg-frame">
+            <svg viewBox="0 0 600 540" role="img" aria-label="Graphic illustration featuring a stylized radial tire tread, sport car silhouette, pressure gauge arc, and road markings">
+              <defs>
+                <linearGradient id="yellowGlow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFE135"/>
+                  <stop offset="100%" stop-color="#D9B400"/>
+                </linearGradient>
+                <linearGradient id="beamGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+                  <stop offset="0%" stop-color="#FFD600" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#FFD600" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#222222"/>
+                  <stop offset="55%" stop-color="#141414"/>
+                  <stop offset="100%" stop-color="#090909"/>
+                </linearGradient>
+                <pattern id="diagHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                  <rect width="5" height="12" fill="#FFD600" fill-opacity="0.16"/>
+                </pattern>
+                <radialGradient id="rimMetal" cx="45%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#3A3A3A"/>
+                  <stop offset="65%" stop-color="#171717"/>
+                  <stop offset="100%" stop-color="#080808"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Background diagonal hazard corner -->
+              <polygon points="0,0 245,0 0,210" fill="url(#diagHatch)"/>
+              <line x1="0" y1="210" x2="245" y2="0" stroke="#FFD600" stroke-width="2" stroke-opacity="0.45"/>
+
+              <!-- Technical grid crosshair lines -->
+              <g stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1">
+                <line x1="325" y1="18" x2="325" y2="430"/>
+                <line x1="90" y1="250" x2="565" y2="250"/>
+                <circle cx="325" cy="250" r="222" fill="none" stroke-dasharray="4 10"/>
+              </g>
+
+              <!-- Rotating outer technical ring -->
+              <g class="ring-spin-reverse">
+                <circle cx="325" cy="250" r="204" fill="none" stroke="#FFD600" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="30 14 4 14"/>
+                <circle cx="325" cy="250" r="192" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="1.5" stroke-dasharray="2 12"/>
+              </g>
+
+              <!-- Massive sculpted tire motif -->
+              <g class="tire-spin-group">
+                <!-- Tire outer body -->
+                <circle cx="325" cy="250" r="168" fill="#0B0B0B" stroke="#2D2D2D" stroke-width="6"/>
+                <!-- Outer chunky tread blocks -->
+                <circle cx="325" cy="250" r="157" fill="none" stroke="#FFD600" stroke-width="18" stroke-dasharray="22 10.9"/>
+                <circle cx="325" cy="250" r="144" fill="#0D0D0D"/>
+                <!-- Secondary tread groove -->
+                <circle cx="325" cy="250" r="136" fill="none" stroke="#2B2B2B" stroke-width="10" stroke-dasharray="14 8"/>
+                <!-- Sidewall rings -->
+                <circle cx="325" cy="250" r="118" fill="none" stroke="#FFD600" stroke-opacity="0.45" stroke-width="2.5"/>
+                <circle cx="325" cy="250" r="106" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="45 20"/>
+                <!-- Metallic wheel rim -->
+                <circle cx="325" cy="250" r="95" fill="url(#rimMetal)" stroke="#FFD600" stroke-width="4"/>
+                <!-- Yellow brake caliper accent behind spokes -->
+                <path d="M250 205 A86 86 0 0 0 245 288 L266 280 A64 64 0 0 1 270 218 Z" fill="#FFD600" fill-opacity="0.85"/>
+                <!-- 5 sporty double spokes -->
+                <g stroke="#0A0A0A" stroke-width="4">
+                  <polygon points="325,250 307,158 320,157 330,242" fill="#2A2A2A"/>
+                  <polygon points="325,250 343,158 330,157 320,242" fill="#3B3B3B"/>
+
+                  <polygon points="325,250 410,206 415,218 336,256" fill="#2A2A2A"/>
+                  <polygon points="325,250 418,232 414,219 332,248" fill="#3B3B3B"/>
+
+                  <polygon points="325,250 385,323 375,331 320,260" fill="#2A2A2A"/>
+                  <polygon points="325,250 365,337 375,331 330,256" fill="#3B3B3B"/>
+
+                  <polygon points="325,250 272,328 262,320 318,255" fill="#2A2A2A"/>
+                  <polygon points="325,250 294,339 273,328 325,260" fill="#3B3B3B"/>
+
+                  <polygon points="325,250 236,232 240,219 318,248" fill="#2A2A2A"/>
+                  <polygon points="325,250 244,205 239,218 322,256" fill="#3B3B3B"/>
+                </g>
+                <!-- Lug nuts ring -->
+                <circle cx="325" cy="250" r="38" fill="#121212" stroke="#444" stroke-width="2"/>
+                <circle cx="325" cy="222" r="4.5" fill="#FFD600"/>
+                <circle cx="351.6" cy="241.3" r="4.5" fill="#FFD600"/>
+                <circle cx="341.5" cy="272.7" r="4.5" fill="#FFD600"/>
+                <circle cx="308.5" cy="272.7" r="4.5" fill="#FFD600"/>
+                <circle cx="298.4" cy="241.3" r="4.5" fill="#FFD600"/>
+                <!-- Center hub cap -->
+                <circle cx="325" cy="250" r="20" fill="#FFD600" stroke="#0A0A0A" stroke-width="3"/>
+                <path fill="#0A0A0A" d="M317.5 256 316 247l4.6 3.6 4.4-6.4 4.4 6.4 4.6-3.6-1.5 9h-15Z"/>
+              </g>
+
+              <!-- Floating Top-Left Pressure/Rating Gauge Widget -->
+              <g transform="translate(26, 26)">
+                <rect width="152" height="106" rx="6" fill="#0A0A0A" fill-opacity="0.95" stroke="#FFD600" stroke-width="2.5"/>
+                <text x="14" y="23" fill="#FFD600" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.4">DAYTON RATING</text>
+                <text x="14" y="64" fill="#F6F6F2" font-family="Arial Black, Impact, sans-serif" font-size="38">4.8</text>
+                <text x="86" y="64" fill="#8D8D84" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700">/ 5.0</text>
+                <!-- Mini bar -->
+                <rect x="14" y="76" width="124" height="8" rx="2" fill="#262626"/>
+                <rect x="14" y="76" width="119" height="8" rx="2" fill="url(#yellowGlow)"/>
+                <text x="14" y="96" fill="#B8B8AF" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">212 REVIEWS</text>
+              </g>
+
+              <!-- Lower Road & Sleek Sport Car Silhouette -->
+              <g transform="translate(0, 355)">
+                <!-- Perspective road plane -->
+                <polygon points="0,185 600,185 600,104 0,104" fill="#0C0C0C"/>
+                <line x1="0" y1="104" x2="600" y2="104" stroke="#FFD600" stroke-width="3"/>
+                <!-- Dashed highway stripes -->
+                <g fill="#FFD600">
+                  <polygon points="16,140 86,140 82,148 12,148"/>
+                  <polygon points="122,140 202,140 198,148 118,148"/>
+                  <polygon points="240,140 326,140 322,148 236,148"/>
+                  <polygon points="366,140 448,140 444,148 362,148"/>
+                  <polygon points="484,140 564,140 560,148 480,148"/>
+                </g>
+
+                <!-- Speed lines behind car -->
+                <g stroke="#FFD600" stroke-linecap="round">
+                  <line x1="20" y1="54" x2="98" y2="54" stroke-width="3" stroke-opacity="0.7"/>
+                  <line x1="42" y1="68" x2="112" y2="68" stroke-width="2" stroke-opacity="0.45"/>
+                  <line x1="12" y1="82" x2="76" y2="82" stroke-width="2.5" stroke-opacity="0.5"/>
+                </g>
+
+                <!-- Headlight beam cone -->
+                <polygon points="478,76 600,52 600,102 478,86" fill="url(#beamGrad)"/>
+
+                <!-- Sleek angular coupe silhouette -->
+                <path d="M98,98 L108,74 L148,66 L208,36 C238,24 298,22 346,34 L412,62 L476,72 C488,75 492,84 489,98 L442,98 A33,33 0 0 0 376,98 L216,98 A33,33 0 0 0 150,98 Z"
+                      fill="url(#carBody)" stroke="#FFD600" stroke-width="2.5"/>
+                <!-- Window glass band -->
+                <path d="M214,39 C244,28 298,27 338,37 L384,58 L206,58 Z" fill="#0B0B0B" stroke="#FFD600" stroke-width="1.2" stroke-opacity="0.7"/>
+                <line x1="286" y1="30" x2="278" y2="58" stroke="#FFD600" stroke-width="1.5" stroke-opacity="0.55"/>
+                <!-- Bold side accent stripe -->
+                <path d="M126,76 L372,74 L468,82" fill="none" stroke="#FFD600" stroke-width="2.2" stroke-opacity="0.75"/>
+                <!-- Headlight & taillight -->
+                <polygon points="470,74 487,78 485,84 468,81" fill="#FFE135"/>
+                <rect x="103" y="74" width="12" height="6" rx="1" fill="#FFD600"/>
+                <!-- Rear wheel -->
+                <circle cx="183" cy="98" r="28" fill="#0A0A0A" stroke="#3A3A3A" stroke-width="5"/>
+                <circle cx="183" cy="98" r="18" fill="none" stroke="#FFD600" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <circle cx="183" cy="98" r="6" fill="#FFD600"/>
+                <!-- Front wheel -->
+                <circle cx="409" cy="98" r="28" fill="#0A0A0A" stroke="#3A3A3A" stroke-width="5"/>
+                <circle cx="409" cy="98" r="18" fill="none" stroke="#FFD600" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <circle cx="409" cy="98" r="6" fill="#FFD600"/>
+              </g>
+
+              <!-- Minimalist Wrench Silhouette Floating Top-Right -->
+              <g transform="translate(508, 30) rotate(32)" opacity="0.75">
+                <path fill="none" stroke="#FFD600" stroke-width="2.5" d="M12,2 A11,11 0 0 0 4,20 L4,68 A8,8 0 0 0 20,68 L20,20 A11,11 0 0 0 12,2 Z"/>
+                <rect x="8.5" y="0" width="7" height="12" fill="#121212"/>
+              </g>
+            </svg>
+            <div class="frame-tag" aria-hidden="true">Open 7 Days &bull; OH 45410</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE TICKER -->
+    <div class="ticker" role="region" aria-label="Shop highlights ticker">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item"><svg class="ticker-sep" aria-hidden="true"><use href="#icon-tread-sep"/></svg>Open 7 Days</span>
+          <span class="ticker-item"><svg class="ticker-sep" aria-hidden="true"><use href="#icon-tread-sep"/></svg>King Tire &amp; Mechanic</span>
+          <span class="ticker-item"><svg class="ticker-sep" aria-hidden="true"><use href="#icon-tread-sep"/></svg>4.8 Stars &bull; 212 Reviews</span>
+          <span class="ticker-item"><svg class="ticker-sep" aria-hidden="true"><use href="#icon-tread-sep"/></svg>Fast Service &bull; Priced Right</span>
+          <span class="ticker-item"><svg class="ticker-sep" aria-hidden="true"><use href="#icon-tread-sep"/></svg>2701 Linden Ave, Dayton</span>
+          <span class="ticker-item"><svg class="ticker-sep" aria-hidden="true"><use href="#icon-tread-sep"/></svg>(937) 999-4014</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span class="ticker-item"><svg class="ticker-sep"><use href="#icon-tread-sep"/></svg>Open 7 Days</span>
+          <span class="ticker-item"><svg class="ticker-sep"><use href="#icon-tread-sep"/></svg>King Tire &amp; Mechanic</span>
+          <span class="ticker-item"><svg class="ticker-sep"><use href="#icon-tread-sep"/></svg>4.8 Stars &bull; 212 Reviews</span>
+          <span class="ticker-item"><svg class="ticker-sep"><use href="#icon-tread-sep"/></svg>Fast Service &bull; Priced Right</span>
+          <span class="ticker-item"><svg class="ticker-sep"><use href="#icon-tread-sep"/></svg>2701 Linden Ave, Dayton</span>
+          <span class="ticker-item"><svg class="ticker-sep"><use href="#icon-tread-sep"/></svg>(937) 999-4014</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services" aria-labelledby="services-heading">
+      <svg class="services-bg-tread" style="color:#FFD600;" aria-hidden="true"><use href="#motif-tread-ring"/></svg>
+
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">What We Do</span>
+            <h2 class="section-title" id="services-heading">Tires &amp; Auto Service</h2>
+          </div>
+          <p>Straightforward tire and mechanic work right on Linden Ave in Dayton, Ohio — open every day of the week.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- 01: New & Used Tire Sales -->
+          <article class="service-card" data-reveal style="--delay:0.04s">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <circle cx="15" cy="19" r="11" stroke="currentColor" stroke-width="3"/>
+                  <circle cx="15" cy="19" r="11" stroke="currentColor" stroke-width="5.5" stroke-dasharray="3.5 3"/>
+                  <circle cx="15" cy="19" r="4.5" stroke="currentColor" stroke-width="2"/>
+                  <path d="M22 9a11 11 0 0 1 8 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="26" cy="10" r="3" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="service-num" aria-hidden="true">01</span>
+            </div>
+            <h3 class="service-title">New &amp; Used Tire Sales</h3>
+            <p class="service-desc">Shop new and used tires for your vehicle in Dayton. Call to check what fits your ride.</p>
+            <div class="service-footer">
+              <span>Tire Shop</span>
+              <span>New &amp; Used</span>
+            </div>
+          </article>
+
+          <!-- 02: Flat Repair & Tire Plugs -->
+          <article class="service-card" data-reveal style="--delay:0.08s">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width="3"/>
+                  <circle cx="18" cy="18" r="6" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"/>
+                  <path d="M18 2v7M18 27v7M2 18h7M27 18h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="25" cy="11" r="3" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="service-num" aria-hidden="true">02</span>
+            </div>
+            <h3 class="service-title">Flat Repair &amp; Tire Plugs</h3>
+            <p class="service-desc">Flat tire repairs and tire plugs to help get your tire holding air and back on the road.</p>
+            <div class="service-footer">
+              <span>Tire Repair</span>
+              <span>Plugs &amp; Flats</span>
+            </div>
+          </article>
+
+          <!-- 03: Tire Checks & Seals -->
+          <article class="service-card" data-reveal style="--delay:0.12s">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M7 25a12 12 0 1 1 22 0" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M18 22 24.5 14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                  <circle cx="18" cy="22" r="2.6" fill="currentColor"/>
+                  <rect x="12" y="27" width="12" height="4" rx="1" stroke="currentColor" stroke-width="2.2"/>
+                </svg>
+              </div>
+              <span class="service-num" aria-hidden="true">03</span>
+            </div>
+            <h3 class="service-title">Tire Checks &amp; Seals</h3>
+            <p class="service-desc">Tire checks and sealing service to inspect your tires and address air seal issues.</p>
+            <div class="service-footer">
+              <span>Tire Care</span>
+              <span>Checks &amp; Seals</span>
+            </div>
+          </article>
+
+          <!-- 04: Battery Changing -->
+          <article class="service-card" data-reveal style="--delay:0.16s">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <rect x="5" y="11" width="26" height="18" rx="2.5" stroke="currentColor" stroke-width="2.6"/>
+                  <path d="M10 11V8h5v3M21 11V8h5v3" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                  <path d="M19.5 14.5 15 20.5h4.2l-1.5 5 5-6.5h-4.2l1-4.5Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="service-num" aria-hidden="true">04</span>
+            </div>
+            <h3 class="service-title">Battery Changing</h3>
+            <p class="service-desc">Vehicle battery changing service performed right at our Dayton shop.</p>
+            <div class="service-footer">
+              <span>Auto Service</span>
+              <span>Battery</span>
+            </div>
+          </article>
+
+          <!-- 05: General Auto Service -->
+          <article class="service-card" data-reveal style="--delay:0.2s">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M23.5 6.5a6.5 6.5 0 0 0-8.1 8.4L6.8 23.5a2.6 2.6 0 0 0 3.7 3.7l8.6-8.6a6.5 6.5 0 0 0 8.4-8.1l-3.9 3.9-4-4 3.9-3.9Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="m8 8 4 4M24 24l4.5 4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="service-num" aria-hidden="true">05</span>
+            </div>
+            <h3 class="service-title">General Auto Service</h3>
+            <p class="service-desc">General auto service alongside our tire shop — give us a call about what your vehicle needs.</p>
+            <div class="service-footer">
+              <span>Mechanic</span>
+              <span>Auto Service</span>
+            </div>
+          </article>
+
+          <!-- 06: Direct Call Card -->
+          <article class="service-card service-card--cta" data-reveal style="--delay:0.24s">
+            <div>
+              <div class="eyebrow eyebrow--dark">Open 7 Days</div>
+              <h3 class="service-title">Need Tire or Auto Service Today?</h3>
+              <p class="service-desc">Call King Tire &amp; Mechanic at our Linden Ave shop in Dayton, Ohio.</p>
+            </div>
+            <a href="tel:+19379994014" class="btn btn--dark btn--lg">
+              <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+              (937) 999-4014
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard-band" aria-hidden="true"></div>
+
+    <!-- WHY CHOOSE US (VERIFIED FACTS ONLY) -->
+    <section class="why-us" id="why-us" aria-labelledby="why-heading">
+      <svg class="why-tread-bg" style="color:#0A0A0A;" aria-hidden="true"><use href="#motif-tread-ring"/></svg>
+
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow eyebrow--dark">By The Numbers</span>
+            <h2 class="section-title" id="why-heading">Why Dayton Drivers Call King Tire</h2>
+          </div>
+          <p style="color:#21211B;font-weight:600;">One of the most-reviewed tire shops in Dayton, open every single day of the week.</p>
+        </div>
+
+        <div class="why-layout">
+          <!-- Tachometer Rating Gauge -->
+          <div class="gauge-card" data-reveal>
+            <svg class="gauge-svg" viewBox="0 0 260 156" role="img" aria-label="Rating gauge showing 4.8 out of 5 stars">
+              <!-- Track ticks -->
+              <path d="M 36 130 A 94 94 0 0 1 224 130" fill="none" stroke="#282828" stroke-width="20" stroke-linecap="butt"/>
+              <path class="gauge-arc-fill" d="M 36 130 A 94 94 0 0 1 224 130" fill="none" stroke="#FFD600" stroke-width="20" stroke-linecap="butt"/>
+              <!-- Subtle inner dial markings -->
+              <path d="M 56 130 A 74 74 0 0 1 204 130" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="2 12"/>
+              <text x="130" y="102" text-anchor="middle" fill="#F6F6F2" font-family="Arial Black, Impact, sans-serif" font-size="54">4.8</text>
+              <text x="130" y="128" text-anchor="middle" fill="#B8B8AF" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2">OUT OF 5.0</text>
+            </svg>
+
+            <div class="gauge-stars" aria-hidden="true">
+              <svg><use href="#icon-star-full"/></svg>
+              <svg><use href="#icon-star-full"/></svg>
+              <svg><use href="#icon-star-full"/></svg>
+              <svg><use href="#icon-star-full"/></svg>
+              <svg><use href="#icon-star-80"/></svg>
+            </div>
+
+            <p class="gauge-caption">212 Customer Reviews</p>
+            <p class="gauge-sub">One of the most-reviewed tire shops in Dayton, Ohio.</p>
+          </div>
+
+          <!-- 4 Fact Cards -->
+          <div class="facts-grid">
+            <article class="fact-card" data-reveal style="--delay:0.05s">
+              <div class="fact-kicker">01 &bull; Schedule</div>
+              <h3 class="fact-big">Open <span>7 Days</span></h3>
+              <p class="fact-text">Monday–Friday 8:00 AM–6:00 PM and Saturday–Sunday 9:00 AM–5:00 PM.</p>
+            </article>
+
+            <article class="fact-card" data-reveal style="--delay:0.1s">
+              <div class="fact-kicker">02 &bull; Reputation</div>
+              <h3 class="fact-big"><span>4.8</span> / 5 Stars</h3>
+              <p class="fact-text">Backed by 212 reviews as one of the most-reviewed tire shops in Dayton.</p>
+            </article>
+
+            <article class="fact-card" data-reveal style="--delay:0.15s">
+              <div class="fact-kicker">03 &bull; Review Theme</div>
+              <h3 class="fact-big"><span>Fast</span> Service</h3>
+              <p class="fact-text">A consistent theme across shop reviews is fast service.</p>
+            </article>
+
+            <article class="fact-card" data-reveal style="--delay:0.2s">
+              <div class="fact-kicker">04 &bull; Review Theme</div>
+              <h3 class="fact-big">Priced <span>Right</span></h3>
+              <p class="fact-text">Reviewers also consistently highlight service that is priced right.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard-band--dark" aria-hidden="true"></div>
+
+    <!-- VISIT & HOURS SECTION -->
+    <section class="visit" id="visit" aria-labelledby="visit-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Find The Shop</span>
+            <h2 class="section-title" id="visit-heading">Visit &amp; Hours</h2>
+          </div>
+          <p>Located at 2701 Linden Ave in Dayton, OH 45410. Call ahead with questions about tires or auto service.</p>
+        </div>
+
+        <div class="visit-grid">
+          <!-- Address & Graphic Pin Card -->
+          <div class="location-card" data-reveal>
+            <div class="location-graphic" aria-hidden="true">
+              <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="mapGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="560" height="220" fill="#101010"/>
+                <rect width="560" height="220" fill="url(#mapGrid)"/>
+                <!-- Stylized abstract road lines -->
+                <path d="M-10,165 L570,58" stroke="#242424" stroke-width="26"/>
+                <path d="M-10,165 L570,58" stroke="#FFD600" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="14 10"/>
+                <path d="M160,-10 L238,230" stroke="#1E1E1E" stroke-width="14"/>
+                <path d="M385,-10 L425,230" stroke="#1A1A1A" stroke-width="10"/>
+                <!-- Radar rings around pin -->
+                <circle cx="280" cy="112" r="88" fill="none" stroke="#FFD600" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <circle cx="280" cy="112" r="56" fill="#FFD600" fill-opacity="0.08" stroke="#FFD600" stroke-opacity="0.35" stroke-width="1.5"/>
+                <!-- Pin marker -->
+                <path d="M280 62c-16.6 0-30 13.2-30 29.5 0 21.8 30 50.5 30 50.5s30-28.7 30-50.5C310 75.2 296.6 62 280 62Z" fill="#FFD600" stroke="#0A0A0A" stroke-width="3"/>
+                <circle cx="280" cy="91" r="11" fill="#0A0A0A"/>
+                <circle cx="280" cy="91" r="4.5" fill="#FFD600"/>
+                <!-- Corner label -->
+                <rect x="18" y="18" width="166" height="28" rx="3" fill="#0A0A0A" fill-opacity="0.92" stroke="#FFD600" stroke-opacity="0.6"/>
+                <text x="30" y="36" fill="#FFD600" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">DAYTON, OH 45410</text>
+              </svg>
+            </div>
+
+            <div class="location-body">
+              <div class="address-block">
+                <span class="address-label">Street Address</span>
+                <p class="address-line">2701 Linden Ave<br>Dayton, OH 45410</p>
+              </div>
+
+              <a href="tel:+19379994014" class="phone-line" aria-label="Call (937) 999-4014">
+                <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+                <span>(937) 999-4014</span>
+              </a>
+
+              <div class="location-actions">
+                <a href="tel:+19379994014" class="btn btn--yellow">
+                  <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+                  Call Shop
+                </a>
+                <button type="button" class="btn btn--ghost" id="copy-address-btn">
+                  Copy Address
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours Table Card -->
+          <div class="hours-card" data-reveal style="--delay:0.1s">
+            <div class="hours-head">
+              <h3 class="hours-title">Open 7 Days a Week</h3>
+              <span class="status-pill" id="live-status" aria-live="polite">
+                <span class="pulse-dot pulse-dot--yellow" id="status-dot" aria-hidden="true"></span>
+                <span id="status-text">Open Daily</span>
+              </span>
+            </div>
+
+            <table class="hours-table" aria-label="King Tire &amp; Mechanic weekly business hours">
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Hours</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-day="1">
+                  <th scope="row">Monday</th>
+                  <td>8:00 AM – 6:00 PM</td>
+                </tr>
+                <tr data-day="2">
+                  <th scope="row">Tuesday</th>
+                  <td>8:00 AM – 6:00 PM</td>
+                </tr>
+                <tr data-day="3">
+                  <th scope="row">Wednesday</th>
+                  <td>8:00 AM – 6:00 PM</td>
+                </tr>
+                <tr data-day="4">
+                  <th scope="row">Thursday</th>
+                  <td>8:00 AM – 6:00 PM</td>
+                </tr>
+                <tr data-day="5">
+                  <th scope="row">Friday</th>
+                  <td>8:00 AM – 6:00 PM</td>
+                </tr>
+                <tr data-day="6">
+                  <th scope="row">Saturday</th>
+                  <td>9:00 AM – 5:00 PM</td>
+                </tr>
+                <tr data-day="0">
+                  <th scope="row">Sunday</th>
+                  <td>9:00 AM – 5:00 PM</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="hours-note">
+              <span>Dayton, Ohio local time</span>
+              <span>2701 Linden Ave, Dayton, OH 45410</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard-band" aria-hidden="true"></div>
+
+    <!-- BIG CLOSING CTA -->
+    <section class="closing-cta" aria-labelledby="closing-heading">
+      <svg class="closing-tread-left" style="color:#0A0A0A;" aria-hidden="true"><use href="#motif-tread-ring"/></svg>
+      <svg class="closing-tread-right" style="color:#0A0A0A;" aria-hidden="true"><use href="#motif-tread-ring"/></svg>
+
+      <div class="container closing-inner" data-reveal>
+        <span class="eyebrow eyebrow--dark">King Tire &amp; Mechanic &bull; Dayton, OH</span>
+        <h2 class="closing-title" id="closing-heading">Open 7 Days.<br>Call Today.</h2>
+        <p class="closing-sub">New &amp; used tires, flat repair &amp; tire plugs, tire checks &amp; seals, battery changing, and general auto service.</p>
+        <a href="tel:+19379994014" class="btn btn--dark closing-phone-btn">
+          <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+          (937) 999-4014
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom:14px;">
+            <svg class="brand-mark" aria-hidden="true"><use href="#icon-brand-mark"/></svg>
+            <span class="brand-text">
+              <span class="brand-name">King Tire &amp; Mechanic</span>
+              <span class="brand-sub">Tire Shop &amp; Auto Service</span>
+            </span>
+          </a>
+          <p class="footer-text">2701 Linden Ave, Dayton, OH 45410<br>Rated 4.8 stars &bull; 212 reviews</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Hours</h3>
+          <p class="footer-text">
+            Monday–Friday: 8:00 AM–6:00 PM<br>
+            Saturday–Sunday: 9:00 AM–5:00 PM<br>
+            Open 7 days a week
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why-us">Why Choose Us</a></li>
+            <li><a href="#visit">Visit &amp; Hours</a></li>
+            <li><a href="tel:+19379994014">(937) 999-4014</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>King Tire &amp; Mechanic &bull; Dayton, Ohio</span>
+        <span class="footer-disclaimer">Preview concept — not the official website</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FIXED MOBILE CALL BAR -->
+  <div class="mobile-call-bar" role="complementary" aria-label="Quick call bar">
+    <a href="tel:+19379994014" aria-label="Call King Tire &amp; Mechanic at (937) 999-4014">
+      <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+      <span>Call (937) 999-4014</span>
+    </a>
+  </div>
+
+  <!-- Copy Address Notification -->
+  <div class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">
+    Address copied
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Sticky header scroll state */
+      const header = document.getElementById('site-header');
+      const onScroll = () => {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* Reveal on scroll via IntersectionObserver */
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          rootMargin: '0px 0px -8% 0px',
+          threshold: 0.08
+        });
+
+        revealEls.forEach((el) => io.observe(el));
+      }
+
+      /* Highlight current day and live open/closed status for Dayton, OH (America/New_York) */
+      try {
+        const weekdayMap = {
+          Sunday: 0, Monday: 1, Tuesday: 2, Wednesday: 3,
+          Thursday: 4, Friday: 5, Saturday: 6
+        };
+
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York',
+          weekday: 'long',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(new Date());
+
+        const getPart = (type) => {
+          const found = parts.find((p) => p.type === type);
+          return found ? found.value : '';
+        };
+
+        const dayName = getPart('weekday');
+        const dayIndex = weekdayMap[dayName];
+        const hourNum = parseInt(getPart('hour'), 10) % 24;
+        const minNum = parseInt(getPart('minute'), 10);
+        const nowMins = hourNum * 60 + minNum;
+
+        if (typeof dayIndex === 'number') {
+          const todayRow = document.querySelector(`.hours-table tbody tr[data-day="${dayIndex}"]`);
+          if (todayRow) {
+            todayRow.classList.add('is-today');
+            const th = todayRow.querySelector('th');
+            if (th) {
+              const badge = document.createElement('span');
+              badge.className = 'today-tag';
+              badge.textContent = 'TODAY';
+              th.appendChild(badge);
+            }
+          }
+
+          /* Mon-Fri: 8:00 AM (480) - 6:00 PM (1080)
+             Sat-Sun: 9:00 AM (540) - 5:00 PM (1020) */
+          const isWeekend = (dayIndex === 0 || dayIndex === 6);
+          const openMins = isWeekend ? 9 * 60 : 8 * 60;
+          const closeMins = isWeekend ? 17 * 60 : 18 * 60;
+          const isOpen = nowMins >= openMins && nowMins < closeMins;
+
+          const statusPill = document.getElementById('live-status');
+          const statusText = document.getElementById('status-text');
+          const statusDot = document.getElementById('status-dot');
+
+          if (statusPill && statusText) {
+            if (isOpen) {
+              statusText.textContent = isWeekend ? 'Open Now • Until 5 PM' : 'Open Now • Until 6 PM';
+            } else {
+              statusPill.classList.add('is-closed');
+              if (statusDot) statusDot.style.display = 'none';
+              statusText.textContent = 'Closed Now';
+            }
+          }
+        }
+      } catch (err) {
+        /* Fallback leaves default "Open Daily" text */
+      }
+
+      /* Copy Address button */
+      const copyBtn = document.getElementById('copy-address-btn');
+      const feedback = document.getElementById('copy-feedback');
+      const addressText = '2701 Linden Ave, Dayton, OH 45410';
+      let feedbackTimer = null;
+
+      function showFeedback(message) {
+        if (!feedback) return;
+        feedback.textContent = message;
+        feedback.classList.add('is-open');
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => {
+          feedback.classList.remove('is-open');
+        }, 2400);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addressText)
+              .then(() => {
+                copyBtn.textContent = 'Copied!';
+                showFeedback('Address copied');
+                setTimeout(() => { copyBtn.textContent = 'Copy Address'; }, 2200);
+              })
+              .catch(() => fallbackCopy());
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+
+      function fallbackCopy() {
+        const ta = document.createElement('textarea');
+        ta.value = addressText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          if (copyBtn) copyBtn.textContent = 'Copied!';
+          showFeedback('Address copied');
+          setTimeout(() => { if (copyBtn) copyBtn.textContent = 'Copy Address'; }, 2200);
+        } catch (e) {
+          showFeedback('2701 Linden Ave, Dayton, OH 45410');
+        }
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
+</body>
+</html>

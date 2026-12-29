@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tacho's Automotive | Auto Repair in Meridian, ID — English / Spanish</title>
+<meta name="description" content="Tacho's Automotive in Meridian, Idaho. Bilingual auto repair shop (English / Spanish). Rated 5.0 stars across 43 reviews. Call (208) 965-9366.">
+<meta name="theme-color" content="#0E3B3E">
+<style>
+  /* =====================================================================
+     DESIGN TOKENS — Warm Terracotta + Deep Teal + Sunlit Cream
+     ===================================================================== */
+  :root {
+    --cream: #FAF3E7;
+    --cream-soft: #FFFBF4;
+    --cream-deep: #EFE2CD;
+    --cream-line: #E0CEB3;
+
+    --teal: #144E52;
+    --teal-deep: #0E3B3E;
+    --teal-dark: #09282A;
+    --teal-mid: #1F6E73;
+    --teal-soft: #D7E8E7;
+
+    --terra: #C8553D;
+    --terra-btn: #A83E26;
+    --terra-btn-hover: #8E321D;
+    --terra-light: #E27A61;
+    --terra-tint: #F7E1D8;
+
+    --gold: #E8A33D;
+    --gold-bright: #F4BE63;
+    --gold-deep: #9E6410;
+
+    --ink: #12292B;
+    --ink-muted: #425B5C;
+
+    --font-display: 'Avenir Next', 'Segoe UI', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+    --radius-pill: 999px;
+
+    --shadow-soft: 0 10px 30px rgba(14, 59, 62, 0.08);
+    --shadow-lift: 0 18px 46px rgba(14, 59, 62, 0.14);
+    --shadow-terra: 0 14px 30px rgba(168, 62, 38, 0.24);
+
+    --container: 1200px;
+    --header-h: 74px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* =====================================================================
+     RESET & BASE
+     ===================================================================== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--cream);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background-color: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    padding-bottom: 84px; /* space for mobile fixed bar */
+  }
+
+  @media (min-width: 900px) {
+    body {
+      padding-bottom: 0;
+    }
+  }
+
+  /* Subtle warm paper grain overlay via pure CSS SVG noise */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 200;
+    background: var(--teal-deep);
+    color: var(--cream);
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  @media (min-width: 640px) {
+    .container { padding: 0 32px; }
+  }
+  @media (min-width: 1024px) {
+    .container { padding: 0 44px; }
+  }
+
+  /* Typography Helpers */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra-btn);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: var(--terra);
+    border-radius: 2px;
+  }
+  .eyebrow.eyebrow-light {
+    color: var(--gold-bright);
+  }
+  .eyebrow.eyebrow-light::before {
+    background: var(--gold-bright);
+  }
+
+  .bilingual-tag {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--terra-btn);
+  }
+  .bilingual-tag-light {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--gold-bright);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.4vw, 3.35rem);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.028em;
+    color: var(--teal-deep);
+  }
+
+  .section-lead {
+    font-size: clamp(1rem, 1.4vw, 1.16rem);
+    color: var(--ink-muted);
+    max-width: 60ch;
+    line-height: 1.65;
+  }
+
+  /* Reusable Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 26px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+    transition: transform 0.28s var(--ease), background-color 0.24s ease, box-shadow 0.28s var(--ease), border-color 0.24s ease;
+    white-space: nowrap;
+  }
+  .btn svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+  .btn-primary {
+    background: var(--terra-btn);
+    color: var(--cream-soft);
+    box-shadow: var(--shadow-terra);
+  }
+  .btn-primary:hover {
+    background: var(--terra-btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(142, 50, 29, 0.3);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    background: var(--cream-soft);
+    color: var(--teal-deep);
+    border: 2px solid var(--teal-deep);
+  }
+  .btn-secondary:hover {
+    background: var(--teal-deep);
+    color: var(--cream-soft);
+    transform: translateY(-2px);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--teal-dark);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  }
+  .btn-gold:hover {
+    background: var(--gold-bright);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost-light {
+    background: rgba(250, 243, 231, 0.1);
+    color: var(--cream-soft);
+    border: 2px solid rgba(250, 243, 231, 0.55);
+  }
+  .btn-ghost-light:hover {
+    background: var(--cream-soft);
+    color: var(--teal-deep);
+    border-color: var(--cream-soft);
+    transform: translateY(-2px);
+  }
+
+  /* Scroll Reveal Motion */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  /* =====================================================================
+     HEADER — Sticky, Crisp, Sunburst Emblem
+     ===================================================================== */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    background: rgba(250, 243, 231, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(224, 206, 179, 0.9);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+  }
+  .site-header.is-scrolled {
+    background: rgba(255, 251, 244, 0.96);
+    box-shadow: 0 8px 28px rgba(14, 59, 62, 0.08);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: transform 0.5s var(--ease);
+  }
+  .brand:hover .brand-mark {
+    transform: rotate(18deg);
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.08;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--teal-deep);
+  }
+  .brand-sub {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terra-btn);
+  }
+
+  .header-nav {
+    display: none;
+    align-items: center;
+    gap: 28px;
+  }
+  @media (min-width: 900px) {
+    .header-nav { display: flex; }
+  }
+  .header-nav a {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+  }
+  .header-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2.5px;
+    background: var(--terra);
+    border-radius: 2px;
+    transition: width 0.25s var(--ease);
+  }
+  .header-nav a:hover {
+    color: var(--terra-btn);
+  }
+  .header-nav a:hover::after {
+    width: 100%;
+  }
+
+  .header-cta {
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+  @media (max-width: 479px) {
+    .header-cta .cta-num { display: none; }
+    .header-cta .cta-short { display: inline; }
+  }
+  .cta-short { display: none; }
+
+  /* =====================================================================
+     HERO — Warm Cream Grid, Sunburst Arch Illustration, Bold Bilingual Type
+     ===================================================================== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 0 56px;
+    background:
+      radial-gradient(circle at 82% 24%, rgba(232, 163, 61, 0.22), transparent 44%),
+      radial-gradient(circle at 12% 85%, rgba(200, 85, 61, 0.14), transparent 40%),
+      linear-gradient(180deg, var(--cream-soft) 0%, var(--cream) 100%);
+  }
+  @media (min-width: 900px) {
+    .hero { padding: 54px 0 80px; }
+  }
+
+  /* Subtle drafting-grid texture */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(20, 78, 82, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 78, 82, 0.045) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Decorative corner arch watermark */
+  .hero-corner-arc {
+    position: absolute;
+    left: -120px;
+    bottom: -140px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 34px solid rgba(200, 85, 61, 0.07);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 10px;
+    background: var(--teal-deep);
+    color: var(--cream-soft);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 24px rgba(14, 59, 62, 0.16);
+    margin-bottom: 22px;
+  }
+  .hero-badge-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--teal-dark);
+  }
+  .hero-badge-dot svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.65rem, 6.2vw, 4.75rem);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.036em;
+    color: var(--teal-deep);
+    margin-bottom: 18px;
+  }
+  .hero-title .accent {
+    color: var(--terra-btn);
+    display: block;
+  }
+  .hero-title .sub-es {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    letter-spacing: 0;
+    color: var(--teal-mid);
+  }
+
+  .hero-slogan {
+    position: relative;
+    padding-left: 18px;
+    border-left: 4px solid var(--terra);
+    font-family: var(--font-serif);
+    font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+    line-height: 1.45;
+    color: var(--ink);
+    font-weight: 600;
+    max-width: 44ch;
+    margin-bottom: 24px;
+  }
+
+  .hero-rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 10px 16px;
+    background: var(--cream-soft);
+    border: 1.5px solid var(--cream-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 28px;
+  }
+  .stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--gold);
+  }
+  .stars svg {
+    width: 19px;
+    height: 19px;
+    fill: var(--gold);
+    stroke: var(--gold-deep);
+    stroke-width: 0.7;
+  }
+  .rating-copy {
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--teal-deep);
+  }
+  .rating-copy span {
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+    width: 100%;
+    margin-bottom: 22px;
+  }
+  .hero-actions .btn {
+    padding: 16px 28px;
+    font-size: 1.02rem;
+  }
+
+  .hero-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .hero-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .hero-meta-item svg {
+    width: 16px;
+    height: 16px;
+    color: var(--terra-btn);
+  }
+
+  /* Hero Visual Stage — Layered Arch + Sunburst + Car/Gauge SVG */
+  .hero-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 12px;
+  }
+
+  .arch-frame {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    aspect-ratio: 4 / 4.85;
+    border-radius: 260px 260px 26px 26px;
+    padding: 14px;
+    background: linear-gradient(160deg, var(--gold) 0%, var(--terra) 45%, var(--teal-deep) 100%);
+    box-shadow: 0 28px 60px rgba(14, 59, 62, 0.2);
+  }
+
+  .arch-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 248px 248px 16px 16px;
+    overflow: hidden;
+    background: var(--teal-deep);
+  }
+
+  .hero-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .sunburst-spin {
+    transform-origin: 240px 225px;
+    animation: slowSpin 72s linear infinite;
+  }
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .gauge-needle {
+    transform-origin: 240px 162px;
+    animation: gaugeSweep 4.8s var(--ease) infinite alternate;
+  }
+  @keyframes gaugeSweep {
+    0% { transform: rotate(-42deg); }
+    50% { transform: rotate(18deg); }
+    100% { transform: rotate(34deg); }
+  }
+
+  /* Floating Bilingual Seal Badge on Arch */
+  .seal-badge {
+    position: absolute;
+    top: 22px;
+    right: -8px;
+    width: 108px;
+    height: 108px;
+    z-index: 5;
+    filter: drop-shadow(0 12px 22px rgba(14, 59, 62, 0.24));
+    transition: transform 0.4s var(--ease);
+  }
+  @media (min-width: 640px) {
+    .seal-badge {
+      right: -22px;
+      width: 122px;
+      height: 122px;
+    }
+  }
+  .seal-badge:hover {
+    transform: scale(1.06) rotate(-6deg);
+  }
+
+  /* Floating Info Chip at Bottom Left of Arch */
+  .arch-chip {
+    position: absolute;
+    left: -6px;
+    bottom: 24px;
+    z-index: 5;
+    background: var(--cream-soft);
+    border: 2px solid var(--cream-line);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    box-shadow: var(--shadow-lift);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 245px;
+  }
+  @media (min-width: 640px) {
+    .arch-chip { left: -24px; }
+  }
+  .arch-chip-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--terra-tint);
+    color: var(--terra-btn);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .arch-chip-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .arch-chip-title {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: var(--teal-deep);
+    line-height: 1.15;
+  }
+  .arch-chip-sub {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* =====================================================================
+     TICKER / MARQUEE BAND
+     ===================================================================== */
+  .ticker {
+    position: relative;
+    background: var(--teal-deep);
+    color: var(--cream);
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--terra);
+    padding: 15px 0;
+    overflow: hidden;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: tickerMove 34s linear infinite;
+  }
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+  @keyframes tickerMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-group {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-right: 32px;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ticker-item .es {
+    font-family: var(--font-serif);
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--gold-bright);
+    font-size: 1rem;
+  }
+  .ticker-star {
+    width: 16px;
+    height: 16px;
+    color: var(--terra-light);
+    flex-shrink: 0;
+  }
+
+  /* =====================================================================
+     SERVICES SECTION — Arch-Topped Editorial Cards
+     ===================================================================== */
+  .services {
+    position: relative;
+    padding: 84px 0;
+    background: var(--cream);
+  }
+  @media (min-width: 900px) {
+    .services { padding: 112px 0; }
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  @media (min-width: 900px) {
+    .section-head-split {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .section-head-split .section-lead {
+      max-width: 42ch;
+      padding-bottom: 6px;
+    }
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 760px) {
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+  }
+
+  .service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream-soft);
+    border: 1.5px solid var(--cream-line);
+    border-radius: 180px 180px 24px 24px;
+    padding: 20px 24px 30px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--terra);
+  }
+
+  .service-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3.05;
+    border-radius: 160px 160px 18px 18px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .service-art.art-terra {
+    background: linear-gradient(155deg, #F3D1BD 0%, #DF8D73 100%);
+  }
+  .service-art.art-teal {
+    background: linear-gradient(155deg, #CBE1E0 0%, #1F6E73 100%);
+  }
+  .service-art.art-gold {
+    background: linear-gradient(155deg, #FBE6B8 0%, #E8A33D 100%);
+  }
+  .service-art svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s var(--ease);
+  }
+  .service-card:hover .service-art svg {
+    transform: scale(1.05);
+  }
+
+  .service-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--terra-btn);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--teal-deep);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  .service-es {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--terra-btn);
+    font-weight: 600;
+    margin-top: 2px;
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 0.96rem;
+    color: var(--ink-muted);
+    line-height: 1.62;
+    flex-grow: 1;
+    margin-bottom: 20px;
+  }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--teal-deep);
+    padding-top: 14px;
+    border-top: 1px dashed var(--cream-line);
+    transition: color 0.2s ease, gap 0.25s var(--ease);
+  }
+  .service-link svg {
+    width: 16px;
+    height: 16px;
+    color: var(--terra-btn);
+  }
+  .service-link:hover {
+    color: var(--terra-btn);
+    gap: 12px;
+  }
+
+  /* Honest Service Scope Banner */
+  .services-note {
+    margin-top: 34px;
+    padding: 22px 26px;
+    border-radius: var(--radius-lg);
+    background: var(--cream-deep);
+    border: 1.5px solid var(--cream-line);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  @media (min-width: 760px) {
+    .services-note {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 32px;
+    }
+  }
+  .services-note p {
+    font-size: 0.96rem;
+    color: var(--ink);
+    max-width: 62ch;
+    line-height: 1.55;
+  }
+  .services-note strong {
+    color: var(--teal-deep);
+  }
+
+  /* =====================================================================
+     WHY CHOOSE US — Deep Teal Band with Verified Fact Cards
+     ===================================================================== */
+  .why {
+    position: relative;
+    padding: 88px 0;
+    background: var(--teal-deep);
+    color: var(--cream);
+    overflow: hidden;
+  }
+  @media (min-width: 900px) {
+    .why { padding: 118px 0; }
+  }
+
+  /* Large subtle sunburst ring background */
+  .why-sun-bg {
+    position: absolute;
+    right: -180px;
+    top: -160px;
+    width: 560px;
+    height: 560px;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  .why .section-title {
+    color: var(--cream-soft);
+  }
+  .why .section-lead {
+    color: rgba(250, 243, 231, 0.8);
+  }
+
+  .why-layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  @media (min-width: 980px) {
+    .why-layout {
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 56px;
+      align-items: start;
+    }
+  }
+
+  .why-feature-card {
+    background: linear-gradient(160deg, var(--teal) 0%, var(--teal-dark) 100%);
+    border: 1.5px solid rgba(244, 190, 99, 0.35);
+    border-radius: 200px 200px 28px 28px;
+    padding: 46px 32px 34px;
+    text-align: center;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.24);
+  }
+  .big-rating {
+    font-family: var(--font-display);
+    font-size: clamp(4.2rem, 9vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--gold-bright);
+    letter-spacing: -0.04em;
+  }
+  .big-stars {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 14px 0 10px;
+  }
+  .big-stars svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--gold-bright);
+  }
+  .big-rating-caption {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--cream-soft);
+    letter-spacing: 0.02em;
+  }
+  .big-rating-sub {
+    margin-top: 4px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: rgba(250, 243, 231, 0.78);
+    font-size: 0.98rem;
+  }
+
+  .why-divider {
+    width: 64px;
+    height: 2px;
+    background: var(--terra-light);
+    margin: 24px auto;
+    border-radius: 2px;
+  }
+
+  .why-quote-slogan {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    line-height: 1.5;
+    color: var(--cream-soft);
+    max-width: 28ch;
+    margin: 0 auto 24px;
+  }
+
+  .why-facts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .mini-fact {
+    background: rgba(250, 243, 231, 0.07);
+    border: 1px solid rgba(250, 243, 231, 0.16);
+    border-radius: var(--radius-md);
+    padding: 14px 12px;
+  }
+  .mini-fact strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: var(--gold-bright);
+    line-height: 1.15;
+  }
+  .mini-fact span {
+    font-size: 0.78rem;
+    color: rgba(250, 243, 231, 0.8);
+    font-weight: 600;
+  }
+
+  .why-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 640px) {
+    .why-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .why-item {
+    background: rgba(250, 243, 231, 0.06);
+    border: 1px solid rgba(250, 243, 231, 0.14);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    transition: background-color 0.28s ease, transform 0.3s var(--ease), border-color 0.28s ease;
+  }
+  .why-item:hover {
+    background: rgba(250, 243, 231, 0.1);
+    border-color: rgba(244, 190, 99, 0.48);
+    transform: translateY(-4px);
+  }
+  .why-item-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--terra);
+    color: var(--cream-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .why-item-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .why-item-icon.icon-gold {
+    background: var(--gold);
+    color: var(--teal-dark);
+  }
+  .why-item-icon.icon-teal {
+    background: var(--teal-mid);
+    color: var(--cream-soft);
+  }
+  .why-item h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--cream-soft);
+    line-height: 1.22;
+    margin-bottom: 8px;
+  }
+  .why-item p {
+    font-size: 0.94rem;
+    color: rgba(250, 243, 231, 0.8);
+    line-height: 1.6;
+  }
+
+  /* =====================================================================
+     VISIT SECTION — Address, Hours Table (Mon-Fri ONLY), Graphic Map Card
+     ===================================================================== */
+  .visit {
+    padding: 84px 0;
+    background: var(--cream-soft);
+    position: relative;
+  }
+  @media (min-width: 900px) {
+    .visit { padding: 112px 0; }
+  }
+
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+  @media (min-width: 940px) {
+    .visit-grid {
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 40px;
+    }
+  }
+
+  .visit-panel {
+    background: var(--cream);
+    border: 1.5px solid var(--cream-line);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  @media (min-width: 640px) {
+    .visit-panel { padding: 38px 36px; }
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--cream-line);
+  }
+  .contact-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .contact-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--teal-deep);
+    color: var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .contact-label {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terra-btn);
+    margin-bottom: 2px;
+  }
+  .contact-value {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--teal-deep);
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .contact-value a {
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .contact-value a:hover {
+    color: var(--terra-btn);
+    border-bottom-color: var(--terra);
+  }
+  .contact-sub {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Hours Table — ONLY Monday–Friday listed per verified facts */
+  .hours-box {
+    background: var(--cream-soft);
+    border: 1.5px solid var(--cream-line);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+  }
+  .hours-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .hours-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--teal-deep);
+  }
+  .hours-badge {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--teal-soft);
+    color: var(--teal-deep);
+  }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+  .hours-table tr {
+    border-bottom: 1px solid var(--cream-deep);
+  }
+  .hours-table tr:last-child {
+    border-bottom: none;
+  }
+  .hours-table th,
+  .hours-table td {
+    padding: 10px 4px;
+    text-align: left;
+  }
+  .hours-table th {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .hours-table td {
+    text-align: right;
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--teal-deep);
+    white-space: nowrap;
+  }
+  .hours-table tr.is-today th,
+  .hours-table tr.is-today td {
+    color: var(--terra-btn);
+  }
+  .hours-footnote {
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* Stylized Meridian Location Card (pure SVG graphic) */
+  .map-card {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--teal-deep);
+    border: 1.5px solid var(--cream-line);
+    box-shadow: var(--shadow-lift);
+    display: flex;
+    flex-direction: column;
+    min-height: 430px;
+  }
+  .map-graphic {
+    position: relative;
+    flex: 1;
+    min-height: 290px;
+  }
+  .map-graphic svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .map-card-footer {
+    background: var(--teal-deep);
+    color: var(--cream-soft);
+    padding: 24px 26px;
+    border-top: 3px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .map-card-footer h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .map-card-footer p {
+    font-size: 0.92rem;
+    color: rgba(250, 243, 231, 0.82);
+  }
+  .map-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .map-actions .btn {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* =====================================================================
+     BIG CLOSING CTA — Terracotta + Sunburst Arch
+     ===================================================================== */
+  .closing-cta {
+    padding: 36px 0 88px;
+    background: var(--cream-soft);
+  }
+  @media (min-width: 900px) {
+    .closing-cta { padding: 40px 0 112px; }
+  }
+
+  .cta-shell {
+    position: relative;
+    overflow: hidden;
+    border-radius: 36px;
+    background:
+      radial-gradient(circle at 50% 110%, rgba(244, 190, 99, 0.36), transparent 56%),
+      linear-gradient(145deg, var(--terra-btn) 0%, #8E301B 100%);
+    color: var(--cream-soft);
+    padding: 58px 24px;
+    text-align: center;
+    box-shadow: 0 28px 60px rgba(142, 48, 27, 0.28);
+  }
+  @media (min-width: 768px) {
+    .cta-shell {
+      padding: 82px 48px;
+      border-radius: 44px;
+    }
+  }
+
+  .cta-sun-svg {
+    position: absolute;
+    left: 50%;
+    bottom: -170px;
+    transform: translateX(-50%);
+    width: 680px;
+    height: 360px;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    background: rgba(14, 59, 62, 0.34);
+    border: 1px solid rgba(250, 243, 231, 0.28);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 5vw, 3.85rem);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  .cta-es {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.22rem, 2.2vw, 1.62rem);
+    color: var(--gold-bright);
+    margin-bottom: 20px;
+  }
+  .cta-sub {
+    font-size: clamp(1rem, 1.5vw, 1.12rem);
+    color: rgba(255, 251, 244, 0.92);
+    max-width: 52ch;
+    margin-bottom: 32px;
+  }
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .cta-buttons .btn {
+    padding: 17px 30px;
+    font-size: 1.04rem;
+  }
+  .cta-phone-display {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: rgba(255, 251, 244, 0.88);
+    letter-spacing: 0.02em;
+  }
+
+  /* =====================================================================
+     FOOTER — Clean Deep Teal, Required Notice Exact String
+     ===================================================================== */
+  .site-footer {
+    background: var(--teal-dark);
+    color: var(--cream);
+    padding: 56px 0 32px;
+    border-top: 4px solid var(--gold);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(250, 243, 231, 0.14);
+  }
+  @media (min-width: 780px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 44px;
+    }
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--cream-soft);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .footer-slogan {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+    max-width: 34ch;
+  }
+  .footer-meta {
+    font-size: 0.88rem;
+    color: rgba(250, 243, 231, 0.72);
+    line-height: 1.6;
+  }
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: 14px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: rgba(250, 243, 231, 0.84);
+  }
+  .footer-links a:hover {
+    color: var(--gold-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 24px;
+    font-size: 0.86rem;
+    color: rgba(250, 243, 231, 0.72);
+  }
+  @media (min-width: 720px) {
+    .footer-bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  .preview-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(250, 243, 231, 0.1);
+    border: 1px solid rgba(250, 243, 231, 0.24);
+    color: var(--cream-soft);
+    font-weight: 700;
+    font-size: 0.82rem;
+    width: fit-content;
+  }
+
+  /* =====================================================================
+     FIXED MOBILE BOTTOM CALL BAR
+     ===================================================================== */
+  .mobile-call-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(14, 59, 62, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.22);
+  }
+  @media (min-width: 900px) {
+    .mobile-call-bar { display: none; }
+  }
+  .mobile-call-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--terra-btn);
+    color: var(--cream-soft);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+  .mobile-call-main svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .mobile-email-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--cream-soft);
+    color: var(--teal-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mobile-email-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* =====================================================================
+     REDUCED MOTION
+     ===================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sunburst-spin,
+    .gauge-needle,
+    .ticker-track {
+      animation: none !important;
+    }
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- =====================================================================
+     STICKY HEADER
+     ===================================================================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="Tacho's Automotive — back to top">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#0E3B3E" stroke="#E8A33D" stroke-width="2"/>
+        <!-- Sunburst rays -->
+        <g stroke="#E8A33D" stroke-width="2.2" stroke-linecap="round">
+          <line x1="32" y1="8" x2="32" y2="14"/>
+          <line x1="15" y1="15" x2="19.5" y2="19.5"/>
+          <line x1="49" y1="15" x2="44.5" y2="19.5"/>
+          <line x1="9" y1="32" x2="14" y2="32"/>
+          <line x1="55" y1="32" x2="50" y2="32"/>
+        </g>
+        <!-- Inner arch -->
+        <path d="M16 44V34C16 25.163 23.163 18 32 18C40.837 18 48 25.163 48 34V44" fill="#C8553D"/>
+        <!-- Bold T monogram -->
+        <path d="M23 28H41V32.5H34.4V44H29.6V32.5H23V28Z" fill="#FFFBF4"/>
+        <!-- Road stripe base -->
+        <rect x="14" y="46" width="36" height="4" rx="2" fill="#E8A33D"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">Tacho's Automotive</span>
+        <span class="brand-sub">Meridian, ID · EN / ES</span>
+      </div>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="#services">Services</a>
+      <a href="#why-us">Why Choose Us</a>
+      <a href="#visit">Visit &amp; Hours</a>
+    </nav>
+
+    <a href="tel:+12089659366" class="btn btn-primary header-cta" aria-label="Call Tacho's Automotive at (208) 965-9366">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span class="cta-num">(208) 965-9366</span>
+      <span class="cta-short">Call Now</span>
+    </a>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- ===================================================================
+       HERO SECTION
+       =================================================================== -->
+  <section class="hero" id="top" aria-labelledby="hero-heading">
+    <div class="hero-corner-arc" aria-hidden="true"></div>
+    <div class="container hero-grid">
+
+      <div class="hero-copy">
+        <div class="hero-badge reveal is-visible">
+          <span class="hero-badge-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </span>
+          Bilingual — English / Spanish
+        </div>
+
+        <h1 class="hero-title reveal is-visible reveal-delay-1" id="hero-heading">
+          Tacho's
+          <span class="accent">Automotive</span>
+          <span class="sub-es">We speak Spanish / Hablamos español</span>
+        </h1>
+
+        <p class="hero-slogan reveal is-visible reveal-delay-2">
+          “Empowering Mobility, Ensuring Safety: One Vehicle at a Time!”
+        </p>
+
+        <div class="hero-rating reveal is-visible reveal-delay-2" aria-label="Rated 5.0 out of 5 stars based on 43 reviews">
+          <div class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="rating-copy">5.0 Stars <span>· 43 Reviews</span></span>
+        </div>
+
+        <div class="hero-actions reveal is-visible reveal-delay-3">
+          <a href="tel:+12089659366" class="btn btn-primary" aria-label="Call us today at (208) 965-9366">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Call us today · (208) 965-9366
+          </a>
+          <a href="#visit" class="btn btn-secondary">
+            Visit Us / Visítanos
+          </a>
+        </div>
+
+        <div class="hero-meta-line reveal is-visible reveal-delay-4">
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            Meridian, Idaho
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Mon–Fri · 8:00 AM–6:00 PM
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Founded 2023
+          </span>
+        </div>
+      </div>
+
+      <!-- Rich Layered SVG Hero Artwork -->
+      <div class="hero-stage reveal is-visible reveal-delay-2">
+        <div class="arch-frame">
+          <div class="arch-inner">
+            <svg class="hero-svg" viewBox="0 0 480 580" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized illustration of a sunlit desert road, a modern vehicle silhouette, sunburst rays, and a tachometer gauge motif">
+              <defs>
+                <linearGradient id="skyGrad" x1="240" y1="0" x2="240" y2="390" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0E3B3E"/>
+                  <stop offset="52%" stop-color="#1A6267"/>
+                  <stop offset="84%" stop-color="#C8553D"/>
+                  <stop offset="100%" stop-color="#E8A33D"/>
+                </linearGradient>
+                <radialGradient id="sunGlow" cx="50%" cy="40%" r="50%">
+                  <stop offset="0%" stop-color="#F8CF78"/>
+                  <stop offset="55%" stop-color="#E8A33D"/>
+                  <stop offset="100%" stop-color="#C8553D" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="roadGrad" x1="240" y1="365" x2="240" y2="580" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#12393B"/>
+                  <stop offset="100%" stop-color="#092123"/>
+                </linearGradient>
+                <linearGradient id="carBody" x1="120" y1="300" x2="360" y2="415" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFBF4"/>
+                  <stop offset="55%" stop-color="#FAF3E7"/>
+                  <stop offset="100%" stop-color="#E6D2B2"/>
+                </linearGradient>
+                <linearGradient id="hillBack" x1="240" y1="265" x2="240" y2="385" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B14830"/>
+                  <stop offset="100%" stop-color="#7D2B1B"/>
+                </linearGradient>
+                <linearGradient id="hillFront" x1="240" y1="300" x2="240" y2="390" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#144E52"/>
+                  <stop offset="100%" stop-color="#0D3437"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Sky -->
+              <rect width="480" height="580" fill="url(#skyGrad)"/>
+
+              <!-- Rotating Sunburst Rays -->
+              <g class="sunburst-spin" opacity="0.22">
+                <path d="M240 225 L218 -40 L262 -40 Z" fill="#F4BE63"/>
+                <path d="M240 225 L340 -30 L382 -10 Z" fill="#F4BE63"/>
+                <path d="M240 225 L455 55 L485 95 Z" fill="#F4BE63"/>
+                <path d="M240 225 L515 190 L515 235 Z" fill="#F4BE63"/>
+                <path d="M240 225 L485 335 L455 375 Z" fill="#F4BE63"/>
+                <path d="M240 225 L380 445 L335 465 Z" fill="#F4BE63"/>
+                <path d="M240 225 L262 490 L218 490 Z" fill="#F4BE63"/>
+                <path d="M240 225 L140 465 L98 445 Z" fill="#F4BE63"/>
+                <path d="M240 225 L25 375 L-5 335 Z" fill="#F4BE63"/>
+                <path d="M240 225 L-35 235 L-35 190 Z" fill="#F4BE63"/>
+                <path d="M240 225 L-5 95 L25 55 Z" fill="#F4BE63"/>
+                <path d="M240 225 L98 -10 L140 -30 Z" fill="#F4BE63"/>
+              </g>
+
+              <!-- Outer Arch Accent Ring inside sky -->
+              <circle cx="240" cy="225" r="168" stroke="#FAF3E7" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <circle cx="240" cy="225" r="138" fill="url(#sunGlow)" opacity="0.5"/>
+
+              <!-- Sun Disc -->
+              <circle cx="240" cy="225" r="108" fill="#E8A33D"/>
+              <circle cx="240" cy="225" r="88" fill="#F4BE63"/>
+
+              <!-- Subtle Tachometer / Gauge Arc Motif across the Sun -->
+              <path d="M168 186 A 84 84 0 0 1 312 186" stroke="#0E3B3E" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+              <g stroke="#0E3B3E" stroke-width="3" stroke-linecap="round" opacity="0.65">
+                <line x1="176" y1="172" x2="184" y2="177"/>
+                <line x1="196" y1="145" x2="203" y2="152"/>
+                <line x1="224" y1="129" x2="227" y2="138"/>
+                <line x1="240" y1="126" x2="240" y2="136"/>
+                <line x1="256" y1="129" x2="253" y2="138"/>
+                <line x1="284" y1="145" x2="277" y2="152"/>
+                <line x1="304" y1="172" x2="296" y2="177"/>
+              </g>
+              <!-- Animated Gauge Needle -->
+              <g class="gauge-needle">
+                <line x1="240" y1="162" x2="240" y2="108" stroke="#A83E26" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="240" cy="162" r="7" fill="#0E3B3E" stroke="#FFFBF4" stroke-width="2.5"/>
+              </g>
+
+              <!-- Foothills (echoing Idaho's Treasure Valley horizon) -->
+              <path d="M0 330 Q 95 278 185 316 T 365 292 Q 425 275 480 310 L480 395 L0 395 Z" fill="url(#hillBack)"/>
+              <path d="M0 356 Q 115 318 228 348 T 480 326 L480 410 L0 410 Z" fill="url(#hillFront)"/>
+
+              <!-- Warm Terracotta Horizontal Band behind Car -->
+              <rect x="0" y="368" width="480" height="10" fill="#C8553D"/>
+              <rect x="0" y="378" width="480" height="4" fill="#F4BE63"/>
+
+              <!-- Road Perspective -->
+              <rect x="0" y="382" width="480" height="198" fill="url(#roadGrad)"/>
+              <path d="M210 382 L40 580 L440 580 L270 382 Z" fill="#174245" opacity="0.58"/>
+              <!-- Road Edge Lines -->
+              <path d="M180 382 L-10 580" stroke="#FAF3E7" stroke-width="3" stroke-opacity="0.32"/>
+              <path d="M300 382 L490 580" stroke="#FAF3E7" stroke-width="3" stroke-opacity="0.32"/>
+              <!-- Center Dashed Gold Stripes -->
+              <g fill="#F4BE63" opacity="0.92">
+                <polygon points="237,438 243,438 245,462 235,462"/>
+                <polygon points="234,480 246,480 249,512 231,512"/>
+                <polygon points="229,534 251,534 255,578 225,578"/>
+              </g>
+
+              <!-- Stylized Ground Shadow under Car -->
+              <ellipse cx="240" cy="432" rx="146" ry="16" fill="#061718" opacity="0.65"/>
+
+              <!-- Sleek Modern Sedan Silhouette (Pure Vector Craft) -->
+              <g transform="translate(0, 8)">
+                <!-- Lower Chassis -->
+                <path d="M84 396 C84 382 95 374 114 371 L148 366 L186 330 C197 320 212 315 232 315 L292 315 C312 315 327 322 340 335 L368 364 L392 368 C406 371 414 380 414 394 L414 408 C414 415 408 420 400 420 L98 420 C90 420 84 414 84 406 Z" fill="url(#carBody)" stroke="#0E3B3E" stroke-width="2.5"/>
+                <!-- Windows -->
+                <path d="M162 364 L192 335 C200 328 212 325 227 325 L254 325 L254 364 Z" fill="#144E52"/>
+                <path d="M262 325 L292 325 C307 325 319 330 329 340 L352 364 L262 364 Z" fill="#144E52"/>
+                <!-- Window Highlights -->
+                <path d="M178 360 L199 336 L213 336 L195 360 Z" fill="#FAF3E7" opacity="0.22"/>
+                <path d="M276 333 L294 333 L318 358 L298 358 Z" fill="#FAF3E7" opacity="0.18"/>
+                <!-- Body Trim Terracotta Accent Stripe -->
+                <path d="M96 385 L398 385" stroke="#C8553D" stroke-width="5" stroke-linecap="round"/>
+                <!-- Headlight & Taillight -->
+                <path d="M396 374 L412 377 C413 383 412 387 408 389 L394 387 Z" fill="#F4BE63"/>
+                <path d="M86 376 L102 375 L100 388 L85 388 Z" fill="#C8553D"/>
+                <!-- Door Seam -->
+                <line x1="258" y1="364" x2="258" y2="413" stroke="#CBB799" stroke-width="2"/>
+                <!-- Wheel Wells -->
+                <circle cx="152" cy="414" r="32" fill="#092123"/>
+                <circle cx="344" cy="414" r="32" fill="#092123"/>
+                <!-- Rear Wheel -->
+                <circle cx="152" cy="414" r="26" fill="#172A2B" stroke="#0E3B3E" stroke-width="2"/>
+                <circle cx="152" cy="414" r="15" fill="#E6D2B2"/>
+                <circle cx="152" cy="414" r="7" fill="#C8553D"/>
+                <!-- Rear Spokes -->
+                <g stroke="#0E3B3E" stroke-width="2">
+                  <line x1="152" y1="400" x2="152" y2="407"/>
+                  <line x1="152" y1="421" x2="152" y2="428"/>
+                  <line x1="138" y1="414" x2="145" y2="414"/>
+                  <line x1="159" y1="414" x2="166" y2="414"/>
+                </g>
+                <!-- Front Wheel -->
+                <circle cx="344" cy="414" r="26" fill="#172A2B" stroke="#0E3B3E" stroke-width="2"/>
+                <circle cx="344" cy="414" r="15" fill="#E6D2B2"/>
+                <circle cx="344" cy="414" r="7" fill="#C8553D"/>
+                <!-- Front Spokes -->
+                <g stroke="#0E3B3E" stroke-width="2">
+                  <line x1="344" y1="400" x2="344" y2="407"/>
+                  <line x1="344" y1="421" x2="344" y2="428"/>
+                  <line x1="330" y1="414" x2="337" y2="414"/>
+                  <line x1="351" y1="414" x2="358" y2="414"/>
+                </g>
+                <!-- Headlight Beam Glow -->
+                <polygon points="413,377 480,362 480,418 412,390" fill="#F4BE63" opacity="0.22"/>
+              </g>
+
+              <!-- Minimal Sparkle Accents in Upper Sky -->
+              <g fill="#FAF3E7" opacity="0.72">
+                <path d="M126 112 L129 120 L137 123 L129 126 L126 134 L123 126 L115 123 L123 120 Z"/>
+                <path d="M364 102 L366 108 L372 110 L366 112 L364 118 L362 112 L356 110 L362 108 Z"/>
+                <circle cx="162" cy="72" r="2.2"/>
+                <circle cx="318" cy="64" r="2.6"/>
+              </g>
+
+              <!-- Small Stylized Wrench Icon Emblem below road stripe -->
+              <text x="240" y="556" text-anchor="middle" fill="#FAF3E7" opacity="0.5" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="3.5">EST. 2023 · MERIDIAN, ID</text>
+            </svg>
+          </div>
+
+          <!-- Starburst Seal Badge -->
+          <svg class="seal-badge" viewBox="0 0 130 130" aria-hidden="true">
+            <path d="M65 4 L75 18 L92 12 L94 29 L111 30 L105 46 L120 55 L108 68 L118 82 L102 89 L105 106 L88 106 L83 122 L68 115 L56 126 L46 112 L29 116 L28 99 L11 96 L18 80 L5 70 L17 58 L10 42 L26 37 L25 20 L42 22 L49 7 L62 15 Z" fill="#A83E26" stroke="#FAF3E7" stroke-width="2.5"/>
+            <circle cx="65" cy="65" r="41" fill="none" stroke="#F4BE63" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="65" y="57" text-anchor="middle" fill="#FFFBF4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="900" letter-spacing="1.2">EN / ES</text>
+            <text x="65" y="72" text-anchor="middle" fill="#F4BE63" font-family="Georgia, serif" font-style="italic" font-size="10.5" font-weight="700">Hablamos</text>
+            <text x="65" y="85" text-anchor="middle" fill="#F4BE63" font-family="Georgia, serif" font-style="italic" font-size="10.5" font-weight="700">Español</text>
+          </svg>
+
+          <!-- Bottom-left Verification Chip -->
+          <div class="arch-chip">
+            <div class="arch-chip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="arch-chip-title">General Auto Repair</div>
+              <div class="arch-chip-sub">Meridian, ID · Since 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       BILINGUAL MARQUEE TICKER
+       =================================================================== -->
+  <div class="ticker" aria-label="Shop highlights">
+    <div class="ticker-track">
+      <!-- Track copy 1 -->
+      <div class="ticker-group">
+        <span class="ticker-item">Bilingual Service <span class="es">English / Spanish</span></span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+        <span class="ticker-item">5.0 Stars · 43 Reviews</span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+        <span class="ticker-item">Meridian, Idaho <span class="es">Founded 2023</span></span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+        <span class="ticker-item">Call us today <span class="es">Llámanos hoy</span></span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+        <span class="ticker-item">Mon–Fri 8:00 AM–6:00 PM</span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+      </div>
+      <!-- Track copy 2 (seamless loop) -->
+      <div class="ticker-group" aria-hidden="true">
+        <span class="ticker-item">Bilingual Service <span class="es">English / Spanish</span></span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+        <span class="ticker-item">5.0 Stars · 43 Reviews</span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+        <span class="ticker-item">Meridian, Idaho <span class="es">Founded 2023</span></span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+        <span class="ticker-item">Call us today <span class="es">Llámanos hoy</span></span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+        <span class="ticker-item">Mon–Fri 8:00 AM–6:00 PM</span>
+        <svg class="ticker-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       SERVICES SECTION — General Auto Repair Only (No Invented Specialties)
+       =================================================================== -->
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-head section-head-split">
+        <div class="reveal">
+          <span class="eyebrow">General Auto Repair · <span class="bilingual-tag">Servicios generales</span></span>
+          <h2 class="section-title" id="services-heading" style="margin-top: 12px;">
+            Straightforward care<br>for your vehicle
+          </h2>
+        </div>
+        <p class="section-lead reveal reveal-delay-1">
+          Tacho's Automotive focuses on general auto repair in Meridian, Idaho. Give us a call to talk through what your vehicle needs — in English or Spanish.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1: Diagnostics -->
+        <article class="service-card reveal reveal-delay-1">
+          <div class="service-art art-teal">
+            <svg viewBox="0 0 320 244" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="160" cy="142" r="96" fill="#0E3B3E" opacity="0.22"/>
+              <path d="M76 176 A 92 92 0 0 1 244 176" stroke="#FFFBF4" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+              <path d="M76 176 A 92 92 0 0 1 190 88" stroke="#E8A33D" stroke-width="10" stroke-linecap="round"/>
+              <!-- Dial ticks -->
+              <g stroke="#0E3B3E" stroke-width="3.5" stroke-linecap="round">
+                <line x1="94" y1="168" x2="104" y2="165"/>
+                <line x1="112" y1="126" x2="120" y2="133"/>
+                <line x1="160" y1="102" x2="160" y2="113"/>
+                <line x1="208" y1="126" x2="200" y2="133"/>
+                <line x1="226" y1="168" x2="216" y2="165"/>
+              </g>
+              <!-- Needle -->
+              <line x1="160" y1="176" x2="204" y2="124" stroke="#C8553D" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="160" cy="176" r="14" fill="#0E3B3E" stroke="#FFFBF4" stroke-width="4"/>
+              <!-- Top Check Spark -->
+              <path d="M160 38 L164 49 L175 53 L164 57 L160 68 L156 57 L145 53 L156 49 Z" fill="#F4BE63"/>
+            </svg>
+          </div>
+          <span class="service-num">01</span>
+          <h3 class="service-title">Diagnostics</h3>
+          <div class="service-es">Diagnóstico general</div>
+          <p class="service-desc">
+            Not sure what is going on with your car? Start with a conversation and general diagnostic check so you can understand the issue clearly before moving forward.
+          </p>
+          <a href="tel:+12089659366" class="service-link" aria-label="Call about diagnostics at (208) 965-9366">
+            Call to ask about diagnostics
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </article>
+
+        <!-- Card 2: Maintenance -->
+        <article class="service-card reveal reveal-delay-2">
+          <div class="service-art art-terra">
+            <svg viewBox="0 0 320 244" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="160" cy="134" r="88" fill="#FFFBF4" opacity="0.28"/>
+              <!-- Stylized Sunburst Ring -->
+              <circle cx="160" cy="134" r="68" stroke="#0E3B3E" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.45"/>
+              <!-- Gear Icon -->
+              <g transform="translate(160, 134)">
+                <path d="M-12 -56 H12 L15 -40 A42 42 0 0 1 28 -33 L42 -42 L56 -28 L44 -14 A42 42 0 0 1 48 -1 L64 2 V26 L48 29 A42 42 0 0 1 42 40 L52 54 L38 68 L24 56 A42 42 0 0 1 11 60 L8 76 H-16 L-19 60 A42 42 0 0 1 -32 54 L-46 64 L-60 50 L-48 36 A42 42 0 0 1 -52 23 L-68 20 V-4 L-52 -7 A42 42 0 0 1 -46 -20 L-56 -34 L-42 -48 L-28 -36 A42 42 0 0 1 -15 -40 Z" fill="#0E3B3E" transform="scale(0.86) translate(2,-10)"/>
+                <circle cx="2" cy="-8" r="21" fill="#F4BE63" stroke="#FFFBF4" stroke-width="4"/>
+                <!-- Checkmark inside -->
+                <path d="M-7 -8 L-1 -2 L11 -15" stroke="#0E3B3E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <circle cx="90" cy="64" r="5" fill="#FFFBF4" opacity="0.7"/>
+              <circle cx="236" cy="76" r="4" fill="#0E3B3E" opacity="0.35"/>
+            </svg>
+          </div>
+          <span class="service-num">02</span>
+          <h3 class="service-title">Maintenance</h3>
+          <div class="service-es">Mantenimiento general</div>
+          <p class="service-desc">
+            Keep your daily driver dependable and safe on the road. Reach out during weekday hours to check availability for routine vehicle maintenance.
+          </p>
+          <a href="tel:+12089659366" class="service-link" aria-label="Call about maintenance at (208) 965-9366">
+            Call to ask about maintenance
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </article>
+
+        <!-- Card 3: General Repair -->
+        <article class="service-card reveal reveal-delay-3">
+          <div class="service-art art-gold">
+            <svg viewBox="0 0 320 244" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="160" cy="136" r="90" fill="#FFFBF4" opacity="0.34"/>
+              <!-- Arch Frame Accent -->
+              <path d="M96 196 V136 A64 64 0 0 1 224 136 V196" stroke="#0E3B3E" stroke-width="4" opacity="0.22"/>
+              <!-- Crossed Wrench & Shield Motif -->
+              <g transform="translate(160, 128) rotate(-42)">
+                <rect x="-11" y="-58" width="22" height="116" rx="10" fill="#0E3B3E"/>
+                <circle cx="0" cy="-58" r="21" fill="#0E3B3E"/>
+                <path d="M-9 -74 L0 -54 L9 -74 Z" fill="#FBE6B8"/>
+                <circle cx="0" cy="58" r="15" fill="#0E3B3E"/>
+                <circle cx="0" cy="58" r="6" fill="#F4BE63"/>
+              </g>
+              <g transform="translate(160, 128) rotate(42)">
+                <rect x="-9" y="-56" width="18" height="112" rx="8" fill="#A83E26"/>
+                <rect x="-18" y="-68" width="36" height="22" rx="6" fill="#A83E26"/>
+                <rect x="-14" y="42" width="28" height="28" rx="8" fill="#0E3B3E"/>
+              </g>
+              <circle cx="160" cy="128" r="13" fill="#FFFBF4" stroke="#0E3B3E" stroke-width="4"/>
+            </svg>
+          </div>
+          <span class="service-num">03</span>
+          <h3 class="service-title">General Repair</h3>
+          <div class="service-es">Reparación automotriz</div>
+          <p class="service-desc">
+            Practical, safety-focused auto repair — one vehicle at a time. Call our Meridian shop to describe your issue and see how we can help.
+          </p>
+          <a href="tel:+12089659366" class="service-link" aria-label="Call about general repair at (208) 965-9366">
+            Call to ask about repairs
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </article>
+      </div>
+
+      <div class="services-note reveal">
+        <p>
+          <strong>Looking for a specific repair?</strong> Because no detailed service list is published online, call us directly to confirm what we can help with for your vehicle. <span class="bilingual-tag">Llámanos para consultar sobre tu auto.</span>
+        </p>
+        <a href="tel:+12089659366" class="btn btn-secondary" style="flex-shrink: 0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          (208) 965-9366
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       WHY CHOOSE US — Strictly Verified Facts
+       =================================================================== -->
+  <section class="why" id="why-us" aria-labelledby="why-heading">
+    <!-- Subtle decorative sunburst -->
+    <svg class="why-sun-bg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <g stroke="#F4BE63" stroke-width="2.5">
+        <circle cx="200" cy="200" r="90"/>
+        <circle cx="200" cy="200" r="140" stroke-dasharray="8 8"/>
+        <circle cx="200" cy="200" r="190"/>
+        <line x1="200" y1="0" x2="200" y2="400"/>
+        <line x1="0" y1="200" x2="400" y2="200"/>
+        <line x1="58" y1="58" x2="342" y2="342"/>
+        <line x1="342" y1="58" x2="58" y2="342"/>
+      </g>
+    </svg>
+
+    <div class="container">
+      <div class="section-head reveal" style="margin-bottom: 42px;">
+        <span class="eyebrow eyebrow-light">Why Choose Us · <span class="bilingual-tag-light">¿Por qué elegirnos?</span></span>
+        <h2 class="section-title" id="why-heading">
+          Local, bilingual,<br>and rated 5.0 stars
+        </h2>
+      </div>
+
+      <div class="why-layout">
+        <!-- Left Arch Rating Spotlight -->
+        <div class="why-feature-card reveal">
+          <div class="big-rating" aria-label="5.0 stars">5.0</div>
+          <div class="big-stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="big-rating-caption">Perfect 5.0-Star Rating</div>
+          <div class="big-rating-sub">Across 43 customer reviews</div>
+
+          <div class="why-divider" aria-hidden="true"></div>
+
+          <p class="why-quote-slogan">
+            “Empowering Mobility, Ensuring Safety: One Vehicle at a Time!”
+          </p>
+
+          <div class="why-facts-row">
+            <div class="mini-fact">
+              <strong>2023</strong>
+              <span>Founded in Meridian, ID</span>
+            </div>
+            <div class="mini-fact">
+              <strong>EN / ES</strong>
+              <span>Bilingual Service</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Verified Fact Highlights -->
+        <div class="why-list">
+          <div class="why-item reveal reveal-delay-1">
+            <div class="why-item-icon icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Bilingual — English / Spanish!!</h3>
+            <p>
+              Talk about your vehicle in the language you are most comfortable using. We proudly serve both English- and Spanish-speaking drivers in Meridian.
+            </p>
+          </div>
+
+          <div class="why-item reveal reveal-delay-2">
+            <div class="why-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <h3>5.0 Stars Across 43 Reviews</h3>
+            <p>
+              A perfect 5.0-star rating backed by 43 reviews reflects a steady focus on caring for each customer and each vehicle that comes into the shop.
+            </p>
+          </div>
+
+          <div class="why-item reveal reveal-delay-3">
+            <div class="why-item-icon icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3>Meridian, Idaho Shop</h3>
+            <p>
+              Founded in 2023 and located right on South Linder Road in Meridian, ID 83642 — convenient to reach when your vehicle needs attention.
+            </p>
+          </div>
+
+          <div class="why-item reveal reveal-delay-4">
+            <div class="why-item-icon icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <h3>Easy to Reach Directly</h3>
+            <p>
+              Connect Monday through Friday from 8:00 AM to 6:00 PM by calling (208) 965-9366, or send an email anytime to Tachosautomotivellc@gmail.com.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       VISIT SECTION — Address, Mon–Fri Hours Table, Contact Info
+       =================================================================== -->
+  <section class="visit" id="visit" aria-labelledby="visit-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Visit Us · <span class="bilingual-tag">Visítanos</span></span>
+        <h2 class="section-title" id="visit-heading">
+          Find us in Meridian, Idaho
+        </h2>
+        <p class="section-lead">
+          Reach out before stopping by so we can confirm availability for your vehicle. We're happy to talk in English or Spanish.
+        </p>
+      </div>
+
+      <div class="visit-grid">
+        <!-- Left Panel: Contact Details + Mon-Fri Hours Table -->
+        <div class="visit-panel reveal">
+          <div class="contact-list">
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Address · Dirección</div>
+                <div class="contact-value">
+                  7800 S Linder Rd #12<br>Meridian, ID 83642
+                </div>
+                <div class="contact-sub">Meridian, Idaho</div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Phone · Teléfono</div>
+                <div class="contact-value">
+                  <a href="tel:+12089659366">(208) 965-9366</a>
+                </div>
+                <div class="contact-sub">Call us today / Llámanos hoy</div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Email · Correo</div>
+                <div class="contact-value">
+                  <a href="mailto:Tachosautomotivellc@gmail.com">Tachosautomotivellc@gmail.com</a>
+                </div>
+                <div class="contact-sub">Send a message anytime</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours Table: strictly Monday–Friday ONLY -->
+          <div class="hours-box">
+            <div class="hours-head">
+              <h3>Shop Hours · Horario</h3>
+              <span class="hours-badge" id="todayBadge">Mon–Fri</span>
+            </div>
+            <table class="hours-table" aria-label="Published shop hours">
+              <tbody>
+                <tr data-day="1">
+                  <th scope="row">Monday</th>
+                  <td>8:00 AM–6:00 PM</td>
+                </tr>
+                <tr data-day="2">
+                  <th scope="row">Tuesday</th>
+                  <td>8:00 AM–6:00 PM</td>
+                </tr>
+                <tr data-day="3">
+                  <th scope="row">Wednesday</th>
+                  <td>8:00 AM–6:00 PM</td>
+                </tr>
+                <tr data-day="4">
+                  <th scope="row">Thursday</th>
+                  <td>8:00 AM–6:00 PM</td>
+                </tr>
+                <tr data-day="5">
+                  <th scope="row">Friday</th>
+                  <td>8:00 AM–6:00 PM</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="hours-footnote">
+              Published hours cover Monday through Friday. Please call <a href="tel:+12089659366" style="color:var(--terra-btn);font-weight:700;text-decoration:underline;">(208) 965-9366</a> to confirm current availability.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Panel: Stylized Vector Location Graphic -->
+        <div class="map-card reveal reveal-delay-1">
+          <div class="map-graphic">
+            <svg viewBox="0 0 540 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized graphic pin illustrating Tacho's Automotive at 7800 S Linder Rd #12, Meridian, ID 83642">
+              <defs>
+                <pattern id="mapGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                  <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#144E52" stroke-width="0.9" stroke-opacity="0.14"/>
+                </pattern>
+              </defs>
+              <!-- Warm Cream Map Canvas -->
+              <rect width="540" height="380" fill="#F2E6D3"/>
+              <rect width="540" height="380" fill="url(#mapGrid)"/>
+
+              <!-- Soft Block Shapes -->
+              <rect x="44" y="34" width="128" height="92" rx="14" fill="#E6D5BA"/>
+              <rect x="336" y="42" width="154" height="106" rx="14" fill="#D7E8E7"/>
+              <rect x="52" y="216" width="150" height="114" rx="14" fill="#E9DAC2"/>
+              <rect x="318" y="212" width="174" height="122" rx="14" fill="#E6D5BA"/>
+
+              <!-- Stylized Roads -->
+              <path d="M0 178 L540 178" stroke="#FFFBF4" stroke-width="26"/>
+              <path d="M0 178 L540 178" stroke="#E0CEB3" stroke-width="2" stroke-dasharray="10 10"/>
+
+              <!-- Vertical S Linder Rd corridor -->
+              <path d="M268 0 L268 380" stroke="#FFFBF4" stroke-width="34"/>
+              <path d="M268 0 L268 380" stroke="#C8553D" stroke-width="3" stroke-dasharray="12 10" stroke-opacity="0.55"/>
+
+              <!-- Secondary Curved Route -->
+              <path d="M40 380 Q 170 290 268 250" stroke="#FFFBF4" stroke-width="14" fill="none"/>
+
+              <!-- Street Labels (Strictly Verified Corridor Only) -->
+              <g font-family="system-ui, sans-serif" font-weight="800" font-size="11" letter-spacing="1.6" fill="#0E3B3E" opacity="0.62">
+                <text x="242" y="96" transform="rotate(-90 242 96)" text-anchor="middle">S LINDER RD</text>
+                <text x="415" y="162" text-anchor="middle">MERIDIAN, ID</text>
+              </g>
+
+              <!-- Concentric Sunburst Rings around Pin -->
+              <circle cx="268" cy="178" r="88" fill="#E8A33D" opacity="0.16"/>
+              <circle cx="268" cy="178" r="56" fill="#C8553D" opacity="0.18"/>
+              <circle cx="268" cy="178" r="30" fill="#FFFBF4" opacity="0.65"/>
+
+              <!-- Custom Arch Map Pin -->
+              <g transform="translate(268, 178)">
+                <ellipse cx="0" cy="8" rx="18" ry="6" fill="#0E3B3E" opacity="0.28"/>
+                <path d="M0 6 C-26 -16 -34 -34 -34 -52 A34 34 0 1 1 34 -52 C34 -34 26 -16 0 6 Z" fill="#A83E26" stroke="#FFFBF4" stroke-width="4"/>
+                <circle cx="0" cy="-52" r="18" fill="#0E3B3E"/>
+                <text x="0" y="-46" text-anchor="middle" fill="#F4BE63" font-family="system-ui, sans-serif" font-size="18" font-weight="900">T</text>
+              </g>
+
+              <!-- Address Tag Card Overlay -->
+              <g transform="translate(268, 286)">
+                <rect x="-132" y="-26" width="264" height="52" rx="14" fill="#0E3B3E"/>
+                <text x="0" y="-4" text-anchor="middle" fill="#FFFBF4" font-family="system-ui, sans-serif" font-size="13" font-weight="800">7800 S Linder Rd #12</text>
+                <text x="0" y="14" text-anchor="middle" fill="#F4BE63" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">MERIDIAN, ID 83642</text>
+              </g>
+
+              <!-- Compass Star Ornament -->
+              <g transform="translate(476, 56)" opacity="0.7">
+                <circle cx="0" cy="0" r="22" fill="#FFFBF4" stroke="#0E3B3E" stroke-width="1.5"/>
+                <path d="M0 -15 L4 -3 L15 0 L4 3 L0 15 L-4 3 L-15 0 L-4 -3 Z" fill="#0E3B3E"/>
+                <path d="M0 -15 L4 -3 L0 0 Z" fill="#C8553D"/>
+              </g>
+
+              <!-- Tiny Graphic Note -->
+              <text x="18" y="362" fill="#425B5C" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.5" opacity="0.75">ILLUSTRATED LOCATION GRAPHIC</text>
+            </svg>
+          </div>
+
+          <div class="map-card-footer">
+            <div>
+              <h3>Tacho's Automotive</h3>
+              <p>7800 S Linder Rd #12, Meridian, ID 83642 · Bilingual — English / Spanish</p>
+            </div>
+            <div class="map-actions">
+              <a href="tel:+12089659366" class="btn btn-gold" aria-label="Call Tacho's Automotive at (208) 965-9366">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Call Shop
+              </a>
+              <a href="mailto:Tachosautomotivellc@gmail.com" class="btn btn-ghost-light">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+                Email Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       BIG CLOSING CTA
+       =================================================================== -->
+  <section class="closing-cta" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-shell reveal">
+        <!-- Decorative Bottom Sunburst Arch -->
+        <svg class="cta-sun-svg" viewBox="0 0 680 360" fill="none" aria-hidden="true">
+          <g stroke="#FAF3E7" stroke-width="3">
+            <circle cx="340" cy="340" r="140"/>
+            <circle cx="340" cy="340" r="220" stroke-dasharray="10 10"/>
+            <circle cx="340" cy="340" r="300"/>
+            <line x1="340" y1="340" x2="340" y2="10"/>
+            <line x1="340" y1="340" x2="120" y2="40"/>
+            <line x1="340" y1="340" x2="560" y2="40"/>
+            <line x1="340" y1="340" x2="20" y2="210"/>
+            <line x1="340" y1="340" x2="660" y2="210"/>
+          </g>
+        </svg>
+
+        <div class="cta-inner">
+          <div class="cta-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4BE63" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            5.0 Stars · 43 Reviews · Meridian, ID
+          </div>
+          <h2 class="cta-title" id="cta-heading">Ready to talk about your vehicle?</h2>
+          <p class="cta-es">Call us today / Llámanos hoy — Hablamos español</p>
+          <p class="cta-sub">
+            Reach Tacho's Automotive directly for general auto repair in Meridian, Idaho. Monday through Friday, 8:00 AM–6:00 PM.
+          </p>
+          <div class="cta-buttons">
+            <a href="tel:+12089659366" class="btn btn-gold" aria-label="Call Tacho's Automotive at (208) 965-9366">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call (208) 965-9366
+            </a>
+            <a href="mailto:Tachosautomotivellc@gmail.com" class="btn btn-ghost-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+              Email the Shop
+            </a>
+          </div>
+          <p class="cta-phone-display">7800 S Linder Rd #12, Meridian, ID 83642 · Tachosautomotivellc@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =====================================================================
+     FOOTER — Contains Exact Required Disclaimer Line
+     ===================================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Tacho's Automotive</div>
+        <p class="footer-slogan">“Empowering Mobility, Ensuring Safety: One Vehicle at a Time!”</p>
+        <p class="footer-meta">
+          Bilingual — English / Spanish<br>
+          Founded 2023 · Meridian, Idaho<br>
+          Rated 5.0 stars (43 reviews)
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+12089659366">(208) 965-9366</a></li>
+          <li><a href="mailto:Tachosautomotivellc@gmail.com">Tachosautomotivellc@gmail.com</a></li>
+          <li>7800 S Linder Rd #12<br>Meridian, ID 83642</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hours &amp; Navigation</h4>
+        <ul class="footer-links">
+          <li>Monday–Friday: 8:00 AM–6:00 PM</li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Choose Us</a></li>
+          <li><a href="#visit">Visit &amp; Hours</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="preview-pill">Preview concept — not the official website</span>
+      <span>© 2023–Present Tacho's Automotive · Meridian, ID</span>
+    </div>
+  </div>
+</footer>
+
+<!-- =====================================================================
+     FIXED MOBILE BOTTOM CALL BAR
+     ===================================================================== -->
+<div class="mobile-call-bar" role="region" aria-label="Quick contact bar">
+  <a href="tel:+12089659366" class="mobile-call-main" aria-label="Call Tacho's Automotive at (208) 965-9366">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </svg>
+    Call (208) 965-9366
+  </a>
+  <a href="mailto:Tachosautomotivellc@gmail.com" class="mobile-email-btn" aria-label="Email Tacho's Automotive">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    // 1. Sticky header scroll shadow
+    var header = document.getElementById('siteHeader');
+    function onScroll() {
+      if (window.scrollY > 18) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // 2. Highlight current weekday row (Mon–Fri only; no assumptions about Sat/Sun)
+    try {
+      var today = new Date().getDay(); // 0=Sun, 1=Mon...5=Fri, 6=Sat
+      var row = document.querySelector('.hours-table tr[data-day="' + today + '"]');
+      if (row) {
+        row.classList.add('is-today');
+        var badge = document.getElementById('todayBadge');
+        if (badge) {
+          var dayNames = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+          badge.textContent = 'Today: ' + dayNames[today];
+        }
+      }
+    } catch (e) { /* safe fallback */ }
+
+    // 3. Reveal-on-scroll via IntersectionObserver
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+
+    if (reduced || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+    } else {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: '0px 0px -36px 0px'
+      });
+
+      items.forEach(function (el) {
+        if (!el.classList.contains('is-visible')) {
+          observer.observe(el);
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>

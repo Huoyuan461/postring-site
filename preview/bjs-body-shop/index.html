@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BJ's Body Shop — Auto Body &amp; Collision Specialists | Dayton, OH</title>
+<meta name="description" content="BJ's Body Shop in Dayton, Ohio. Auto body & collision specialists: collision repair, auto body repair & refinishing, unibody (structural) repair, and insurance work with all insurance companies. Call (937) 866-4643.">
+<meta name="theme-color" content="#0d0e10">
+<style>
+/* =========================================================
+   BJ'S BODY SHOP — INDUSTRIAL BLUEPRINT & SIGNAL RED SYSTEM
+   Zero external fonts, zero external assets. Pure CSS + SVG.
+   ========================================================= */
+:root {
+  --bg-void: #0a0b0d;
+  --bg-charcoal: #111317;
+  --bg-panel: #171a20;
+  --bg-elevated: #1e222a;
+  --bg-light: #efefe9;
+  --red: #e31e24;
+  --red-bright: #ff2c33;
+  --red-dark: #a61116;
+  --red-glow: rgba(227, 30, 36, 0.28);
+  --ink: #f5f5f2;
+  --ink-muted: #b0b6c0;
+  --ink-dim: #7c838e;
+  --ink-dark: #111317;
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --grid-line: rgba(255, 255, 255, 0.042);
+  --grid-major: rgba(255, 255, 255, 0.085);
+  --font-display: 'Bahnschrift', 'DIN Alternate', 'Franklin Gothic Medium', 'Arial Narrow', 'Roboto Condensed', system-ui, -apple-system, sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  --container: 1240px;
+  --radius: 2px;
+  --header-h: 72px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-void);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-charcoal);
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-x: hidden;
+  padding-bottom: 72px; /* space for mobile call bar */
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 200;
+  background: var(--red);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+/* Shared industrial textures */
+.blueprint-bg {
+  background-color: var(--bg-charcoal);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+
+.blueprint-dark {
+  background-color: var(--bg-void);
+  background-image:
+    linear-gradient(rgba(227, 30, 36, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(227, 30, 36, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+.hazard-bar {
+  height: 10px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--red),
+    var(--red) 14px,
+    #111317 14px,
+    #111317 28px
+  );
+  opacity: 0.92;
+}
+
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Typography helpers */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.94;
+  margin: 0;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5vw, 3.85rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+  margin: 0.65rem 0 0;
+}
+
+.section-lead {
+  color: var(--ink-muted);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  max-width: 60ch;
+  margin: 1rem 0 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.55rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 12px 30px -10px var(--red-glow);
+}
+.btn-primary:hover {
+  background: var(--red-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -8px rgba(227, 30, 36, 0.45);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background: var(--bg-void);
+  color: #fff;
+}
+.btn-dark:hover {
+  background: #20242c;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   STICKY HEADER
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: rgba(10, 11, 13, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header.scrolled {
+  border-bottom-color: rgba(227, 30, 36, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: 1.75rem;
+}
+.header-nav a {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+  position: relative;
+}
+.header-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.25s var(--ease);
+}
+.header-nav a:hover {
+  color: #fff;
+}
+.header-nav a:hover::after {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-call {
+  padding: 0.62rem 1rem;
+  font-size: 0.84rem;
+}
+.header-call .call-label-full {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .header-call {
+    padding: 0.72rem 1.25rem;
+    font-size: 0.9rem;
+  }
+  .header-call .call-label-full {
+    display: inline;
+  }
+  .header-call .call-label-short {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .header-nav {
+    display: flex;
+  }
+}
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 0 4.5rem;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 960px) {
+  .hero {
+    padding: 4.5rem 0 6rem;
+  }
+}
+
+/* Red diagonal slash background accent */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -180px;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, rgba(227, 30, 36, 0.22) 0%, rgba(227, 30, 36, 0.04) 42%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-slash {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(227, 30, 36, 0.14) 0%, rgba(227, 30, 36, 0.03) 55%, transparent 100%);
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0% 100%);
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 960px) {
+  .hero-slash {
+    display: block;
+  }
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 3rem;
+  }
+}
+
+.hero-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.78rem;
+  background: rgba(227, 30, 36, 0.13);
+  border: 1px solid rgba(227, 30, 36, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.hero-badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red-bright);
+  box-shadow: 0 0 10px var(--red-bright);
+}
+
+.hero-badge-muted {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-muted);
+}
+
+.hero-title {
+  font-size: clamp(3rem, 8.6vw, 6.1rem);
+  line-height: 0.89;
+  letter-spacing: -0.015em;
+}
+.hero-title .accent {
+  color: var(--red-bright);
+  display: block;
+}
+.hero-title .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 245, 242, 0.78);
+}
+
+.hero-tagline {
+  margin: 1.45rem 0 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  color: var(--ink-muted);
+  max-width: 52ch;
+}
+.hero-tagline strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Rating proof bar */
+.rating-strip {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  padding: 0.7rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--red);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #ffb800;
+}
+
+.rating-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.rating-text span {
+  color: var(--ink-muted);
+}
+
+.hero-ctas {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero-meta-line {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.hero-meta-line span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Hero Technical Blueprint Panel */
+.hero-visual {
+  position: relative;
+}
+
+.blueprint-frame {
+  position: relative;
+  background: linear-gradient(160deg, rgba(24, 27, 34, 0.95), rgba(10, 12, 16, 0.98));
+  border: 1px solid var(--line-strong);
+  padding: 1rem;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.75);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+
+.blueprint-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.bp-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.bp-header strong {
+  color: var(--red-bright);
+}
+
+.bp-svg-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.bp-footer {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.bp-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.bp-spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.bp-spec-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.bp-spec-val.red {
+  color: var(--red-bright);
+}
+
+.bp-note {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  text-align: right;
+}
+
+/* =========================================================
+   TICKER / MARQUEE BAND
+   ========================================================= */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  background: var(--red);
+  color: #fff;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 34s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker-sep {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #111317;
+  transform: rotate(45deg);
+}
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* =========================================================
+   SERVICES SECTION
+   ========================================================= */
+.services {
+  position: relative;
+  padding: 5rem 0 6.5rem;
+  background: var(--bg-void);
+}
+
+.section-header-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+@media (min-width: 900px) {
+  .section-header-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 680px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.service-card {
+  position: relative;
+  background: linear-gradient(155deg, var(--bg-elevated) 0%, #14171c 100%);
+  border: 1px solid var(--line);
+  padding: 2rem 1.75rem 2.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red) 0%, rgba(227, 30, 36, 0.1) 100%);
+  opacity: 0.7;
+  transition: opacity 0.28s ease;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(circle at bottom right, rgba(227, 30, 36, 0.12), transparent 70%);
+  pointer-events: none;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(227, 30, 36, 0.65);
+  box-shadow: 0 22px 45px -18px rgba(0, 0, 0, 0.75);
+}
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.service-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  background: rgba(227, 30, 36, 0.12);
+  border: 1px solid rgba(227, 30, 36, 0.4);
+  color: var(--red-bright);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.service-num {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 900;
+  line-height: 0.85;
+  color: rgba(255, 255, 255, 0.08);
+  letter-spacing: -0.02em;
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  margin: 0.2rem 0 0;
+  color: var(--ink);
+}
+
+.service-desc {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.service-tag {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.service-tag strong {
+  color: var(--red-bright);
+}
+
+/* =========================================================
+   BEFORE / AFTER TECHNICAL SCHEMATIC COMPARISON
+   ========================================================= */
+.schematic-band {
+  position: relative;
+  padding: 5rem 0;
+  background: var(--bg-charcoal);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  clip-path: polygon(0 28px, 100% 0, 100% calc(100% - 28px), 0 100%);
+  margin-top: -28px;
+  z-index: 3;
+}
+@media (min-width: 960px) {
+  .schematic-band {
+    padding: 6.5rem 0;
+    clip-path: polygon(0 46px, 100% 0, 100% calc(100% - 46px), 0 100%);
+    margin-top: -46px;
+  }
+}
+
+.schematic-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .schematic-layout {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 3.5rem;
+  }
+}
+
+.schematic-points {
+  list-style: none;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  display: grid;
+  gap: 0.85rem;
+}
+.schematic-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+.schematic-points li strong {
+  color: var(--ink);
+}
+.schematic-bullet {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(227, 30, 36, 0.16);
+  color: var(--red-bright);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.ba-card {
+  position: relative;
+  background: #0b0d11;
+  border: 1px solid var(--line-strong);
+  padding: 0.85rem;
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.85);
+}
+
+.ba-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ba-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  user-select: none;
+  background: #0d1016;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ba-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ba-layer-before {
+  clip-path: inset(0 50% 0 0);
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--red-bright);
+  box-shadow: 0 0 14px rgba(255, 44, 51, 0.8);
+  pointer-events: none;
+  transform: translateX(-1px);
+  z-index: 4;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: var(--red);
+  color: #fff;
+  border: 2px solid #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+  margin: 0;
+}
+
+.ba-label {
+  position: absolute;
+  top: 12px;
+  padding: 0.32rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  z-index: 3;
+  pointer-events: none;
+}
+.ba-label-left {
+  left: 12px;
+  background: rgba(227, 30, 36, 0.92);
+  color: #fff;
+}
+.ba-label-right {
+  right: 12px;
+  background: rgba(244, 244, 241, 0.92);
+  color: #111317;
+}
+
+.ba-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.ba-presets {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.ba-preset-btn {
+  flex: 1;
+  padding: 0.5rem 0.6rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.ba-preset-btn:hover,
+.ba-preset-btn.active {
+  background: rgba(227, 30, 36, 0.18);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* =========================================================
+   WHY CHOOSE US (VERIFIED FACTS ONLY)
+   ========================================================= */
+.why {
+  position: relative;
+  padding: 6.5rem 0 5.5rem;
+  background: var(--bg-light);
+  color: var(--ink-dark);
+  margin-top: -46px;
+}
+
+.why .eyebrow {
+  color: var(--red-dark);
+}
+.why .eyebrow::before {
+  background: var(--red);
+}
+.why .section-lead {
+  color: #464c56;
+}
+
+.facts-grid {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .facts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .facts-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.fact-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(17, 19, 23, 0.14);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  box-shadow: 0 12px 30px -18px rgba(17, 19, 23, 0.25);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.fact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--bg-void);
+  transition: background-color 0.25s ease;
+}
+.fact-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--red);
+}
+.fact-card:hover::before {
+  background: var(--red);
+}
+
+.fact-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+}
+
+.fact-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 0.92;
+  color: var(--ink-dark);
+  letter-spacing: -0.02em;
+}
+.fact-number .red {
+  color: var(--red);
+}
+
+.fact-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--ink-dark);
+}
+
+.fact-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #464c56;
+  line-height: 1.55;
+}
+
+.why-banner {
+  margin-top: 2rem;
+  background: var(--bg-void);
+  color: var(--ink);
+  padding: 1.6rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-left: 5px solid var(--red);
+}
+@media (min-width: 768px) {
+  .why-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.85rem 2.25rem;
+  }
+}
+.why-banner-text h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+.why-banner-text p {
+  margin: 0.35rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+/* =========================================================
+   VISIT & HOURS SECTION
+   ========================================================= */
+.visit {
+  position: relative;
+  padding: 5.5rem 0 5.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  margin-top: 2.75rem;
+}
+@media (min-width: 960px) {
+  .visit-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2rem;
+  }
+}
+
+.panel {
+  background: linear-gradient(160deg, var(--bg-elevated) 0%, #12151a 100%);
+  border: 1px solid var(--line-strong);
+  padding: 1.75rem;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+@media (min-width: 768px) {
+  .panel {
+    padding: 2.25rem;
+  }
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.04);
+}
+.status-pill .s-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-dim);
+}
+.status-pill.open {
+  border-color: rgba(46, 204, 113, 0.55);
+  background: rgba(46, 204, 113, 0.12);
+  color: #a8f0c6;
+}
+.status-pill.open .s-dot {
+  background: #2ecc71;
+  box-shadow: 0 0 8px #2ecc71;
+}
+.status-pill.closed {
+  border-color: rgba(227, 30, 36, 0.5);
+  background: rgba(227, 30, 36, 0.12);
+  color: #ff9c9f;
+}
+.status-pill.closed .s-dot {
+  background: var(--red-bright);
+}
+
+.address-block {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+.address-block span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.85em;
+  margin-top: 0.15rem;
+}
+
+.visit-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.map-schematic {
+  margin-top: 1.5rem;
+  position: relative;
+  border: 1px solid var(--line);
+  background: #0c0e12;
+  overflow: hidden;
+}
+.map-schematic-note {
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Hours table */
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+.hours-table th,
+.hours-table td {
+  padding: 0.85rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.hours-table th {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.hours-table td {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  text-align: right;
+  color: var(--ink-muted);
+}
+.hours-table tr.closed td {
+  color: #ff7e82;
+}
+.hours-table tr.today {
+  background: rgba(227, 30, 36, 0.12);
+}
+.hours-table tr.today th {
+  color: #fff;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--red);
+}
+.hours-table tr.today td {
+  color: #fff;
+  font-weight: 700;
+  padding-right: 0.75rem;
+}
+.hours-table tr:last-child th,
+.hours-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.phone-box {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.25rem;
+  background: rgba(227, 30, 36, 0.1);
+  border: 1px solid rgba(227, 30, 36, 0.45);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.phone-box-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff9c9f;
+}
+.phone-box-link {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+.phone-box-link:hover {
+  color: #ffd5d6;
+}
+
+/* =========================================================
+   BIG CLOSING CTA
+   ========================================================= */
+.closing-cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--red);
+  color: #fff;
+  padding: 5rem 0;
+  clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%);
+}
+@media (min-width: 960px) {
+  .closing-cta {
+    padding: 6.25rem 0;
+    clip-path: polygon(0 46px, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+.closing-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(17, 19, 23, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 19, 23, 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.closing-cta::after {
+  content: '';
+  position: absolute;
+  right: -100px;
+  top: -80px;
+  width: 520px;
+  height: 520px;
+  background: rgba(17, 19, 23, 0.2);
+  transform: rotate(24deg);
+  pointer-events: none;
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .cta-inner {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.cta-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cta-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  margin: 0.65rem 0 0;
+}
+
+.cta-sub {
+  margin: 1rem 0 0;
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 52ch;
+}
+
+.cta-action-box {
+  background: var(--bg-void);
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+.cta-phone-big {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #fff;
+  line-height: 1;
+}
+.cta-phone-big:hover {
+  color: var(--red-bright);
+}
+.cta-hours-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  background: var(--bg-void);
+  border-top: 1px solid var(--line);
+  padding: 3.5rem 0 2.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 0.9rem;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+.footer-list a:hover {
+  color: var(--red-bright);
+}
+
+.footer-bottom {
+  padding-top: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.preview-badge {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* =========================================================
+   MOBILE STICKY BOTTOM CALL BAR
+   ========================================================= */
+.mobile-call-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  background: rgba(10, 11, 13, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 2px solid var(--red);
+  padding: 0.55rem 0.9rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 0.6rem;
+}
+.mobile-call-btn {
+  flex: 1;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.mobile-call-btn:active {
+  background: var(--red-bright);
+}
+.mobile-dir-btn {
+  min-width: 58px;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .mobile-call-bar {
+    display: none;
+  }
+}
+
+/* =========================================================
+   REVEAL ON SCROLL
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+/* Copy toast */
+.copy-toast {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a8f0c6;
+  margin-left: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.copy-toast.show {
+  opacity: 1;
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ticker-track {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn, .service-card, .fact-card {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- =======================================================
+     STICKY HEADER
+     ======================================================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="BJ's Body Shop Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 15.5L5.2 9.5C5.7 8.1 7 7.2 8.5 7.2H15.5C17 7.2 18.3 8.1 18.8 9.5L21 15.5" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2 15.5H22V18.5H2V15.5Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="7" cy="18.5" r="2" fill="#111317" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="17" cy="18.5" r="2" fill="#111317" stroke="#fff" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">BJ's Body Shop</span>
+        <span class="brand-sub">Dayton, Ohio</span>
+      </span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="#services">Services</a>
+      <a href="#schematic">Process View</a>
+      <a href="#why">Why Choose Us</a>
+      <a href="#visit">Visit &amp; Hours</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary header-call" href="tel:+19378664643" aria-label="Call BJ's Body Shop at (937) 866-4643">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.63a2 2 0 0 1-.45 2.11L8.09 9.68a16 16 0 0 0 6.23 6.23l1.22-1.22a2 2 0 0 1 2.11-.45c.85.31 1.73.53 2.63.65A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="call-label-full">(937) 866-4643</span>
+        <span class="call-label-short">Call Now</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- =======================================================
+       HERO SECTION
+       ======================================================= -->
+  <section class="hero blueprint-bg grain-overlay" id="top" aria-label="Hero overview">
+    <div class="hero-slash" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge-row">
+          <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Auto Body &amp; Collision Specialists</span>
+          <span class="hero-badge hero-badge-muted">Dayton, Ohio</span>
+        </div>
+
+        <h1 class="display-title hero-title">
+          Precision
+          <span class="accent">Collision</span>
+          <span class="outline">&amp; Auto Body</span>
+        </h1>
+
+        <p class="hero-tagline">
+          <strong>BJ's Body Shop</strong> — dedicated collision repair, auto body repair &amp; refinishing, and unibody (structural) repair in Dayton, Ohio. Insurance work welcome with all insurance companies.
+        </p>
+
+        <div class="rating-strip" aria-label="Rated 4.9 stars based on 214 local reviews and A+ BBB rating">
+          <span class="stars" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </span>
+          <span class="rating-text">4.9 Stars <span>&middot; 214 Local Reviews &middot; A+ BBB Rating</span></span>
+        </div>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="tel:+19378664643">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.63a2 2 0 0 1-.45 2.11L8.09 9.68a16 16 0 0 0 6.23 6.23l1.22-1.22a2 2 0 0 1 2.11-.45c.85.31 1.73.53 2.63.65A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Call (937) 866-4643
+          </a>
+          <a class="btn btn-ghost" href="#services">View Services</a>
+        </div>
+
+        <div class="hero-meta-line">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="#e31e24" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="#e31e24" stroke-width="2"/></svg>
+            5996 Germantown Pike, Dayton, OH 45417
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#e31e24" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#e31e24" stroke-width="2" stroke-linecap="round"/></svg>
+            Mon–Fri 8:00 AM–5:00 PM
+          </span>
+        </div>
+      </div>
+
+      <!-- Layered Technical SVG Visual -->
+      <div class="hero-visual">
+        <div class="blueprint-frame">
+          <div class="bp-header">
+            <span>SCHEMATIC // <strong>STRUCTURAL &amp; BODY PROFILE</strong></span>
+            <span>OH-45417</span>
+          </div>
+
+          <div class="bp-svg-wrap">
+            <svg viewBox="0 0 640 380" role="img" aria-label="Stylized blueprint schematic illustration of a vehicle silhouette, alignment axes, and diagnostic gauge motif">
+              <defs>
+                <linearGradient id="bodyRed" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff3138" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#e31e24" stop-opacity="0.04"/>
+                </linearGradient>
+                <linearGradient id="roadGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#e31e24" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#e31e24" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#e31e24" stop-opacity="0"/>
+                </linearGradient>
+                <pattern id="diagHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(227,30,36,0.22)" stroke-width="2"/>
+                </pattern>
+              </defs>
+
+              <!-- Outer crosshairs & calibration frame -->
+              <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+                <line x1="20" y1="24" x2="620" y2="24" stroke-dasharray="4 6"/>
+                <line x1="20" y1="316" x2="620" y2="316"/>
+                <line x1="48" y1="16" x2="48" y2="342" stroke-dasharray="3 7"/>
+                <line x1="592" y1="16" x2="592" y2="342" stroke-dasharray="3 7"/>
+              </g>
+
+              <!-- Corner registration brackets -->
+              <g stroke="#e31e24" stroke-width="2.2" fill="none">
+                <path d="M18 42V22H38"/>
+                <path d="M622 42V22H602"/>
+                <path d="M18 320V340H38"/>
+                <path d="M622 320V340H602"/>
+              </g>
+
+              <!-- Precision dial / gauge motif behind car -->
+              <g transform="translate(495 110)" opacity="0.9">
+                <circle r="76" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+                <circle r="64" fill="none" stroke="rgba(227,30,36,0.45)" stroke-width="2" stroke-dasharray="10 6"/>
+                <circle r="46" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                <path d="M -52 28 A 58 58 0 1 1 52 28" fill="none" stroke="#e31e24" stroke-width="3" stroke-linecap="round"/>
+                <!-- Tick marks -->
+                <g stroke="rgba(255,255,255,0.5)" stroke-width="1.4">
+                  <line x1="0" y1="-64" x2="0" y2="-54"/>
+                  <line x1="64" y1="0" x2="54" y2="0"/>
+                  <line x1="-64" y1="0" x2="-54" y2="0"/>
+                  <line x1="45" y1="-45" x2="38" y2="-38"/>
+                  <line x1="-45" y1="-45" x2="-38" y2="-38"/>
+                </g>
+                <line x1="0" y1="0" x2="34" y2="-28" stroke="#ff2c33" stroke-width="2.5" stroke-linecap="round"/>
+                <circle r="5" fill="#f5f5f2"/>
+                <text x="0" y="34" text-anchor="middle" fill="#b0b6c0" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.6">UNIBODY</text>
+              </g>
+
+              <!-- Blueprint wrench/alignment vector accent -->
+              <g transform="translate(88 76)" stroke="rgba(255,255,255,0.22)" fill="none" stroke-width="1.5">
+                <circle cx="0" cy="0" r="22" stroke-dasharray="4 4"/>
+                <line x1="-30" y1="0" x2="30" y2="0"/>
+                <line x1="0" y1="-30" x2="0" y2="30"/>
+                <circle cx="0" cy="0" r="4" fill="#e31e24" stroke="none"/>
+              </g>
+
+              <!-- Dynamic red motion bars -->
+              <polygon points="44,198 158,198 134,210 44,210" fill="url(#diagHatch)"/>
+              <rect x="64" y="294" width="512" height="3" fill="url(#roadGrad)"/>
+
+              <!-- Sleek Coupe Silhouette (stylized vector wireframe) -->
+              <g transform="translate(0, 12)">
+                <!-- Soft chassis glow -->
+                <path d="M98 242 C100 220 112 206 142 202 L212 192 L286 146 C312 132 356 128 408 132 C448 136 488 158 518 186 L556 196 C570 201 574 218 572 242 Z" fill="url(#bodyRed)"/>
+
+                <!-- Outer body contour -->
+                <path d="M88 244 L94 218 C98 202 114 194 140 190 L214 180 L282 136 C310 120 356 116 408 122 C450 127 492 150 520 176 L556 186 C574 192 580 212 578 244 L548 250 H120 Z" fill="#141820" fill-opacity="0.72" stroke="#f5f5f2" stroke-width="2.4" stroke-linejoin="round"/>
+
+                <!-- Greenhouse / side glass -->
+                <path d="M236 178 L294 142 C318 129 356 126 398 131 C432 135 462 150 486 174 Z" fill="rgba(10,12,16,0.9)" stroke="#e31e24" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- B-pillar -->
+                <line x1="364" y1="129" x2="356" y2="177" stroke="#f5f5f2" stroke-width="2"/>
+                <!-- Door cut lines -->
+                <path d="M236 178 L234 242" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <path d="M356 177 L360 242" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <path d="M486 174 L478 238" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+                <!-- Shoulder crease & red highlight line -->
+                <path d="M114 210 C220 202 420 198 552 204" fill="none" stroke="#ff2c33" stroke-width="2" stroke-linecap="round"/>
+                <!-- Headlight & taillight -->
+                <polygon points="100,206 134,200 128,214 98,218" fill="#f5f5f2"/>
+                <polygon points="564,202 536,198 542,213 568,215" fill="#ff2c33"/>
+                <!-- Lower rocker skirt -->
+                <line x1="224" y1="246" x2="438" y2="246" stroke="#e31e24" stroke-width="3"/>
+
+                <!-- Front wheel assembly -->
+                <g transform="translate(178 250)">
+                  <circle r="40" fill="#0b0d11" stroke="#f5f5f2" stroke-width="2.6"/>
+                  <circle r="27" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>
+                  <circle r="10" fill="#e31e24"/>
+                  <g stroke="#f5f5f2" stroke-width="1.8">
+                    <line x1="0" y1="-26" x2="0" y2="-11"/>
+                    <line x1="0" y1="11" x2="0" y2="26"/>
+                    <line x1="-26" y1="0" x2="-11" y2="0"/>
+                    <line x1="11" y1="0" x2="26" y2="0"/>
+                    <line x1="-18" y1="-18" x2="-8" y2="-8"/>
+                    <line x1="18" y1="18" x2="8" y2="8"/>
+                    <line x1="18" y1="-18" x2="8" y2="-8"/>
+                    <line x1="-18" y1="18" x2="-8" y2="8"/>
+                  </g>
+                </g>
+
+                <!-- Rear wheel assembly -->
+                <g transform="translate(486 250)">
+                  <circle r="40" fill="#0b0d11" stroke="#f5f5f2" stroke-width="2.6"/>
+                  <circle r="27" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>
+                  <circle r="10" fill="#e31e24"/>
+                  <g stroke="#f5f5f2" stroke-width="1.8">
+                    <line x1="0" y1="-26" x2="0" y2="-11"/>
+                    <line x1="0" y1="11" x2="0" y2="26"/>
+                    <line x1="-26" y1="0" x2="-11" y2="0"/>
+                    <line x1="11" y1="0" x2="26" y2="0"/>
+                    <line x1="-18" y1="-18" x2="-8" y2="-8"/>
+                    <line x1="18" y1="18" x2="8" y2="8"/>
+                    <line x1="18" y1="-18" x2="8" y2="-8"/>
+                    <line x1="-18" y1="18" x2="-8" y2="8"/>
+                  </g>
+                </g>
+
+                <!-- Structural datum callout markers -->
+                <g font-family="ui-monospace, monospace" font-size="10" fill="#b0b6c0">
+                  <line x1="178" y1="292" x2="178" y2="318" stroke="#e31e24" stroke-width="1.2"/>
+                  <line x1="486" y1="292" x2="486" y2="318" stroke="#e31e24" stroke-width="1.2"/>
+                  <line x1="184" y1="312" x2="480" y2="312" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                  <text x="332" y="306" text-anchor="middle" fill="#f5f5f2" letter-spacing="1.8">STRUCTURAL DATUM AXIS</text>
+
+                  <line x1="286" y1="130" x2="246" y2="86" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                  <circle cx="286" cy="130" r="3" fill="#e31e24"/>
+                  <text x="150" y="80" fill="#f5f5f2" letter-spacing="1.2">REFINISHING PANEL</text>
+                </g>
+              </g>
+
+              <!-- Coordinates footer -->
+              <text x="48" y="362" fill="#7c838e" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.5">BJ'S BODY SHOP // DAYTON, OHIO</text>
+              <text x="592" y="362" text-anchor="end" fill="#e31e24" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.5">FIG. 01 — VECTOR SCHEMATIC</text>
+            </svg>
+          </div>
+
+          <div class="bp-footer">
+            <div class="bp-spec">
+              <span class="bp-spec-label">Local Rating</span>
+              <span class="bp-spec-val red">4.9 / 5.0</span>
+            </div>
+            <div class="bp-spec">
+              <span class="bp-spec-label">BBB Standing</span>
+              <span class="bp-spec-val">A+ Rated</span>
+            </div>
+            <div class="bp-spec">
+              <span class="bp-spec-label">Experience</span>
+              <span class="bp-spec-val">40 Years*</span>
+            </div>
+          </div>
+        </div>
+        <div class="bp-note">Stylized technical schematic &middot; *Per BBB profile</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       INDUSTRIAL TICKER BAND
+       ======================================================= -->
+  <div class="ticker" aria-label="Highlights">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>4.9 Stars &middot; 214 Local Reviews</span><span class="ticker-sep" aria-hidden="true"></span>
+        <span>A+ BBB Rating</span><span class="ticker-sep" aria-hidden="true"></span>
+        <span>40 Years In Business (BBB)</span><span class="ticker-sep" aria-hidden="true"></span>
+        <span>Collision Repair</span><span class="ticker-sep" aria-hidden="true"></span>
+        <span>Unibody (Structural) Repair</span><span class="ticker-sep" aria-hidden="true"></span>
+        <span>Works With All Insurance Companies</span><span class="ticker-sep" aria-hidden="true"></span>
+      </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span>4.9 Stars &middot; 214 Local Reviews</span><span class="ticker-sep"></span>
+        <span>A+ BBB Rating</span><span class="ticker-sep"></span>
+        <span>40 Years In Business (BBB)</span><span class="ticker-sep"></span>
+        <span>Collision Repair</span><span class="ticker-sep"></span>
+        <span>Unibody (Structural) Repair</span><span class="ticker-sep"></span>
+        <span>Works With All Insurance Companies</span><span class="ticker-sep"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       SERVICES SECTION
+       ======================================================= -->
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-header-row reveal">
+        <div>
+          <span class="eyebrow">Core Capabilities</span>
+          <h2 class="section-heading" id="services-heading">Built For Collision &amp; Body Repair</h2>
+        </div>
+        <p class="section-lead">
+          Focused auto body and collision work performed in Dayton, Ohio — from exterior body panels and refinishing to structural unibody repair and insurance claim coordination.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 01 -->
+        <article class="service-card reveal">
+          <div class="service-top">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l1.8 4.4L18 9l-3.6 3.1.9 4.9L12 14.7 8.7 17l.9-4.9L6 9l4.2-1.6L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="service-num" aria-hidden="true">01</span>
+          </div>
+          <h3 class="service-title">Collision Repair</h3>
+          <p class="service-desc">
+            Dedicated collision repair addressing impact damage to get your vehicle back in dependable, road-ready condition.
+          </p>
+          <div class="service-tag">
+            <span>Service Spec</span>
+            <strong>Dayton, OH</strong>
+          </div>
+        </article>
+
+        <!-- Service 02 -->
+        <article class="service-card reveal reveal-delay-1">
+          <div class="service-top">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="10" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 13h4l3 2.5v3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 10V7a2 2 0 0 1 2-2h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="19" cy="9" r="1.2" fill="currentColor"/>
+                <circle cx="21" cy="6" r="1.2" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="service-num" aria-hidden="true">02</span>
+          </div>
+          <h3 class="service-title">Auto Body Repair &amp; Refinishing</h3>
+          <p class="service-desc">
+            Exterior body repair and refinishing services to address dented, damaged, or worn body panels with clean finished surfaces.
+          </p>
+          <div class="service-tag">
+            <span>Exterior Work</span>
+            <strong>Body &amp; Finish</strong>
+          </div>
+        </article>
+
+        <!-- Service 03 -->
+        <article class="service-card reveal reveal-delay-2">
+          <div class="service-top">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 16h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M5 16l3-8h8l3 8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9 12h6M12 8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M4 20h16" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 3"/>
+              </svg>
+            </div>
+            <span class="service-num" aria-hidden="true">03</span>
+          </div>
+          <h3 class="service-title">Unibody (Structural) Repair</h3>
+          <p class="service-desc">
+            Structural unibody repair focused on the underlying vehicle frame and chassis geometry following collision impacts.
+          </p>
+          <div class="service-tag">
+            <span>Frame &amp; Chassis</span>
+            <strong>Structural</strong>
+          </div>
+        </article>
+
+        <!-- Service 04 -->
+        <article class="service-card reveal reveal-delay-3">
+          <div class="service-top">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="service-num" aria-hidden="true">04</span>
+          </div>
+          <h3 class="service-title">Insurance Work Welcome</h3>
+          <p class="service-desc">
+            Insurance work is welcome — BJ's Body Shop works with all insurance companies for collision and auto body repairs.
+          </p>
+          <div class="service-tag">
+            <span>Claims Accepted</span>
+            <strong>All Insurers</strong>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       BEFORE / AFTER STYLE INTERACTIVE SVG SCHEMATIC PANEL
+       ======================================================= -->
+  <section class="schematic-band blueprint-bg" id="schematic" aria-labelledby="schematic-heading">
+    <div class="container schematic-layout">
+      <div class="reveal">
+        <span class="eyebrow">Before / After Schematic View</span>
+        <h2 class="section-heading" id="schematic-heading">From Impact To Aligned Profile</h2>
+        <p class="section-lead">
+          Drag the slider to compare a stylized impact-damage wireframe against a restored structural and refinished body profile.
+        </p>
+
+        <ul class="schematic-points">
+          <li>
+            <span class="schematic-bullet" aria-hidden="true">01</span>
+            <span><strong>Impact Assessment:</strong> Stylized red stress vectors highlight front-quarter panel deflection and unibody rail offset.</span>
+          </li>
+          <li>
+            <span class="schematic-bullet" aria-hidden="true">02</span>
+            <span><strong>Structural &amp; Body Focus:</strong> Illustrates the transition to a clean, aligned body silhouette and refinished surface.</span>
+          </li>
+          <li>
+            <span class="schematic-bullet" aria-hidden="true">03</span>
+            <span><strong>Concept Graphic Only:</strong> Vector technical illustration — not a photograph of a customer vehicle or the shop.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ba-card reveal reveal-delay-1">
+        <div class="ba-topbar">
+          <span>INTERACTIVE COMPARISON // <strong>VECTOR SCHEMATIC</strong></span>
+          <span id="baPercent">50% / 50%</span>
+        </div>
+
+        <div class="ba-stage" id="baStage">
+          <!-- AFTER LAYER (Full Background — Restored Aligned Profile) -->
+          <div class="ba-layer ba-layer-after" aria-hidden="true">
+            <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+              <defs>
+                <linearGradient id="afterBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#171b22"/>
+                  <stop offset="100%" stop-color="#0d1015"/>
+                </linearGradient>
+                <linearGradient id="afterBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f5f5f2" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#f5f5f2" stop-opacity="0.06"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#afterBg)"/>
+              <!-- Crisp blueprint grid -->
+              <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                <line x1="0" y1="75" x2="800" y2="75"/>
+                <line x1="0" y1="150" x2="800" y2="150"/>
+                <line x1="0" y1="225" x2="800" y2="225"/>
+                <line x1="0" y1="300" x2="800" y2="300"/>
+                <line x1="0" y1="375" x2="800" y2="375"/>
+                <line x1="100" y1="0" x2="100" y2="450"/>
+                <line x1="200" y1="0" x2="200" y2="450"/>
+                <line x1="300" y1="0" x2="300" y2="450"/>
+                <line x1="400" y1="0" x2="400" y2="450"/>
+                <line x1="500" y1="0" x2="500" y2="450"/>
+                <line x1="600" y1="0" x2="600" y2="450"/>
+                <line x1="700" y1="0" x2="700" y2="450"/>
+              </g>
+              <!-- Perfect level datum line -->
+              <line x1="60" y1="340" x2="740" y2="340" stroke="#2ecc71" stroke-width="2" stroke-dasharray="10 6"/>
+              <line x1="90" y1="196" x2="710" y2="196" stroke="rgba(46,204,113,0.35)" stroke-width="1.2" stroke-dasharray="6 6"/>
+
+              <!-- Restored Vehicle Profile -->
+              <g transform="translate(80, 12)">
+                <path d="M56 286 L64 246 C70 226 92 214 128 208 L224 194 L314 138 C350 118 410 112 478 119 C532 125 588 156 624 190 L674 202 C698 209 706 238 702 286 L662 294 H94 Z" fill="url(#afterBody)" stroke="#f5f5f2" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Clean greenhouse -->
+                <path d="M254 190 L330 144 C362 128 412 124 468 130 C512 135 552 156 582 186 Z" fill="#0d1117" stroke="#2ecc71" stroke-width="2"/>
+                <line x1="422" y1="127" x2="412" y2="190" stroke="#f5f5f2" stroke-width="2.4"/>
+                <!-- Crisp beltline highlight -->
+                <path d="M84 234 C220 222 500 218 672 224" fill="none" stroke="#f5f5f2" stroke-width="2.2"/>
+                <!-- Even door seams -->
+                <line x1="252" y1="190" x2="250" y2="286" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+                <line x1="412" y1="190" x2="416" y2="286" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+                <line x1="582" y1="186" x2="572" y2="286" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+                <!-- Light lenses -->
+                <polygon points="68,228 116,220 108,240 66,245" fill="#f5f5f2"/>
+                <polygon points="688,224 650,218 656,238 692,242" fill="#e31e24"/>
+                <!-- Aligned wheels -->
+                <g transform="translate(178 294)">
+                  <circle r="52" fill="#0a0c10" stroke="#f5f5f2" stroke-width="3.2"/>
+                  <circle r="34" fill="none" stroke="#2ecc71" stroke-width="1.8"/>
+                  <circle r="11" fill="#f5f5f2"/>
+                  <circle r="4" fill="#0a0c10"/>
+                </g>
+                <g transform="translate(580 294)">
+                  <circle r="52" fill="#0a0c10" stroke="#f5f5f2" stroke-width="3.2"/>
+                  <circle r="34" fill="none" stroke="#2ecc71" stroke-width="1.8"/>
+                  <circle r="11" fill="#f5f5f2"/>
+                  <circle r="4" fill="#0a0c10"/>
+                </g>
+                <!-- Spec checkmark callout -->
+                <g transform="translate(380 86)">
+                  <rect x="-102" y="-16" width="204" height="30" fill="rgba(46,204,113,0.14)" stroke="#2ecc71" stroke-width="1.2"/>
+                  <text x="0" y="3" text-anchor="middle" fill="#a8f0c6" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.6">DATUM: ALIGNED PROFILE</text>
+                </g>
+              </g>
+              <text x="680" y="370" text-anchor="end" fill="#a8f0c6" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.4">REFINISHED &amp; SQUARE</text>
+            </svg>
+          </div>
+
+          <!-- BEFORE LAYER (Clipped Top — Impact Wireframe Schematic) -->
+          <div class="ba-layer ba-layer-before" id="baBefore" aria-hidden="true">
+            <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+              <defs>
+                <linearGradient id="beforeBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e0b0e"/>
+                  <stop offset="100%" stop-color="#0d0e11"/>
+                </linearGradient>
+                <pattern id="impactHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,44,51,0.34)" stroke-width="2.5"/>
+                </pattern>
+              </defs>
+              <rect width="800" height="450" fill="url(#beforeBg)"/>
+              <!-- Red stress blueprint grid -->
+              <g stroke="rgba(227,30,36,0.15)" stroke-width="1">
+                <line x1="0" y1="75" x2="800" y2="75"/>
+                <line x1="0" y1="150" x2="800" y2="150"/>
+                <line x1="0" y1="225" x2="800" y2="225"/>
+                <line x1="0" y1="300" x2="800" y2="300"/>
+                <line x1="0" y1="375" x2="800" y2="375"/>
+                <line x1="100" y1="0" x2="100" y2="450"/>
+                <line x1="200" y1="0" x2="200" y2="450"/>
+                <line x1="300" y1="0" x2="300" y2="450"/>
+                <line x1="400" y1="0" x2="400" y2="450"/>
+                <line x1="500" y1="0" x2="500" y2="450"/>
+                <line x1="600" y1="0" x2="600" y2="450"/>
+                <line x1="700" y1="0" x2="700" y2="450"/>
+              </g>
+              <!-- Skewed / deflected datum line -->
+              <line x1="60" y1="326" x2="740" y2="346" stroke="#ff2c33" stroke-width="2" stroke-dasharray="8 5"/>
+              <line x1="60" y1="340" x2="740" y2="340" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="4 6"/>
+
+              <!-- Impacted Vehicle Wireframe (stylized crumple / deflection) -->
+              <g transform="translate(80, 12)">
+                <!-- Impact zone hatch -->
+                <path d="M96 202 L262 184 L268 294 L88 286 Z" fill="url(#impactHatch)"/>
+                <!-- Deflected silhouette -->
+                <path d="M88 278 L104 238 L128 228 L162 198 L206 208 L244 190 L314 140 C350 119 410 113 478 120 C532 126 588 156 624 190 L674 202 C698 209 706 238 702 286 L662 294 L274 294 L240 282 L166 286 Z" fill="rgba(227,30,36,0.12)" stroke="#ff2c33" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="8 4"/>
+                <!-- Deformed hood crease lines -->
+                <path d="M126 228 L184 252 L236 206" fill="none" stroke="#ff2c33" stroke-width="2"/>
+                <path d="M150 206 L196 232 L248 224" fill="none" stroke="#ff7c80" stroke-width="1.4"/>
+                <!-- Greenhouse -->
+                <path d="M254 190 L330 144 C362 128 412 124 468 130 C512 135 552 156 582 186 Z" fill="rgba(13,14,17,0.75)" stroke="rgba(255,255,255,0.5)" stroke-width="1.8"/>
+                <line x1="422" y1="127" x2="412" y2="190" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+                <!-- Stress / impact vectors -->
+                <g stroke="#ff2c33" stroke-width="2.2" fill="none">
+                  <path d="M14 218 L82 230"/>
+                  <polygon points="86,231 74,222 72,235" fill="#ff2c33" stroke="none"/>
+                  <path d="M24 256 L84 252"/>
+                  <polygon points="88,252 76,246 77,259" fill="#ff2c33" stroke="none"/>
+                </g>
+                <!-- Concentric impact ring -->
+                <circle cx="138" cy="232" r="46" fill="none" stroke="#ff2c33" stroke-width="1.4" stroke-dasharray="5 5"/>
+                <circle cx="138" cy="232" r="68" fill="none" stroke="rgba(255,44,51,0.45)" stroke-width="1.2" stroke-dasharray="3 6"/>
+                <!-- Slightly offset front wheel -->
+                <g transform="translate(190 290) rotate(-8)">
+                  <circle r="50" fill="#14090b" stroke="#ff2c33" stroke-width="3" stroke-dasharray="10 4"/>
+                  <circle r="32" fill="none" stroke="#ff7c80" stroke-width="1.5"/>
+                  <line x1="-18" y1="0" x2="18" y2="0" stroke="#ff2c33" stroke-width="2"/>
+                  <line x1="0" y1="-18" x2="0" y2="18" stroke="#ff2c33" stroke-width="2"/>
+                </g>
+                <g transform="translate(580 294)">
+                  <circle r="52" fill="#0d0e12" stroke="rgba(255,255,255,0.6)" stroke-width="2.6"/>
+                  <circle r="34" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                </g>
+                <!-- Offset warning badge -->
+                <g transform="translate(185 86)">
+                  <rect x="-106" y="-16" width="212" height="30" fill="rgba(227,30,36,0.22)" stroke="#ff2c33" stroke-width="1.2"/>
+                  <text x="0" y="3" text-anchor="middle" fill="#ffc2c4" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.6">IMPACT // PANEL OFFSET</text>
+                </g>
+              </g>
+              <text x="108" y="370" fill="#ff9c9f" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.4">DAMAGE ASSESSMENT</text>
+            </svg>
+          </div>
+
+          <span class="ba-label ba-label-left">Before Schematic</span>
+          <span class="ba-label ba-label-right">After Schematic</span>
+
+          <div class="ba-divider" id="baDivider" aria-hidden="true">
+            <div class="ba-handle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <input
+            type="range"
+            class="ba-range"
+            id="baRange"
+            min="5"
+            max="95"
+            value="50"
+            aria-label="Compare before impact wireframe and after aligned profile schematic"
+          >
+        </div>
+
+        <div class="ba-presets" role="group" aria-label="Comparison view presets">
+          <button type="button" class="ba-preset-btn" data-pos="90">Before View</button>
+          <button type="button" class="ba-preset-btn active" data-pos="50">Split 50/50</button>
+          <button type="button" class="ba-preset-btn" data-pos="10">After View</button>
+        </div>
+
+        <div class="ba-caption">
+          <span>Stylized concept diagram &middot; Drag slider or use arrow keys</span>
+          <span>FIG. 02 — SVG</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       WHY CHOOSE US — VERIFIED FACTS ONLY
+       ======================================================= -->
+  <section class="why" id="why" aria-labelledby="why-heading">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Why Choose BJ's Body Shop</span>
+        <h2 class="section-heading" id="why-heading">Proven Track Record In Dayton</h2>
+        <p class="section-lead">
+          Every figure below reflects verified public profile details for BJ's Body Shop in Dayton, Ohio.
+        </p>
+      </div>
+
+      <div class="facts-grid">
+        <article class="fact-card reveal">
+          <span class="fact-kicker">BBB Profile</span>
+          <div class="fact-number">40<span class="red">+</span></div>
+          <h3 class="fact-title">40 Years In Business</h3>
+          <p class="fact-desc">
+            Listed with 40 years in business per BJ's Body Shop's Better Business Bureau profile.
+          </p>
+        </article>
+
+        <article class="fact-card reveal reveal-delay-1">
+          <span class="fact-kicker">BBB Rating</span>
+          <div class="fact-number">A<span class="red">+</span></div>
+          <h3 class="fact-title">A+ BBB Rating</h3>
+          <p class="fact-desc">
+            A+ rating with the Better Business Bureau of Dayton and Miami Valley.
+          </p>
+        </article>
+
+        <article class="fact-card reveal reveal-delay-2">
+          <span class="fact-kicker">Local Reviews</span>
+          <div class="fact-number">4.9<span class="red">★</span></div>
+          <h3 class="fact-title">214 Local Reviews</h3>
+          <p class="fact-desc">
+            Rated 4.9 stars across 214 local reviews from Dayton-area drivers.
+          </p>
+        </article>
+
+        <article class="fact-card reveal reveal-delay-3">
+          <span class="fact-kicker">Insurance Work</span>
+          <div class="fact-number">ALL</div>
+          <h3 class="fact-title">All Insurance Companies</h3>
+          <p class="fact-desc">
+            Insurance work welcome — works with all insurance companies for covered repairs.
+          </p>
+        </article>
+      </div>
+
+      <div class="why-banner reveal">
+        <div class="why-banner-text">
+          <h3>Need Collision Or Auto Body Repair In Dayton?</h3>
+          <p>Speak directly with the shop Monday through Friday, 8:00 AM–5:00 PM.</p>
+        </div>
+        <a class="btn btn-primary" href="tel:+19378664643">Call (937) 866-4643</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="hazard-bar" aria-hidden="true"></div>
+
+  <!-- =======================================================
+       VISIT & HOURS SECTION
+       ======================================================= -->
+  <section class="visit blueprint-dark" id="visit" aria-labelledby="visit-heading">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Location &amp; Hours</span>
+        <h2 class="section-heading" id="visit-heading">Visit BJ's Body Shop</h2>
+        <p class="section-lead">
+          Located on Germantown Pike in Dayton, Ohio. Open weekdays 8:00 AM to 5:00 PM.
+        </p>
+      </div>
+
+      <div class="visit-grid">
+        <!-- Address & Schematic Pin Card -->
+        <div class="panel reveal">
+          <div class="panel-header">
+            <h3 class="panel-title">Shop Address</h3>
+            <span class="status-pill" id="liveStatusPill">
+              <span class="s-dot" aria-hidden="true"></span>
+              <span id="liveStatusText">Mon–Fri 8AM–5PM</span>
+            </span>
+          </div>
+
+          <address class="address-block" style="font-style: normal;">
+            5996 Germantown Pike
+            <span>Dayton, OH 45417</span>
+          </address>
+
+          <div class="visit-actions">
+            <a class="btn btn-primary" href="tel:+19378664643">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.63a2 2 0 0 1-.45 2.11L8.09 9.68a16 16 0 0 0 6.23 6.23l1.22-1.22a2 2 0 0 1 2.11-.45c.85.31 1.73.53 2.63.65A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Call Shop
+            </a>
+            <button type="button" class="btn btn-ghost" id="copyAddrBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/></svg>
+              Copy Address
+            </button>
+            <span class="copy-toast" id="copyToast" role="status" aria-live="polite">Copied</span>
+          </div>
+
+          <!-- Stylized Vector Location Diagram (NOT a fake photo/map screenshot) -->
+          <div class="map-schematic">
+            <svg viewBox="0 0 560 200" width="100%" role="img" aria-label="Stylized blueprint corridor diagram highlighting 5996 Germantown Pike in Dayton, OH 45417">
+              <rect width="560" height="200" fill="#0d1016"/>
+              <!-- Grid -->
+              <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+                <line x1="0" y1="40" x2="560" y2="40"/>
+                <line x1="0" y1="80" x2="560" y2="80"/>
+                <line x1="0" y1="120" x2="560" y2="120"/>
+                <line x1="0" y1="160" x2="560" y2="160"/>
+                <line x1="80" y1="0" x2="80" y2="200"/>
+                <line x1="160" y1="0" x2="160" y2="200"/>
+                <line x1="240" y1="0" x2="240" y2="200"/>
+                <line x1="320" y1="0" x2="320" y2="200"/>
+                <line x1="400" y1="0" x2="400" y2="200"/>
+                <line x1="480" y1="0" x2="480" y2="200"/>
+              </g>
+              <!-- Decorative secondary schematic lines -->
+              <path d="M0 165 L560 45" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="6 6"/>
+              <path d="M120 0 L220 200" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+              <path d="M430 0 L370 200" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+              <!-- Highlighted Germantown Pike vector axis -->
+              <path d="M0 132 L560 66" stroke="rgba(227,30,36,0.35)" stroke-width="18"/>
+              <path d="M0 132 L560 66" stroke="#f5f5f2" stroke-width="2" stroke-dasharray="10 8"/>
+              <!-- Location target ring & pin -->
+              <g transform="translate(280 98)">
+                <circle r="38" fill="rgba(227,30,36,0.12)" stroke="rgba(227,30,36,0.5)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <circle r="18" fill="rgba(227,30,36,0.22)" stroke="#ff2c33" stroke-width="1.8"/>
+                <circle r="6" fill="#ff2c33"/>
+                <line x1="-54" y1="0" x2="-24" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                <line x1="24" y1="0" x2="54" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                <line x1="0" y1="-50" x2="0" y2="-24" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                <line x1="0" y1="24" x2="0" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+              </g>
+              <g transform="translate(280 34)">
+                <rect x="-112" y="-14" width="224" height="24" fill="#111317" stroke="#e31e24" stroke-width="1.2"/>
+                <text x="0" y="2" text-anchor="middle" fill="#f5f5f2" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4">5996 GERMANTOWN PIKE</text>
+              </g>
+              <text x="16" y="186" fill="#7c838e" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.3">DAYTON, OH 45417</text>
+              <text x="544" y="186" text-anchor="end" fill="#e31e24" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.3">VECTOR PIN</text>
+            </svg>
+            <div class="map-schematic-note">
+              <span>Stylized corridor diagram (not a live map)</span>
+              <span>OH 45417</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hours Table Card -->
+        <div class="panel reveal reveal-delay-1">
+          <div class="panel-header">
+            <h3 class="panel-title">Business Hours</h3>
+            <span style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);">Eastern Time</span>
+          </div>
+
+          <table class="hours-table" aria-label="Weekly business hours for BJ's Body Shop">
+            <tbody>
+              <tr data-day="1">
+                <th scope="row">Monday</th>
+                <td>8:00 AM–5:00 PM</td>
+              </tr>
+              <tr data-day="2">
+                <th scope="row">Tuesday</th>
+                <td>8:00 AM–5:00 PM</td>
+              </tr>
+              <tr data-day="3">
+                <th scope="row">Wednesday</th>
+                <td>8:00 AM–5:00 PM</td>
+              </tr>
+              <tr data-day="4">
+                <th scope="row">Thursday</th>
+                <td>8:00 AM–5:00 PM</td>
+              </tr>
+              <tr data-day="5">
+                <th scope="row">Friday</th>
+                <td>8:00 AM–5:00 PM</td>
+              </tr>
+              <tr data-day="6" class="closed">
+                <th scope="row">Saturday</th>
+                <td>Closed</td>
+              </tr>
+              <tr data-day="0" class="closed">
+                <th scope="row">Sunday</th>
+                <td>Closed</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="phone-box">
+            <div>
+              <div class="phone-box-label">Direct Shop Phone</div>
+              <a class="phone-box-link" href="tel:+19378664643">(937) 866-4643</a>
+            </div>
+            <a class="btn btn-primary" href="tel:+19378664643">Tap To Call</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       BIG CLOSING CTA
+       ======================================================= -->
+  <section class="closing-cta" aria-labelledby="cta-heading">
+    <div class="container cta-inner">
+      <div class="reveal">
+        <span class="cta-kicker">BJ's Body Shop &middot; Dayton, Ohio</span>
+        <h2 class="cta-headline" id="cta-heading">Ready To Talk About Your Repair?</h2>
+        <p class="cta-sub">
+          Collision repair, auto body repair &amp; refinishing, and unibody (structural) repair — insurance work welcome with all insurance companies.
+        </p>
+      </div>
+
+      <div class="cta-action-box reveal reveal-delay-1">
+        <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--red-bright);">Call BJ's Body Shop</span>
+        <a class="cta-phone-big" href="tel:+19378664643">(937) 866-4643</a>
+        <a class="btn btn-primary" href="tel:+19378664643" style="width:100%;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.63a2 2 0 0 1-.45 2.11L8.09 9.68a16 16 0 0 0 6.23 6.23l1.22-1.22a2 2 0 0 1 2.11-.45c.85.31 1.73.53 2.63.65A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Call Now
+        </a>
+        <span class="cta-hours-note">Mon–Fri 8:00 AM–5:00 PM &middot; Sat–Sun Closed</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =======================================================
+     FOOTER
+     ======================================================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:0.85rem;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M3 15.5L5.2 9.5C5.7 8.1 7 7.2 8.5 7.2H15.5C17 7.2 18.3 8.1 18.8 9.5L21 15.5" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M2 15.5H22V18.5H2V15.5Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="7" cy="18.5" r="2" fill="#111317" stroke="#fff" stroke-width="1.6"/>
+              <circle cx="17" cy="18.5" r="2" fill="#111317" stroke="#fff" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">BJ's Body Shop</span>
+            <span class="brand-sub">Auto Body &amp; Collision Specialists</span>
+          </span>
+        </div>
+        <p style="margin:0;color:var(--ink-muted);font-size:0.92rem;max-width:40ch;">
+          5996 Germantown Pike, Dayton, OH 45417<br>
+          A+ BBB rating (Better Business Bureau of Dayton and Miami Valley). 40 years in business (per BBB profile).
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Services</h3>
+        <ul class="footer-list">
+          <li><a href="#services">Collision repair</a></li>
+          <li><a href="#services">Auto body repair &amp; refinishing</a></li>
+          <li><a href="#services">Unibody (structural) repair</a></li>
+          <li><a href="#services">Insurance work welcome</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Contact &amp; Hours</h3>
+        <ul class="footer-list">
+          <li><a href="tel:+19378664643">(937) 866-4643</a></li>
+          <li>Monday–Friday: 8:00 AM–5:00 PM</li>
+          <li>Saturday–Sunday: Closed</li>
+          <li><a href="#visit">5996 Germantown Pike, Dayton, OH 45417</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="preview-badge">Preview concept — not the official website</div>
+      <div class="footer-meta">BJ's Body Shop &middot; Dayton, Ohio</div>
+    </div>
+  </div>
+</footer>
+
+<!-- =======================================================
+     FIXED MOBILE BOTTOM CALL BAR
+     ======================================================= -->
+<div class="mobile-call-bar" role="region" aria-label="Quick contact">
+  <a class="mobile-call-btn" href="tel:+19378664643" aria-label="Call BJ's Body Shop at (937) 866-4643">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.63a2 2 0 0 1-.45 2.11L8.09 9.68a16 16 0 0 0 6.23 6.23l1.22-1.22a2 2 0 0 1 2.11-.45c.85.31 1.73.53 2.63.65A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Call (937) 866-4643
+  </a>
+  <a class="mobile-dir-btn" href="#visit" aria-label="View address and business hours">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Sticky header scrolled state */
+  var header = document.getElementById('siteHeader');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('scrolled', window.scrollY > 18);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* 2. Reveal-on-scroll with IntersectionObserver */
+  var revealItems = document.querySelectorAll('.reveal');
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach(function (el) {
+      el.classList.add('in-view');
+    });
+  } else {
+    var observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
+
+    revealItems.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  /* 3. Interactive Before/After Technical Schematic Slider */
+  var baRange = document.getElementById('baRange');
+  var baBefore = document.getElementById('baBefore');
+  var baDivider = document.getElementById('baDivider');
+  var baPercent = document.getElementById('baPercent');
+  var presetBtns = document.querySelectorAll('.ba-preset-btn');
+
+  function updateSchematic(val) {
+    var pct = Math.max(5, Math.min(95, Number(val)));
+    var rightInset = 100 - pct;
+    if (baBefore) baBefore.style.clipPath = 'inset(0 ' + rightInset + '% 0 0)';
+    if (baDivider) baDivider.style.left = pct + '%';
+    if (baPercent) baPercent.textContent = pct + '% / ' + rightInset + '%';
+    if (baRange && Number(baRange.value) !== pct) baRange.value = String(pct);
+
+    presetBtns.forEach(function (btn) {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-pos')) === pct);
+    });
+  }
+
+  if (baRange) {
+    baRange.addEventListener('input', function () {
+      updateSchematic(baRange.value);
+    });
+    updateSchematic(50);
+  }
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      updateSchematic(btn.getAttribute('data-pos'));
+    });
+  });
+
+  /* 4. Copy address button with accessible status feedback */
+  var copyBtn = document.getElementById('copyAddrBtn');
+  var copyToast = document.getElementById('copyToast');
+  var fullAddress = '5996 Germantown Pike, Dayton, OH 45417';
+  var toastTimer = null;
+
+  function showCopied() {
+    if (!copyToast) return;
+    copyToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      copyToast.classList.remove('show');
+    }, 2200);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullAddress).then(showCopied).catch(function () {
+          fallbackCopy(fullAddress);
+        });
+      } else {
+        fallbackCopy(fullAddress);
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    showCopied();
+  }
+
+  /* 5. Highlight today's row & show live open/closed badge (America/New_York) */
+  try {
+    var now = new Date();
+    var parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(now);
+
+    var map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+
+    var dayIndex = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[map.weekday];
+    var hour = parseInt(map.hour, 10);
+    if (hour === 24) hour = 0;
+    var minute = parseInt(map.minute, 10);
+    var totalMins = hour * 60 + minute;
+
+    var rows = document.querySelectorAll('.hours-table tr[data-day]');
+    rows.forEach(function (row) {
+      if (Number(row.getAttribute('data-day')) === dayIndex) {
+        row.classList.add('today');
+      }
+    });
+
+    var pill = document.getElementById('liveStatusPill');
+    var text = document.getElementById('liveStatusText');
+    if (pill && text && typeof dayIndex === 'number') {
+      var isWeekday = dayIndex >= 1 && dayIndex <= 5;
+      var isOpen = isWeekday && totalMins >= 480 && totalMins < 1020; // 8:00 AM - 5:00 PM
+      if (isOpen) {
+        pill.classList.add('open');
+        text.textContent = 'Open Now · Until 5:00 PM';
+      } else {
+        pill.classList.add('closed');
+        text.textContent = isWeekday && totalMins < 480 ? 'Closed · Opens 8:00 AM' : 'Closed · Opens Mon–Fri 8 AM';
+      }
+    }
+  } catch (e) {
+    /* Fail quietly if Intl timezone formatting is unavailable */
+  }
+})();
+</script>
+</body>
+</html>
