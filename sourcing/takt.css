@@ -1,0 +1,59 @@
+/* Shared gameplay demo for the engineering case and the manufacturing tools. */
+.takt-feature{
+ --game-line:#c9d5df;--game-note:#415a72;--game-highlight:#9a5700;--game-bar:#c87b08;
+ display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);grid-template-rows:auto auto;
+ grid-template-areas:"movie intro" "movie action";column-gap:clamp(40px,6vw,100px);
+ align-items:center;border-top:1px solid var(--game-line);padding-top:clamp(44px,5vw,82px);
+ margin-top:clamp(50px,5.8vw,95px);color:inherit;scroll-margin-top:var(--head,0px);
+}
+.takt-practice{--game-line:#ffffff30;--game-note:#c2d2e5;--game-highlight:#ffc35b;--game-bar:#ffbf4c}
+.takt-copy{grid-area:intro;align-self:end}
+.takt-label{display:flex;align-items:center;gap:11px;font-size:13px;color:var(--game-highlight);font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.takt-label svg{width:20px;height:18px}
+.takt-label i{width:1px;height:13px;background:currentColor;opacity:.6}
+.takt-feature h2{font-size:clamp(31px,2.9vw,47px);line-height:1.12;margin:17px 0;letter-spacing:-.04em;text-wrap:balance}
+.takt-feature h2:lang(zh-CN){line-height:1.33;letter-spacing:-.02em}
+.takt-feature h2 span{white-space:nowrap;color:var(--game-highlight)}
+.takt-copy p{color:var(--game-note);font-size:clamp(16px,1.16vw,19px);line-height:1.68;text-wrap:pretty}
+.takt-touch{display:none}
+.takt-demo{grid-area:movie;min-width:0;margin:0}
+.takt-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--game-line);background:#11263e;border-radius:14px;box-shadow:0 10px 30px -17px #0c152645}
+.takt-demo figcaption{display:flex;align-items:center;gap:16px;margin-top:6px;color:var(--game-note);font-size:13px;line-height:1.4}
+.takt-track{flex:1;overflow:hidden;height:3px;border-radius:2px;background:var(--game-line)}
+.takt-track i{display:block;width:100%;height:100%;background:var(--game-bar);transform-origin:left;transform:scaleX(0)}
+.takt-toggle{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:550;color:inherit}
+.takt-toggle:hover{color:var(--game-highlight)}
+.takt-stop,.takt-toggle.is-playing .takt-play{display:none}
+.takt-toggle.is-playing .takt-stop{display:block}
+.takt-entry{grid-area:action;align-self:start;display:inline-flex;align-items:center;gap:20px;font-weight:650;background:#ffbf4c;color:#0a1b2e;width:fit-content;padding:13px 21px;font-size:15px;border-radius:7px;margin-top:25px}
+.takt-entry svg{width:18px;height:18px}
+.takt-practice .takt-entry{border-radius:99px}
+.takt-entry:hover,.takt-entry:focus-visible{background:#ffcf76;color:#0a1b2e}
+@media(pointer:coarse){.takt-touch{display:inline}}
+@media(max-width:900px){
+ .takt-feature{grid-template-columns:1fr;grid-template-rows:auto auto auto;grid-template-areas:"intro" "movie" "action"}
+ .takt-feature h2{max-width:27ch}
+ .takt-copy,.takt-demo{width:100%;max-width:660px;justify-self:center}
+ .takt-demo{margin-top:24px}
+ .takt-entry{justify-self:center;margin-top:15px}
+}
+@media(max-width:550px){
+ .takt-feature{padding-top:34px;margin-top:35px}
+ .takt-label{font-size:12px}
+ .takt-feature h2{margin:13px 0;font-size:clamp(26px,7.3vw,32px)}
+ .takt-feature p{font-size:15px}
+ .takt-demo figcaption{gap:10px;font-size:12px}
+ .takt-video{border-radius:9px}
+ .takt-entry{margin-top:9px}
+}
+.takt-toggle,.takt-full{flex-shrink:0}
+.takt-full{display:grid;place-items:center;min-width:36px;min-height:44px;color:inherit;margin-left:-6px}
+.takt-full:hover{color:var(--game-highlight)}
+.takt-video:fullscreen{border:none;border-radius:0;background:#050c16;width:100%;height:100%;object-fit:contain}
+@media(max-width:375px){
+ .takt-label{gap:7px;font-size:11px;letter-spacing:.04em}
+ .takt-label:lang(en){white-space:nowrap;font-size:10.5px}
+ .takt-demo figcaption{gap:6px}
+ .takt-demo figcaption:lang(en){font-size:11px}
+ .takt-toggle:lang(en){gap:3px}
+}

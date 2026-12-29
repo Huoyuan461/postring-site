@@ -142,6 +142,15 @@ body:not(.paused) .slot[data-selected] .film:is(:hover,:focus-visible) .bigplay{
 .eyebrow{font-family:Arial,sans-serif;color:var(--blue);font-weight:650;letter-spacing:.085em}
 .eyebrow:before{width:9px;height:9px;border-radius:50%}
 .card{border:0;border-radius:20px}.cardlink,.textLink,.explain a,.bioLinks>a,dialog footer a{color:#5831da}
+.founder-name,.founder-link{color:#5831da;font-weight:600;white-space:nowrap}
+.founder-name,.founder-link:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.founder-link{display:inline-flex;align-items:center;gap:4px;width:fit-content;font-size:14px}
+.foot>div{align-items:baseline}
+.foot .brand{white-space:nowrap}
+@media(min-width:761px) and (max-width:940px){
+ .foot>div{display:grid;grid-template-columns:max-content max-content;gap:4px 22px}
+ .foot .founder-link{grid-row:1/3;align-self:center}
+}
 .cardLinks{flex-wrap:wrap;row-gap:8px}
 #creative .webProject .art{background:#ede8fc}
 #creative .reptile .art img{object-position:50% 40%}

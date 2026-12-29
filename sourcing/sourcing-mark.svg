@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Parts Sourcing</title>
+  <path fill="#FFCA62" d="M5 16 32 1l27 15-12 7-15-8-15 8-12 7Z"/>
+  <path fill="#F5F8FF" d="M59 48 32 63 5 48l12-7 15 8 15-8 12-7Z"/>
+  <path fill="#F8AB32" d="M5 16v14l54 18V34Z"/>
+</svg>

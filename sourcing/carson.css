@@ -1,0 +1,18 @@
+/* Only the artwork moves. The link keeps its original hit area. */
+.carson{display:block}
+.profile-link .carson{width:100%}
+@media screen and (prefers-reduced-motion:no-preference){
+ .brand .carson,.carson.arrived{animation:carson-in 720ms cubic-bezier(.22,.78,.2,1) 70ms backwards}
+ .carson.waiting{opacity:0}
+ @keyframes carson-in{
+  from{opacity:0;transform:translateY(3px) scale(.89);filter:blur(5px)}
+  to{opacity:1;transform:none;filter:blur(0)}
+ }
+ /* Keep the fractional-height SVG on the same pixel grid when the entrance finishes. */
+ .carson img{will-change:transform;transition:transform 230ms cubic-bezier(.22,1.12,.36,1),box-shadow 220ms ease-out;border-radius:6.97% / 25%}
+ @media (hover:hover) and (pointer:fine){
+  a:hover>.carson img{transform:scale(1.04);box-shadow:0 4px 12px #1a162518}
+ }
+ a:focus-visible>.carson img{transform:scale(1.04)}
+ a:active>.carson img,a.pressing>.carson img{transform:scale(.97);box-shadow:none;transition-duration:90ms;transition-timing-function:ease-out}
+}

@@ -34,7 +34,9 @@
       if(a.hash==='#'+current) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     }
-    $('.lang').hash=current==='home'?'':current;
+    const game=$('#takt-rush').getBoundingClientRect();
+    const inGame=game.top<=innerHeight*.33 && game.bottom>innerHeight*.33;
+    $('.lang').hash=inGame?'takt-rush':current==='home'?'':current;
   }
   addEventListener('scroll',update,{passive:true});
   addEventListener('resize',update); $('.lang').addEventListener('click',update);
